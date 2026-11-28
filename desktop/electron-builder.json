@@ -5,6 +5,7 @@
   "directories": { "output": "release", "buildResources": "build" },
   "files": ["main.cjs", "preload-app.cjs", "preload-docs.cjs", "app/**", "build/editor-ops.js", "build/icon.png", "package.json"],
   "asar": true,
+  "publish": null,
   "win": {
     "target": [{ "target": "nsis", "arch": ["x64"] }],
     "icon": "build/icon.png",
