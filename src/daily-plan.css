@@ -1,0 +1,61 @@
+.daily-plan-panel { min-width: 0; }
+.daily-plan-toolbar { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 10px; margin: 12px 0 26px; }
+.daily-plan-toolbar .field { width: 190px; }
+.daily-plan-toolbar .btn[aria-pressed="true"] { border-color: #bd423c; color: #a7302d; background: #fff4f2; }
+.daily-plan-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.daily-plan-heading h2 { margin: 0; }
+.daily-plan-heading p { margin: 8px 0 18px; font-size: 13px; }
+.daily-plan-heading > span { flex-shrink: 0; font-size: 13px; }
+.daily-plan-summary { padding: 18px 20px; margin: 0 0 22px; border: 1px solid var(--border); border-radius: 8px; background: #fbfaf9; }
+.daily-plan-summary-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.daily-plan-summary-heading h3 { margin: 0; font-size: 14px; }
+.daily-plan-summary-heading > strong { font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.daily-plan-summary-counts { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 13px; color: var(--muted); font-size: 12px; }
+.daily-plan-summary-counts b { color: var(--ink); font-weight: 600; }
+.daily-plan-summary-track { height: 9px; margin-top: 16px; border-radius: 3px; background: #f1f2f5; overflow: hidden; }
+.daily-plan-summary-track > i { display: block; height: 100%; background: #318b7d; }
+.daily-plan-summary > p { margin: 11px 0 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+.daily-plan-list { border-top: 1px solid var(--border); }
+.daily-plan-row { display: grid; grid-template-columns: minmax(170px, 1fr) minmax(225px, 1.1fr) 100px; column-gap: 24px; row-gap: 14px; padding: 20px 0; border-bottom: 1px solid var(--border); align-items: center; }
+.daily-plan-task { min-width: 0; overflow-wrap: anywhere; }
+.daily-plan-task h3 { margin: 0 0 7px; font-size: 14px; line-height: 1.5; }
+.daily-plan-task h3 > span { color: var(--muted); font-weight: 500; }
+.daily-plan-task p { margin: 0 0 9px; color: var(--muted); font-size: 12px; }
+.daily-plan-task > small { margin-left: 8px; font-size: 11px; color: var(--muted); }
+.daily-plan-comparison { display: grid; gap: 10px; min-width: 0; font-size: 12px; font-variant-numeric: tabular-nums; }
+.daily-plan-bar-row { display: grid; grid-template-columns: 44px minmax(30px, 1fr) minmax(50px, max-content); align-items: center; gap: 10px; }
+.daily-plan-bar-row > b { text-align: right; font-weight: 600; }
+.daily-plan-bar-track { display: block; height: 8px; border-radius: 3px; background: #fbfaf9; overflow: hidden; }
+.daily-plan-bar-track > i { display: block; height: 100%; border-radius: 3px; }
+.daily-plan-bar-planned { background: #b7a7f5; }
+.daily-plan-bar-actual { background: #318b7d; }
+.daily-plan-negative { color: #b33f38; }
+.daily-plan-negative .daily-plan-bar-actual { background: #c14d46; }
+.daily-plan-result { text-align: right; font-variant-numeric: tabular-nums; }
+.daily-plan-result > span { display: block; color: var(--muted); font-size: 11px; }
+.daily-plan-result > strong { display: block; margin-top: 6px; font-size: 23px; font-weight: 600; }
+.daily-plan-actions { display: flex; flex-wrap: wrap; gap: 8px; grid-column: 1 / -1; }
+.daily-plan-error { margin: 10px 0 0; color: #a44834; font-size: 12px; line-height: 1.5; }
+.daily-plan-empty { margin: 0; padding: 28px 0; border-block: 1px solid var(--border); color: var(--muted); font-size: 14px; }
+.daily-plan-arrange { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin: 22px 0; }
+.daily-plan-arrange .field { flex: 1 1 300px; max-width: 600px; }
+.daily-plan-arrange p { flex-basis: 100%; margin: 0; font-size: 13px; }
+.daily-plan-help { padding: 15px 18px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; background: #fbfaf9; }
+.daily-plan-help summary { cursor: pointer; font-weight: 600; }
+.daily-plan-help ol { margin: 14px 0; padding-left: 22px; line-height: 1.8; }
+.daily-plan-help li + li { margin-top: 5px; }
+.daily-plan-help p { line-height: 1.7; color: var(--muted); margin: 12px 0 0; }
+@media (max-width: 700px) {
+  .daily-plan-row { grid-template-columns: minmax(0, 1fr) 80px; gap: 16px; }
+  .daily-plan-task { grid-column: 1 / -1; }
+  .daily-plan-heading { display: block; }
+  .daily-plan-heading > span { display: block; margin: -8px 0 14px; }
+  .daily-plan-comparison { gap: 12px; }
+  .daily-plan-bar-row { grid-template-columns: 40px minmax(20px, 1fr) minmax(40px, max-content); gap: 7px; }
+  .daily-plan-result > strong { font-size: 21px; }
+  .daily-plan-actions .btn { min-height: 36px; }
+}
+
+.daily-plan-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.daily-plan-figures > div > span { display: block; font-size: 11px; color: var(--muted); margin-bottom: 7px; }
+.daily-plan-figures > div > b { display: block; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }

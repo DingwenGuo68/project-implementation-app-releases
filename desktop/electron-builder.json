@@ -1,0 +1,26 @@
+{
+  "appId": "com.dingwenguo.project-implementation",
+  "productName": "项目实施App",
+  "copyright": "DingwenGuo68",
+  "directories": { "output": "release", "buildResources": "build" },
+  "files": ["main.cjs", "preload-app.cjs", "preload-docs.cjs", "app/**", "build/editor-ops.js", "build/icon.png", "package.json"],
+  "asar": true,
+  "win": {
+    "target": [{ "target": "nsis", "arch": ["x64"] }],
+    "icon": "build/icon.png",
+    "executableName": "ProjectImplementationApp",
+    "signAndEditExecutable": true
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "项目实施App",
+    "uninstallDisplayName": "项目实施App",
+    "artifactName": "ProjectImplementationApp-Setup-${version}.${ext}",
+    "language": "2052",
+    "installerLanguages": ["zh_CN"]
+  }
+}

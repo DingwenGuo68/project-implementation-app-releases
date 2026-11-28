@@ -1,0 +1,97 @@
+.daily-report-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 32px;
+  margin-top: 24px;
+}
+.daily-report-panel {
+  min-width: 0;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--border);
+}
+.daily-report-panel h2,
+.daily-report-panel .section-heading {
+  margin: 0 0 16px;
+}
+.daily-report-panel .section-heading h2 { margin: 0; }
+.daily-report-panel h3 { margin: 20px 0 12px; }
+.daily-report-panel .impact-summary { margin-bottom: 12px; }
+.daily-report-panel .test-summary > div { min-width: 0; overflow-wrap: anywhere; }
+.daily-report-panel .node-chart { padding-top: 0; }
+.daily-report-panel .node-chart-row {
+  grid-template-columns: minmax(82px, 30%) minmax(0, 1fr) 50px;
+  min-height: 30px;
+  gap: 8px;
+}
+.daily-issue-chart {
+  display: grid;
+  gap: 20px;
+  padding: 16px;
+  background: #fbfaf9;
+  border-radius: 8px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.daily-issue-chart h3 {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.daily-issue-chart h3 strong { float: right; }
+.daily-change-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0,1fr) max-content;
+  align-items: center;
+  column-gap: 12px;
+  margin-top: 8px;
+}
+.daily-chart-track, .daily-backlog-track {
+  display: flex;
+  height: 8px;
+  overflow: hidden;
+  background: #f1f2f5;
+  border-radius: 2px;
+}
+.daily-chart-track i, .daily-backlog-track i { display: block; height: 100%; }
+.daily-chart-track .opened { background: #a56620; }
+.daily-chart-track .closed { background: #1f8377; }
+.daily-backlog-track i, .daily-backlog-legend .overdue { background: #b54339; }
+.daily-backlog-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 8px;
+  color: var(--muted);
+}
+.daily-backlog-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.daily-backlog-legend i { width: 8px; height: 8px; background: #b7a7f5; }
+.daily-core-progress { margin-top: 24px; }
+.daily-core-progress > .section-heading { margin-bottom: 18px; }
+.daily-core-progress h2 { margin: 0; }
+.daily-core-progress .section-heading p { margin: 8px 0 0; font-size: 13px; }
+.daily-progress-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 8px; }
+.daily-supporting { margin-top: 22px; padding: 16px 0; border-top: 1px solid var(--border); }
+.daily-supporting > summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+.daily-supporting > summary:focus-visible { outline: 2px solid #eeb3ac; outline-offset: 5px; }
+.daily-supporting > .daily-report-grid { margin-top: 4px; }
+.daily-work-summary { margin: 18px 0; min-width: 0; }
+.daily-work-summary-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.daily-work-summary .daily-work-summary-heading h3 { margin: 0; font-size: 14px; }
+.daily-work-summary-heading > span { font-size: 12px; color: var(--muted); }
+.daily-work-breakdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.daily-work-breakdown button, .daily-work-breakdown li > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 52px; padding: 12px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: inherit; text-align: left; font-size: 13px; }
+.daily-work-breakdown button:hover { border-color: #efc5bf; background: #fbfaf9; }
+.daily-work-breakdown button:focus-visible { outline: 2px solid #eeb3ac; outline-offset: 2px; }
+.daily-work-breakdown b { font-size: 17px; }
+.daily-work-breakdown small { font-size: 11px; margin-left: 4px; font-weight: 400; color: var(--muted); }
+.daily-work-definition { margin: 12px 0 0; font-size: 12px; color: var(--muted); line-height: 1.7; }
+@media (max-width: 980px) {
+  .daily-report-grid { grid-template-columns: minmax(0,1fr); gap: 20px; }
+}
+@media (max-width: 640px) {
+  .daily-progress-stats, .daily-work-breakdown { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .daily-core-progress > .section-heading { align-items: flex-start; flex-wrap: wrap; }
+}
+.daily-progress-statline{display:flex;flex-wrap:wrap;gap:12px 28px;margin:16px 0 20px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.daily-progress-statline b{color:var(--ink);font-size:16px;margin:0 3px}
+@media(max-width:620px){.daily-progress-statline{display:grid;grid-template-columns:1fr 1fr;gap:12px}.daily-progress-statline span{min-width:0;line-height:1.7}}

@@ -1,0 +1,89 @@
+.daily-issue-focus { margin-top: 28px; min-width: 0; padding-top: 22px; border-top: 1px solid var(--border); }
+.daily-issue-focus-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.daily-issue-focus h2 { margin: 0; }
+.daily-issue-focus-heading p { margin: 9px 0 17px; font-size: 13px; line-height: 1.6; }
+.daily-issue-focus-heading-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; flex: none; }
+.daily-issue-focus-total { color: var(--muted); font-size: 13px; }
+.daily-issue-view-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.daily-issue-view-tabs .btn[aria-pressed="true"] { color: var(--coral-dark); background: #fbfaf9; border-color: #efc5bf; }
+.daily-issue-view-tabs .btn:focus-visible { outline: 2px solid #eeb3ac; outline-offset: 3px; }
+.daily-issue-changes { min-width: 0; padding: 0 0 20px; border-bottom: 1px solid var(--border); }
+.daily-issue-changes-scope { margin: 0 0 18px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+.daily-issue-change-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.daily-issue-change-panel { min-width: 0; padding: 17px; border: 1px solid var(--border); border-radius: 6px; }
+.daily-issue-changes h3 { margin: 0 0 14px; font-size: 14px; }
+.daily-issue-change-panel h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.daily-issue-change-panel h3 strong { font-size: 17px; font-variant-numeric: tabular-nums; }
+.daily-issue-change-axis { display: flex; justify-content: space-between; margin: 0 73px 3px 44px; color: var(--muted); font-size: 10px; }
+.daily-issue-change-bar { display: grid; grid-template-columns: 32px minmax(0, 1fr) 61px; gap: 12px; align-items: center; min-height: 36px; font-size: 12px; }
+.daily-issue-change-bar > b, .daily-issue-impact-row > b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.daily-issue-change-track { display: block; width: 100%; height: 14px; background: #fbfaf9; border-radius: 2px; overflow: hidden; }
+.daily-issue-change-track > i { display: block; height: 100%; background: var(--teal); }
+.daily-issue-change-track > .opened { background: #b88549; }
+.daily-issue-change-track > .closed { background: var(--teal); }
+.daily-issue-change-note { margin: 13px 0 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.daily-issue-unresolved-track { height: 14px; margin-top: 24px; background: #b7a7f5; border-radius: 2px; overflow: hidden; }
+.daily-issue-unresolved-track > i { display: block; height: 100%; background: #b54339; }
+.daily-issue-unresolved-legend { display: flex; flex-wrap: wrap; gap: 9px 20px; margin: 12px 0 0; color: var(--muted); font-size: 12px; }
+.daily-issue-unresolved-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.daily-issue-unresolved-legend i { width: 8px; height: 8px; background: #b7a7f5; }
+.daily-issue-unresolved-legend i.overdue { background: #b54339; }
+.daily-issue-impact { margin-top: 24px; }
+.daily-issue-impact-heading { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; }
+.daily-issue-impact-heading h3 { margin: 0; }
+.daily-issue-impact > .muted { font-size: 13px; }
+.daily-issue-impact-bars { display: grid; gap: 5px; margin-top: 12px; }
+.daily-issue-impact-row { display: grid; grid-template-columns: minmax(120px, 25%) minmax(0, 1fr) 90px; gap: 12px; align-items: center; min-height: 36px; font-size: 12px; }
+.daily-issue-impact-row > span:first-child { overflow-wrap: anywhere; line-height: 1.6; }
+.daily-issue-impact-row .daily-issue-change-track > i { background: #9a6b42; }
+.daily-issue-focus-tools { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+.daily-issue-focus-filters, .daily-issue-focus-dimensions { display: flex; flex-wrap: wrap; gap: 7px; }
+.daily-issue-focus-tools .btn[aria-pressed="true"] { color: var(--coral-dark); background: #fbfaf9; border-color: #efc5bf; }
+.daily-issue-focus-counts { display: flex; flex-wrap: wrap; gap: 10px 23px; margin: 17px 0; font-size: 12px; color: var(--muted); }
+.daily-issue-focus-counts b { color: var(--ink); margin-left: 5px; font-variant-numeric: tabular-nums; }
+.daily-issue-distribution { padding: 17px 0 20px; border-block: 1px solid var(--border); --issue-label-width: minmax(120px, 25%); }
+.daily-issue-distribution h3 { font-size: 14px; margin: 0 0 7px; }
+.daily-issue-distribution > p { font-size: 12px; color: var(--muted); margin: 0 0 15px; }
+.daily-issue-distribution-axis { display: flex; justify-content: space-between; margin: 0 192px 2px 25%; padding-left: 12px; color: var(--muted); font-size: 10px; }
+.daily-issue-distribution-bars { display: grid; gap: 7px; }
+.daily-issue-distribution-row { display: grid; grid-template-columns: var(--issue-label-width) minmax(50px, 1fr) 100px 68px; gap: 12px; align-items: center; font-size: 12px; min-height: 36px; }
+.daily-issue-distribution-label { overflow-wrap: anywhere; line-height: 1.6; }
+.daily-issue-distribution-value { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.daily-issue-distribution-value small { color: var(--muted); font-weight: 400; margin-left: 7px; }
+.daily-issue-distribution-mark { display: flex; align-items: center; min-width: 0; width: 100%; min-height: 34px; border: 0; padding: 0; background: transparent; }
+button.daily-issue-distribution-mark { cursor: pointer; }
+button.daily-issue-distribution-mark:hover i { background: var(--teal); }
+.daily-issue-distribution-track { display: block; width: 100%; height: 14px; background: #fbfaf9; border-radius: 2px; overflow: hidden; }
+.daily-issue-distribution-track > i { display: block; height: 100%; background: var(--teal); }
+.daily-issue-distribution-details { min-height: 34px; text-align: right; white-space: nowrap; padding: 0; }
+.daily-issue-chart-pages { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 9px; margin-top: 14px; font-size: 12px; color: var(--muted); }
+.daily-issue-chart-pages > span { margin-right: auto; }
+.daily-issue-focus-empty { padding: 10px 0; }
+.daily-issue-distribution button:focus-visible { outline: 2px solid #eeb3ac; outline-offset: 3px; border-radius: 2px; }
+.daily-issue-source-filter { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 14px 16px; border: 1px solid var(--border); background: #fbfaf9; border-radius: 6px; margin-bottom: 16px; }
+.daily-issue-source-filter > div { min-width: 0; }
+.daily-issue-source-filter h3 { font-size: 14px; margin: 0 0 7px; }
+.daily-issue-source-filter p { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.daily-issue-source-filter .btn { flex: none; }
+.daily-issue-source-filter .daily-issue-source-missing { color: #9b5d27; }
+@media (max-width: 700px) {
+  .daily-issue-view-tabs .btn.small { min-height: 36px; }
+  .daily-issue-change-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .daily-issue-change-panel { padding: 14px; }
+  .daily-issue-impact-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0; padding-bottom: 8px; }
+  .daily-issue-impact-row > span:first-child { grid-column: 1; grid-row: 1; }
+  .daily-issue-impact-row > b { grid-column: 2; grid-row: 1; }
+  .daily-issue-impact-row .daily-issue-change-track { grid-column: 1 / -1; grid-row: 2; }
+  .daily-issue-focus-heading { display: block; }
+  .daily-issue-focus-heading-actions { margin: 0 0 15px; }
+  .daily-issue-focus-tools { align-items: flex-start; gap: 12px; }
+  .daily-issue-focus-dimensions { width: 100%; }
+  .daily-issue-focus-tools .btn, .daily-issue-chart-pages .btn { min-height: 36px; }
+  .daily-issue-distribution-axis { margin: 0 0 8px; padding: 0; }
+  .daily-issue-distribution-row { grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 0; padding-bottom: 9px; }
+  .daily-issue-distribution-label { grid-column: 1; grid-row: 1; }
+  .daily-issue-distribution-value { grid-column: 2; grid-row: 1; }
+  .daily-issue-distribution-mark { grid-column: 1 / -1; grid-row: 2; min-height: 32px; }
+  .daily-issue-distribution-details { grid-column: 2; grid-row: 3; min-height: 32px; }
+  .daily-issue-source-filter { flex-wrap: wrap; padding: 12px; }
+}

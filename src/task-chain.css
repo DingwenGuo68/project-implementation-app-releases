@@ -1,0 +1,10 @@
+.task-chain-steps { display: grid; gap: 8px; justify-items: start; }
+.task-chain-steps table { width: 100%; border-collapse: collapse; }
+.task-chain-steps th, .task-chain-steps td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.task-chain-steps td input[type="number"] { width: 72px; }
+.task-chain-steps td small { display: block; margin-top: 2px; }
+.task-chain-row-actions { white-space: nowrap; }
+@media (max-width: 720px) {
+  .task-chain-steps { overflow-x: auto; }
+  .task-chain-steps table { min-width: 640px; }
+}

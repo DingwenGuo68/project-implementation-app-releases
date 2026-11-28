@@ -1,0 +1,762 @@
+{
+  "version": "0.6.0",
+  "forms": [
+    {
+      "table": "project",
+      "sheet": "01项目信息",
+      "fields": [
+        "name",
+        "number",
+        "customer",
+        "location",
+        "planned_start",
+        "planned_finish",
+        "timezone",
+        "calendar",
+        "notes",
+        "ps_no",
+        "customer_address",
+        "p1_days",
+        "p2_days",
+        "p3_days",
+        "progress_method",
+        "pm_id"
+      ],
+      "minimum_required": [
+        "name",
+        "timezone",
+        "calendar",
+        "p1_days",
+        "p2_days",
+        "p3_days",
+        "progress_method"
+      ]
+    },
+    {
+      "table": "members",
+      "sheet": "02成员与联系人",
+      "fields": [
+        "name",
+        "role",
+        "organization",
+        "email",
+        "phone",
+        "department",
+        "position",
+        "other_contact",
+        "active",
+        "notes"
+      ],
+      "minimum_required": [
+        "name",
+        "role"
+      ]
+    },
+    {
+      "table": "scopes",
+      "sheet": "03项目范围",
+      "fields": [
+        "name",
+        "kind",
+        "device_kind",
+        "device_model",
+        "planned_quantity",
+        "unit",
+        "navigation",
+        "work_area",
+        "batch_name",
+        "notes"
+      ],
+      "minimum_required": [
+        "name",
+        "kind"
+      ]
+    },
+    {
+      "table": "devices",
+      "sheet": "04设备台账",
+      "fields": [
+        "kind",
+        "nameplate",
+        "vehicle_no",
+        "equipment_no",
+        "sn",
+        "material_code",
+        "mac",
+        "software_identifier",
+        "factory_version",
+        "current_version",
+        "mobility",
+        "installed_location",
+        "implementation_batch",
+        "arrival_date",
+        "notes",
+        "scope_id",
+        "delivery_id"
+      ],
+      "minimum_required": [
+        "kind",
+        "nameplate",
+        "mobility"
+      ]
+    },
+    {
+      "table": "tasks",
+      "sheet": "05计划与动作",
+      "fields": [
+        "name",
+        "node_type",
+        "applicability",
+        "planned_start",
+        "planned_finish",
+        "actual_start",
+        "actual_finish",
+        "status",
+        "measure",
+        "planned_quantity",
+        "unit",
+        "quantity_source",
+        "quantity_precision",
+        "forecast_finish",
+        "detail",
+        "category",
+        "notes",
+        "source_output",
+        "responsible_org",
+        "stat_role",
+        "library_id",
+        "max_staff",
+        "work_type",
+        "progress_weight",
+        "test_count_basis",
+        "parent_id",
+        "owner_id",
+        "scope_id"
+      ],
+      "minimum_required": [
+        "name",
+        "node_type",
+        "applicability",
+        "status"
+      ]
+    },
+    {
+      "table": "quantities",
+      "sheet": "06每日计划与执行",
+      "fields": [
+        "record_kind",
+        "business_date",
+        "execution_kind",
+        "quantity",
+        "unit",
+        "test_result",
+        "attempt",
+        "reason",
+        "notes",
+        "task_id",
+        "performed_by",
+        "reverses_id",
+        "test_case_id",
+        "issue_id"
+      ],
+      "minimum_required": [
+        "record_kind",
+        "business_date",
+        "task_id"
+      ]
+    },
+    {
+      "table": "issues",
+      "sheet": "07问题清单",
+      "fields": [
+        "title",
+        "description",
+        "issue_type",
+        "severity",
+        "status",
+        "proposer_name",
+        "owner_name",
+        "occurred_at",
+        "discovered_at",
+        "discovery_party",
+        "resolution",
+        "resolved_at",
+        "closed_at",
+        "external_no",
+        "notes",
+        "phase",
+        "next_action",
+        "expected_release",
+        "proposer_id",
+        "owner_id"
+      ],
+      "minimum_required": [
+        "description",
+        "issue_type",
+        "severity",
+        "status",
+        "occurred_at"
+      ]
+    },
+    {
+      "table": "links",
+      "sheet": "08关联关系",
+      "fields": [
+        "relation",
+        "source_type",
+        "target_type",
+        "description",
+        "status",
+        "effective_date",
+        "released_date",
+        "release_basis",
+        "constraint",
+        "dependency_type",
+        "lag_workdays",
+        "source_id",
+        "target_id"
+      ],
+      "minimum_required": [
+        "relation",
+        "source_type",
+        "target_type",
+        "status",
+        "source_id",
+        "target_id"
+      ]
+    },
+    {
+      "table": "milestones",
+      "sheet": "09里程碑",
+      "fields": [
+        "name",
+        "planned_date",
+        "forecast_date",
+        "actual_date",
+        "status",
+        "conditions",
+        "notes",
+        "owner_id",
+        "scope_id"
+      ],
+      "minimum_required": [
+        "name",
+        "planned_date",
+        "status"
+      ]
+    },
+    {
+      "table": "materials",
+      "sheet": "10合同与补充物料",
+      "fields": [
+        "record_kind",
+        "name",
+        "material_code",
+        "model",
+        "kind",
+        "module",
+        "unit",
+        "contract_quantity",
+        "ordered_quantity",
+        "supplement_quantity",
+        "notes",
+        "status",
+        "contact_name",
+        "expected_departure",
+        "carrier",
+        "task_id"
+      ],
+      "minimum_required": [
+        "record_kind",
+        "name",
+        "unit"
+      ]
+    },
+    {
+      "table": "deliveries",
+      "sheet": "11物料到货批次",
+      "fields": [
+        "batch",
+        "planned_quantity",
+        "received_quantity",
+        "usable_quantity",
+        "planned_date",
+        "actual_date",
+        "shipment_no",
+        "receiver_name",
+        "shipment_method",
+        "shipment_time",
+        "notes",
+        "scope_id",
+        "material_id"
+      ],
+      "minimum_required": [
+        "batch",
+        "planned_quantity",
+        "planned_date",
+        "material_id"
+      ]
+    },
+    {
+      "table": "systems",
+      "sheet": "12系统与网络配置",
+      "fields": [
+        "record_kind",
+        "service_name",
+        "instance_key",
+        "endpoint_name",
+        "ip",
+        "subnet",
+        "gateway",
+        "vlan",
+        "port",
+        "url",
+        "account",
+        "credential_reference",
+        "connection_notes",
+        "notes",
+        "secret",
+        "remote_id",
+        "remote_password",
+        "task_id",
+        "device_id"
+      ],
+      "minimum_required": [
+        "record_kind",
+        "service_name"
+      ]
+    },
+    {
+      "table": "site_records",
+      "sheet": "13现场位置与设备分配",
+      "fields": [
+        "record_kind",
+        "category",
+        "item",
+        "contractor",
+        "hik_owner",
+        "period",
+        "progress_note",
+        "aisle",
+        "position",
+        "result_raw",
+        "notes",
+        "area",
+        "station",
+        "stu",
+        "allocation_status",
+        "rack_region",
+        "stu_secondary",
+        "task_id",
+        "device_id"
+      ],
+      "minimum_required": [
+        "record_kind"
+      ]
+    },
+    {
+      "table": "upgrades",
+      "sheet": "14升级记录",
+      "fields": [
+        "date",
+        "kind",
+        "package",
+        "content",
+        "publisher",
+        "performer",
+        "notes",
+        "device_id",
+        "task_id",
+        "system_id"
+      ],
+      "minimum_required": [
+        "date",
+        "kind",
+        "content",
+        "performer"
+      ]
+    },
+    {
+      "table": "tests",
+      "sheet": "15测试用例",
+      "fields": [
+        "category",
+        "content",
+        "planned_date",
+        "notes",
+        "active",
+        "task_id",
+        "device_id"
+      ],
+      "minimum_required": [
+        "category",
+        "content",
+        "active",
+        "task_id"
+      ]
+    },
+    {
+      "table": "requests",
+      "sheet": "16需求与改善",
+      "fields": [
+        "record_kind",
+        "name",
+        "detail",
+        "status",
+        "urgency",
+        "category",
+        "raised_at",
+        "owner",
+        "product_contact",
+        "is_new",
+        "change_submitted",
+        "customer_confirmed",
+        "package_ready",
+        "package_date",
+        "custom_order",
+        "tested_test_env",
+        "tested_prod_env",
+        "customer_feedback",
+        "notes",
+        "suggestion",
+        "solution",
+        "proposer",
+        "task_id"
+      ],
+      "minimum_required": [
+        "record_kind",
+        "name",
+        "status"
+      ]
+    },
+    {
+      "table": "risks",
+      "sheet": "17风险台账",
+      "fields": [
+        "module",
+        "name",
+        "level",
+        "description",
+        "response",
+        "identified_date",
+        "resolved_date",
+        "status",
+        "owner",
+        "notes",
+        "focus",
+        "task_id"
+      ],
+      "minimum_required": [
+        "name",
+        "level",
+        "description",
+        "status"
+      ]
+    },
+    {
+      "table": "documents",
+      "sheet": "18资料与附件",
+      "fields": [
+        "record_kind",
+        "name",
+        "filename",
+        "link",
+        "category",
+        "provider",
+        "version_date",
+        "status",
+        "available",
+        "owner",
+        "notes",
+        "translation",
+        "submitted_at",
+        "accepted_at",
+        "kind",
+        "hash",
+        "description",
+        "mapping_status",
+        "task_id"
+      ],
+      "minimum_required": [
+        "record_kind",
+        "name"
+      ]
+    },
+    {
+      "table": "training",
+      "sheet": "19客户培训记录",
+      "fields": [
+        "content",
+        "trainer",
+        "audience",
+        "participants",
+        "date",
+        "register_link",
+        "notes",
+        "task_id"
+      ],
+      "minimum_required": [
+        "content",
+        "trainer",
+        "date"
+      ]
+    },
+    {
+      "table": "staffing",
+      "sheet": "20人员投入计划",
+      "fields": [
+        "work",
+        "person",
+        "position",
+        "arrival",
+        "departure",
+        "duration",
+        "group",
+        "notes",
+        "task_id"
+      ],
+      "minimum_required": [
+        "work",
+        "person",
+        "arrival"
+      ]
+    },
+    {
+      "table": "attendance",
+      "sheet": "21人员每日投入与出勤",
+      "fields": [
+        "record_kind",
+        "name",
+        "construction",
+        "date",
+        "notes",
+        "crew",
+        "planned",
+        "actual",
+        "tomorrow",
+        "staffing_id",
+        "task_id",
+        "report_id"
+      ],
+      "minimum_required": [
+        "record_kind",
+        "name",
+        "date"
+      ]
+    },
+    {
+      "table": "resource_week",
+      "sheet": "22人力资源周计划",
+      "fields": [
+        "date",
+        "demand",
+        "people",
+        "remark",
+        "task_id"
+      ],
+      "minimum_required": [
+        "date",
+        "demand"
+      ]
+    },
+    {
+      "table": "reports",
+      "sheet": "23日报快照",
+      "fields": [
+        "summary",
+        "correction_reason"
+      ],
+      "minimum_required": []
+    },
+    {
+      "table": "daily_records",
+      "sheet": "24日报工作与协调",
+      "fields": [
+        "record_kind",
+        "date",
+        "work_note",
+        "remark",
+        "pm",
+        "engineers",
+        "category",
+        "today_plan",
+        "today_actual",
+        "evaluation",
+        "next_plan",
+        "coordination",
+        "owner",
+        "task_id",
+        "report_id"
+      ],
+      "minimum_required": [
+        "record_kind",
+        "date"
+      ]
+    },
+    {
+      "table": "report_history",
+      "sheet": "25历史导入与追溯",
+      "fields": [],
+      "minimum_required": []
+    },
+    {
+      "table": "calendar",
+      "sheet": "26工作日历",
+      "fields": [
+        "date",
+        "is_workday",
+        "reason"
+      ],
+      "minimum_required": [
+        "date",
+        "is_workday"
+      ]
+    },
+    {
+      "table": "baselines",
+      "sheet": "27计划基线",
+      "fields": [],
+      "minimum_required": []
+    },
+    {
+      "table": "journal",
+      "sheet": "28保存与变更记录",
+      "fields": [],
+      "minimum_required": []
+    },
+    {
+      "table": "custom_fields",
+      "sheet": "29动作参数与扩展",
+      "fields": [
+        "entity_type",
+        "entity_id",
+        "field_key",
+        "value",
+        "notes"
+      ],
+      "minimum_required": [
+        "entity_type",
+        "entity_id",
+        "field_key",
+        "value"
+      ]
+    },
+    {
+      "table": "instructions",
+      "sheet": "30项目填写要求",
+      "fields": [
+        "name",
+        "requirement",
+        "owner",
+        "reviewer",
+        "app_rule",
+        "notes",
+        "task_id"
+      ],
+      "minimum_required": [
+        "name",
+        "requirement"
+      ]
+    }
+  ],
+  "profiles": {
+    "scopes": {
+      "设备范围": [
+        "name",
+        "device_kind",
+        "device_model",
+        "planned_quantity",
+        "unit",
+        "navigation",
+        "notes"
+      ],
+      "业务范围": [
+        "name",
+        "work_area",
+        "notes"
+      ],
+      "实施批次": [
+        "name",
+        "batch_name",
+        "work_area",
+        "notes"
+      ]
+    },
+    "quantities": {
+      "日计划": [
+        "task_id",
+        "business_date",
+        "quantity",
+        "unit",
+        "notes"
+      ],
+      "实际执行": [
+        "task_id",
+        "business_date",
+        "execution_kind",
+        "quantity",
+        "unit",
+        "test_case_id",
+        "attempt",
+        "test_result",
+        "performed_by",
+        "reverses_id",
+        "reason",
+        "issue_id",
+        "notes"
+      ]
+    },
+    "systems": {
+      "default": [
+        "record_kind",
+        "service_name",
+        "instance_key",
+        "endpoint_name",
+        "ip",
+        "subnet",
+        "gateway",
+        "vlan",
+        "port",
+        "url",
+        "credential_reference",
+        "connection_notes",
+        "device_id",
+        "task_id",
+        "notes"
+      ],
+      "restricted": [
+        "account",
+        "secret",
+        "remote_id",
+        "remote_password"
+      ]
+    },
+    "materials": {
+      "合同物料": [
+        "name",
+        "material_code",
+        "model",
+        "kind",
+        "module",
+        "unit",
+        "contract_quantity",
+        "ordered_quantity",
+        "task_id",
+        "notes"
+      ],
+      "补充物料": [
+        "name",
+        "material_code",
+        "model",
+        "unit",
+        "supplement_quantity",
+        "status",
+        "contact_name",
+        "expected_departure",
+        "carrier",
+        "task_id",
+        "notes"
+      ]
+    }
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "version": "device-workflow.v7",
+  "baseWorkbook": "0.6.0",
+  "cloudReady": false,
+  "description": "本地原型增量契约。正式写回前需将新增列及选项同步至既有工作表并重新验收。",
+  "fields": {
+    "project": [
+      { "key": "site_wifi_ssid", "label": "现场 Wi-Fi SSID", "type": "text" },
+      { "key": "site_wifi_credential_reference", "label": "现场 Wi-Fi 凭据入口", "type": "text" }
+    ],
+    "scopes": [
+      {
+        "key": "hardware_category",
+        "label": "硬件分类（可自定义）",
+        "type": "text"
+      },
+      {
+        "key": "network_policy",
+        "label": "默认入网与记录要求",
+        "type": "text",
+        "options": [
+          "待确认",
+          "入网并由我方记录",
+          "入网由客户负责，可不记录",
+          "无需入网",
+          "不适用"
+        ]
+      }
+    ],
+    "devices": [
+      {
+        "key": "network_policy",
+        "label": "本设备入网与记录要求（选填）",
+        "type": "text",
+        "options": [
+          "待确认",
+          "入网并由我方记录",
+          "入网由客户负责，可不记录",
+          "无需入网"
+        ]
+      },
+      {
+        "key": "firmware_version",
+        "label": "当前嵌入式版本",
+        "type": "text"
+      }
+    ],
+    "tasks": [
+      { "key": "test_completion_policy", "label": "测试完成规则", "type": "text", "options": ["通过后完成"] },
+      { "key": "progress_mode", "label": "百分比登记方式", "type": "text", "options": ["percent_overall", "percent_regions"] },
+      { "key": "execution_role", "label": "大节点用途", "type": "text", "options": ["汇总阶段", "直接执行"] },
+      {
+        "key": "work_content",
+        "label": "关联工作内容",
+        "type": "text",
+        "options": ["无", "网络信息", "系统与网络", "参数配置", "检查与质量记录", "自定义工作记录"]
+      },
+      {
+        "key": "work_area",
+        "label": "任务工作区域（选填）",
+        "type": "text"
+      },
+      {
+        "key": "hardware_category",
+        "label": "任务硬件分类（选填）",
+        "type": "text"
+      }
+    ],
+    "issues": [
+      { "key": "source_sheet", "label": "来源分表", "type": "text" },
+      { "key": "source_row", "label": "来源行号", "type": "integer" },
+      { "key": "source_number", "label": "原表问题编号", "type": "text" },
+      { "key": "source_status", "label": "原表问题状态", "type": "text" },
+      { "key": "source_severity", "label": "原表紧急程度", "type": "text" },
+      { "key": "reported_at", "label": "报障时间", "type": "datetime", "required": false },
+      { "key": "root_cause", "label": "根因分析", "type": "text", "required": false },
+      { "key": "temporary_solution", "label": "临时解决措施", "type": "text", "required": false },
+      { "key": "permanent_solution", "label": "永久解决方案", "type": "text", "required": false },
+      { "key": "resolution_effect", "label": "解决效果", "type": "text" },
+      { "key": "confirmed_by", "label": "确认人", "type": "text" },
+      {
+        "key": "environment",
+        "label": "发生环境",
+        "type": "text",
+        "options": ["测试环境", "生产环境"]
+      },
+      {
+        "key": "impact_scope",
+        "label": "影响范围说明",
+        "type": "text"
+      },
+      {
+        "key": "responsible_org",
+        "label": "责任方",
+        "type": "text"
+      }
+    ],
+    "systems": [
+      { "key": "network_profile_id", "label": "网段配置引用", "type": "text" },
+      { "key": "use_site_wifi", "label": "无线网络配置来源", "type": "text", "options": ["是", "否"] },
+      {
+        "key": "ssid",
+        "label": "无线 SSID（选填）",
+        "type": "text"
+      },
+      {
+        "key": "mac",
+        "label": "网卡 MAC 地址",
+        "type": "text"
+      },
+      {
+        "key": "current_version",
+        "label": "当前运行版本",
+        "type": "text"
+      }
+    ],
+    "site_records": [
+      {
+        "key": "scope_id",
+        "label": "项目范围",
+        "type": "text"
+      },
+      {
+        "key": "quantity",
+        "label": "分配数量",
+        "type": "number"
+      },
+      {
+        "key": "unit",
+        "label": "数量单位",
+        "type": "text"
+      }
+    ],
+    "upgrades": [
+      { "key": "department", "label": "部门", "type": "text" },
+      { "key": "environment", "label": "系统升级环境", "type": "text", "options": ["测试环境", "生产环境"] },
+      { "key": "registered_at", "label": "升级登记时间", "type": "datetime" },
+      { "key": "completed_at", "label": "实际升级时间", "type": "datetime" },
+      {
+        "key": "batch_id",
+        "label": "升级批次ID",
+        "type": "text"
+      },
+      {
+        "key": "before_version",
+        "label": "升级前版本",
+        "type": "text"
+      },
+      {
+        "key": "target_version",
+        "label": "目标版本",
+        "type": "text"
+      },
+      {
+        "key": "after_version",
+        "label": "实际升级后版本",
+        "type": "text"
+      },
+      {
+        "key": "reason",
+        "label": "升级原因",
+        "type": "text"
+      },
+      {
+        "key": "result",
+        "label": "升级结果",
+        "type": "text",
+        "options": ["待执行", "成功", "失败", "已回退"]
+      },
+      {
+        "key": "version_field",
+        "label": "版本属性键",
+        "type": "text"
+      }
+    ],
+    "links": [
+      {
+        "key": "verification_after_event_id",
+        "label": "本次验证起点事件ID",
+        "type": "text"
+      },
+      {
+        "key": "release_method",
+        "label": "解除方式（可选）",
+        "type": "text",
+        "options": ["误关联更正"]
+      }
+    ],
+    "custom_fields": [
+      {
+        "key": "work_kind",
+        "label": "工作记录类别",
+        "type": "text",
+        "options": ["参数配置", "检查与质量记录", "自定义工作记录"]
+      }
+    ],
+    "tests": [
+      { "key": "definition_revision", "label": "用例定义版本", "type": "integer" },
+      { "key": "uat_steps", "label": "UAT 步骤与接口定义", "type": "json" },
+      { "key": "owner_id", "label": "用例负责人", "type": "text" },
+      { "key": "owner_name", "label": "用例负责人姓名", "type": "text" },
+      { "key": "source_sheet", "label": "来源分表", "type": "text" },
+      { "key": "source_row", "label": "来源行号", "type": "integer" },
+      { "key": "source_issue_no", "label": "来源问题编号", "type": "text" },
+      { "key": "source_issue_id", "label": "关联来源问题ID", "type": "text" },
+      { "key": "source_issue_status", "label": "原表问题状态", "type": "text" }
+    ],
+    "quantities": [
+      { "key": "verification_scope", "label": "升级验证范围", "type": "text", "options": ["单次系统升级"] },
+      { "key": "case_definition_revision", "label": "本轮用例定义版本", "type": "integer" },
+      { "key": "confirms_run_id", "label": "完成确认依据的测试轮次ID", "type": "text" },
+      { "key": "uat_steps", "label": "本轮步骤快照与实际报文", "type": "json" },
+      { "key": "progress_mode", "label": "实际进度方式", "type": "text", "options": ["percent_overall", "percent_regions"] },
+      { "key": "progress_payload", "label": "百分比进度快照", "type": "text" },
+      {
+        "key": "work_confirmed",
+        "label": "本次验证完成确认",
+        "type": "boolean"
+      }
+    ]
+  },
+  "options": {
+    "quantities.execution_kind": ["百分比进度"],
+    "members.role": ["售前/解决方案"],
+    "scopes.kind": ["施工范围"],
+    "site_records.record_kind": [
+      "固定设备安装",
+      "停车点关联",
+      "充电点关联",
+      "作业分组",
+      "业务服务范围",
+      "机械测试分配"
+    ],
+    "site_records.allocation_status": [
+      "待安装",
+      "安装中",
+      "已安装",
+      "待分配",
+      "已分配",
+      "已撤销"
+    ],
+    "systems.record_kind": [
+      "设备网络",
+      "服务器",
+      "系统软件",
+      "服务组件",
+      "数据库",
+      "网络设备",
+      "空闲IP",
+      "待核对"
+    ]
+  },
+  "overrides": {
+    "devices.nameplate": {"required": false, "required_when": {"in": ["kind", ["AGV", "AMR", "机器人"]]}, "note": "机器人铭牌型号按实际分类校验；其他设备型号选填，共用原字段，不另建重复字段。"}
+  },
+  "relations": [
+    "关联",
+    "工作内容",
+    "影响",
+    "阻隔",
+    "进度待复核",
+    "解决问题",
+    "验证",
+    "验证对象"
+  ],
+  "customDefinitionPolicy": {
+    "localStorage": "custom_definitions",
+    "cloudStorage": "既有SYS字段定义区域，沿用字段键、显示名称、对象类型、数据类型、单位、是否必填、是否启用、定义版本",
+    "rule": "新work_kind记录由表单维护一条按字段键唯一的定义，再将label/value_type/unit复制到29派生列。多个动作引用同一custom_value_id与定义，不生成新任务。旧扩展记录定义原样保留。缺少定义的早期本地工作记录在明确保存时补定义，云端连接前必须核对映射。",
+    "cloudReady": false
+  },
+  "executionKinds": ["动作验证"],
+  "compatibility": "新增字段缺失显示未填写；不反推历史完成或版本。12表旧task_id参与读取，多对多由08表保存。14表一对象一行，以batch_id分组。04表原mac保留，不自动复制到新网卡。05表scope_id选填，任务区域直接记work_area，不生成03范围；旧分类由scope读取。29表work_kind缺失的旧扩展记录原样保留，不自动归类。新参数/质量/自定义记录通过08工作内容链接设备或共享动作，不改变05/06完成事实。07表新增reported_at、root_cause、temporary_solution、permanent_solution均选填；reported_at表示实际报障时间，registered_at保留首次登记事实。旧resolution作为历史解决说明保留，旧记录缺失的根因、临时措施和永久方案不补推。问题时间保留旧日期或带时区时间戳，编辑至分钟时按项目时区存储UTC时间。",
+  "labels": {
+    "upgrades.package": "升级包/补丁包",
+    "upgrades.content": "更新内容",
+    "upgrades.publisher": "升级包/补丁包责任人",
+    "issues.title": "故障名称",
+    "issues.description": "故障描述",
+    "issues.severity": "故障等级",
+    "issues.issue_type": "故障类别",
+    "issues.proposer_name": "问题提出人",
+    "issues.owner_name": "责任人",
+    "issues.status": "问题状态",
+    "issues.resolution": "历史处理记录",
+    "site_records.rack_region": "安装区域（原货架区域）"
+  }
+}

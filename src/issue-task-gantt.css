@@ -1,0 +1,85 @@
+.issue-gantt-entry {
+  display:flex; align-items:center; gap:14px; width:100%; padding:14px 16px;
+  margin:0 0 18px; border:1px solid #cad5e4; border-radius:8px; background:#f7f9fc;
+  color:#304660; text-align:left; font:inherit; cursor:pointer;
+}
+.issue-gantt-entry:hover { background:#eef3f9; border-color:#93a7c3; }
+.issue-gantt-entry > svg { flex:none; }
+.issue-gantt-entry > span { flex:1; min-width:0; }
+.issue-gantt-entry strong,.issue-gantt-entry small { display:block; overflow-wrap:anywhere; }
+.issue-gantt-entry strong { font-size:14px; }
+.issue-gantt-entry small { margin-top:4px; color:var(--muted); font-size:12px; }
+.modal.wide:has(> .issue-gantt-body) {
+  width:min(1140px,100%); max-width:100%; height:min(780px,92dvh);
+  max-height:calc(100dvh - 32px); overflow:hidden;
+}
+.modal:has(> .issue-gantt-body) > header,.modal:has(> .issue-gantt-body) > footer { flex:none; }
+.issue-gantt-body {
+  padding:16px 24px; flex:1; min-height:0; display:flex; flex-direction:column;
+  --ig-columns:minmax(245px,36%) minmax(0,1fr);
+}
+.issue-gantt-tools { display:flex; align-items:center; gap:16px; }
+.issue-gantt-tools > input {
+  min-width:0; flex:1; height:38px; padding:0 10px; border:1px solid var(--border); border-radius:6px; font:inherit;
+}
+.issue-gantt-tools label,.issue-gantt-impacts label,.issue-gantt-title label {
+  display:flex; align-items:center; gap:7px; cursor:pointer;
+}
+.issue-gantt-body input[type="checkbox"] { flex:none; width:17px; height:17px; margin:0; accent-color:var(--coral-dark); }
+.issue-gantt-hint { margin:9px 0 14px; font-size:12px; color:var(--muted); line-height:1.5; }
+.issue-gantt-scroll { overflow:auto; min-height:0; border:1px solid var(--border); border-radius:8px; overscroll-behavior:contain; }
+.issue-gantt-header,.issue-gantt-row { display:grid; grid-template-columns:var(--ig-columns); align-items:stretch; }
+.issue-gantt-header {
+  position:sticky; top:0; z-index:1; background:#f4f6fa; border-bottom:1px solid #ced7e4;
+  font-size:12px; color:#43546e;
+}
+.issue-gantt-header > strong { align-self:center; padding:10px 14px; }
+.issue-gantt-header > div { padding-top:8px; border-left:1px solid var(--border); }
+.issue-gantt-header > div > strong { margin-left:7px; }
+.issue-gantt-header small { margin-left:8px; white-space:nowrap; font-weight:400; font-size:11px; }
+.issue-gantt-axis { position:relative; height:21px; margin-top:4px; background:var(--ig-grid,none); font-size:11px; color:var(--muted); }
+.issue-gantt-axis span { position:absolute; padding-left:3px; line-height:20px; white-space:nowrap; }
+.issue-gantt-item { border-bottom:1px solid #e7ebf2; }
+.issue-gantt-item:last-child { border-bottom:0; }
+.issue-gantt-item.selected { background:#fff7f4; }
+.issue-gantt-title {
+  min-width:0; display:flex; align-items:center; gap:4px; padding:8px 8px 8px calc(12px + var(--ig-depth,0) * 14px);
+  min-height:43px;
+}
+.issue-gantt-title .icon-btn { flex:none; width:24px; height:28px; }
+.issue-gantt-title label { min-width:0; }
+.issue-gantt-name { min-width:0; overflow-wrap:anywhere; line-height:1.35; }
+.issue-gantt-name b { font-size:13px; font-weight:600; }
+.issue-gantt-name small { display:block; margin-top:3px; color:var(--muted); font-size:11px; }
+.issue-gantt-lane { min-width:0; position:relative; align-content:center; border-left:1px solid var(--border); background:var(--ig-grid,none); }
+.issue-gantt-lane small { padding-left:7px; color:var(--muted); }
+.issue-gantt-bar {
+  position:absolute; top:50%; transform:translateY(-50%); height:9px; min-width:2px;
+  max-width:100%; border-radius:3px; background:#bcaaf5;
+}
+.issue-gantt-bar.summary { height:5px; background:#8a78ac; }
+.issue-gantt-bar.point { width:8px; height:8px; transform:translate(-50%,-50%) rotate(45deg); border-radius:1px; }
+.selected .issue-gantt-bar { background:#8164c5; }
+.issue-gantt-impacts {
+  display:flex; flex-wrap:wrap; align-items:center; gap:5px 22px; min-width:0;
+  margin:0; padding:5px 12px 9px 32px; border:0; color:#5c3634; font-size:12px;
+}
+.issue-gantt-impacts legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.issue-gantt-impacts label { padding:4px 0; }
+.issue-gantt-impacts small { flex-basis:100%; color:var(--muted); }
+.issue-gantt-empty { padding:20px 12px; text-align:center; color:var(--muted); }
+@media (max-width:680px) {
+  .modal-backdrop:has(.issue-gantt-body) { padding:6px; }
+  .modal.wide:has(> .issue-gantt-body) { height:calc(100dvh - 12px); max-height:calc(100dvh - 12px); }
+  .modal:has(> .issue-gantt-body) > header { padding:14px; }
+  .issue-gantt-body { padding:12px 10px; --ig-columns:minmax(0,51%) minmax(0,1fr); }
+  .issue-gantt-tools { gap:8px; flex-wrap:wrap; font-size:12px; }
+  .issue-gantt-tools > input { flex:1 1 175px; }
+  .issue-gantt-hint { margin:7px 0 10px; }
+  .issue-gantt-title { padding-left:calc(3px + var(--ig-depth,0) * 5px); }
+  .issue-gantt-name b { font-size:12px; }
+  .issue-gantt-axis span:nth-child(even) { display:none; }
+  .issue-gantt-axis span { font-size:10px; }
+  .issue-gantt-header small { display:block; margin:3px 0 0 7px; font-size:10px; }
+  .issue-gantt-impacts { padding-left:12px; gap:4px 12px; }
+}

@@ -1,0 +1,36 @@
+.overview-work ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.overview-work li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.overview-work-name { min-width: 0; }
+.overview-work-name > button { text-align: left; }
+.overview-work-name small { display: block; color: var(--muted); margin-top: 4px; }
+.overview-work li > .task-status-facts { grid-column: 1 / -1; }
+.execution-count, .overview-open-label {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.overview-open-label { justify-content: flex-end; font-size: 12px; }
+@media (max-width: 760px) {
+  .overview-heading .phase-label { display: inline-block; white-space: nowrap; }
+  .overview-work li > button.btn.small { min-height: 40px; }
+  .overview-work .execution-count > button.link-btn { min-height: 36px; }
+  .execution-picker-open .overview-open-label { flex-shrink: 0; }
+}
+
+/* Shortfall between plan and actual on the overview progress chart. */
+.progress-chart .progress-shortfall { fill: #e5484d; fill-opacity: .2; stroke: none; }
+.progress-chart .progress-gap line { stroke: #d93a4a; stroke-width: 2; stroke-dasharray: 4 3; }
+.progress-chart .progress-gap text { fill: #c0262f; font-weight: 700; font-size: 13px; }
+.chart-legend .shortfall-dot { display: inline-block; width: 12px; height: 8px; border-radius: 2px; background: rgba(229, 72, 77, .35); }

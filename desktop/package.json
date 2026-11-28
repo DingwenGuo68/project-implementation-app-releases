@@ -1,0 +1,18 @@
+{
+  "name": "project-implementation-desktop",
+  "productName": "项目实施App",
+  "version": "0.4.72",
+  "private": true,
+  "description": "项目实施 App 桌面版（内置云文档读写）",
+  "author": "DingwenGuo68",
+  "main": "main.cjs",
+  "scripts": {
+    "prepare-app": "node scripts/prepare.mjs",
+    "start": "node scripts/prepare.mjs && electron .",
+    "dist": "node scripts/prepare.mjs && electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  }
+}

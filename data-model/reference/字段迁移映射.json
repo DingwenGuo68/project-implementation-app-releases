@@ -1,0 +1,7602 @@
+[
+  {
+    "source_table": "project",
+    "source_field": "name",
+    "source_label": "项目名称",
+    "disposition": "保留",
+    "targets": [
+      "project.name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "project",
+    "source_field": "number",
+    "source_label": "项目编号",
+    "disposition": "保留",
+    "targets": [
+      "project.number"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "project",
+    "source_field": "customer",
+    "source_label": "客户名称",
+    "disposition": "保留",
+    "targets": [
+      "project.customer"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "project",
+    "source_field": "location",
+    "source_label": "实施地点",
+    "disposition": "保留",
+    "targets": [
+      "project.location"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "project",
+    "source_field": "pm_name",
+    "source_label": "项目负责人",
+    "disposition": "保留",
+    "targets": [
+      "project.pm_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "project",
+    "source_field": "planned_start",
+    "source_label": "计划开始",
+    "disposition": "保留",
+    "targets": [
+      "project.planned_start"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "project",
+    "source_field": "planned_finish",
+    "source_label": "计划完成",
+    "disposition": "保留",
+    "targets": [
+      "project.planned_finish"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "project",
+    "source_field": "timezone",
+    "source_label": "项目时区",
+    "disposition": "保留",
+    "targets": [
+      "project.timezone"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "project",
+    "source_field": "calendar",
+    "source_label": "默认工作周",
+    "disposition": "保留",
+    "targets": [
+      "project.calendar"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "project",
+    "source_field": "threshold",
+    "source_label": "超时阈值工作日",
+    "disposition": "合并",
+    "targets": [
+      "project.p1_days"
+    ],
+    "reason": "按P1/P2/P3分别保存阈值；旧统一值只有在分级值为空时作为初始化建议"
+  },
+  {
+    "source_table": "project",
+    "source_field": "notes",
+    "source_label": "备注",
+    "disposition": "保留",
+    "targets": [
+      "project.notes"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "project",
+    "source_field": "ps_no",
+    "source_label": "PS号",
+    "disposition": "保留",
+    "targets": [
+      "project.ps_no"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "project",
+    "source_field": "customer_address",
+    "source_label": "客户地址",
+    "disposition": "保留",
+    "targets": [
+      "project.customer_address"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "project",
+    "source_field": "p1_days",
+    "source_label": "P1超时阈值工作日",
+    "disposition": "保留",
+    "targets": [
+      "project.p1_days"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "project",
+    "source_field": "p2_days",
+    "source_label": "P2超时阈值工作日",
+    "disposition": "保留",
+    "targets": [
+      "project.p2_days"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "project",
+    "source_field": "p3_days",
+    "source_label": "P3超时阈值工作日",
+    "disposition": "保留",
+    "targets": [
+      "project.p3_days"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "project",
+    "source_field": "source_sheet",
+    "source_label": "原表名称",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "project",
+    "source_field": "source_row",
+    "source_label": "原记录位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "project",
+    "source_field": "pm_id",
+    "source_label": "PM成员ID",
+    "disposition": "保留",
+    "targets": [
+      "project.pm_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "project",
+    "source_field": "active_baseline_id",
+    "source_label": "当前基线ID",
+    "disposition": "统一名称",
+    "targets": [
+      "project.comparison_baseline_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "project",
+    "source_field": "schema_version",
+    "source_label": "数据结构版本",
+    "disposition": "保留",
+    "targets": [
+      "project.schema_version"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "project",
+    "source_field": "mode",
+    "source_label": "文件用途",
+    "disposition": "保留",
+    "targets": [
+      "project.mode"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "project",
+    "source_field": "project_id",
+    "source_label": "项目ID",
+    "disposition": "保留",
+    "targets": [
+      "project.project_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "project",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "project.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "project",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "project.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "project",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "project.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "project",
+    "source_field": "source_record_id",
+    "source_label": "来源记录ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "project",
+    "source_field": "action_library_version",
+    "source_label": "动作库版本",
+    "disposition": "保留",
+    "targets": [
+      "project.action_library_version"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "project",
+    "source_field": "progress_method",
+    "source_label": "项目进度统计方式",
+    "disposition": "保留",
+    "targets": [
+      "project.progress_method"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "project",
+    "source_field": "initialization_status",
+    "source_label": "项目初始化状态",
+    "disposition": "保留",
+    "targets": [
+      "project.initialization_status"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "project",
+    "source_field": "bound_file_token",
+    "source_label": "绑定云文件标识",
+    "disposition": "保留",
+    "targets": [
+      "project.bound_file_token"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "project",
+    "source_field": "initialized_at",
+    "source_label": "项目初始化时间",
+    "disposition": "保留",
+    "targets": [
+      "project.initialized_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "project",
+    "source_field": "initialization_request_id",
+    "source_label": "初始化请求标识",
+    "disposition": "保留",
+    "targets": [
+      "project.initialization_request_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "members",
+    "source_field": "name",
+    "source_label": "姓名",
+    "disposition": "保留",
+    "targets": [
+      "members.name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "members",
+    "source_field": "role",
+    "source_label": "项目角色",
+    "disposition": "保留",
+    "targets": [
+      "members.role"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "members",
+    "source_field": "organization",
+    "source_label": "公司",
+    "disposition": "保留",
+    "targets": [
+      "members.organization"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "members",
+    "source_field": "account",
+    "source_label": "平台账号",
+    "disposition": "统一名称",
+    "targets": [
+      "members.platform_uid"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "members",
+    "source_field": "email",
+    "source_label": "邮箱",
+    "disposition": "保留",
+    "targets": [
+      "members.email"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "members",
+    "source_field": "phone",
+    "source_label": "电话",
+    "disposition": "保留",
+    "targets": [
+      "members.phone"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "members",
+    "source_field": "active",
+    "source_label": "是否在用",
+    "disposition": "保留",
+    "targets": [
+      "members.active"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "members",
+    "source_field": "notes",
+    "source_label": "备注",
+    "disposition": "保留",
+    "targets": [
+      "members.notes"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "members",
+    "source_field": "department",
+    "source_label": "部门/组",
+    "disposition": "保留",
+    "targets": [
+      "members.department"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "members",
+    "source_field": "position",
+    "source_label": "岗位",
+    "disposition": "统一名称",
+    "targets": [
+      "members.position"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "members",
+    "source_field": "contact",
+    "source_label": "联系方式",
+    "disposition": "统一名称",
+    "targets": [
+      "members.other_contact"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "members",
+    "source_field": "source_sheet",
+    "source_label": "原表名称",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "members",
+    "source_field": "source_row",
+    "source_label": "原记录位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "members",
+    "source_field": "member_id",
+    "source_label": "成员ID",
+    "disposition": "保留",
+    "targets": [
+      "members.member_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "members",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "members.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "members",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "members.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "members",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "members.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "members",
+    "source_field": "source_record_id",
+    "source_label": "来源记录ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "scopes",
+    "source_field": "name",
+    "source_label": "范围名称",
+    "disposition": "保留",
+    "targets": [
+      "scopes.name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "scopes",
+    "source_field": "kind",
+    "source_label": "范围类型",
+    "disposition": "保留",
+    "targets": [
+      "scopes.kind"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "scopes",
+    "source_field": "planned_quantity",
+    "source_label": "计划数量",
+    "disposition": "保留",
+    "targets": [
+      "scopes.planned_quantity"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "scopes",
+    "source_field": "unit",
+    "source_label": "数量单位",
+    "disposition": "保留",
+    "targets": [
+      "scopes.unit"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "scopes",
+    "source_field": "navigation",
+    "source_label": "导航方式",
+    "disposition": "保留",
+    "targets": [
+      "scopes.navigation"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "scopes",
+    "source_field": "region",
+    "source_label": "区域",
+    "disposition": "统一名称",
+    "targets": [
+      "scopes.work_area"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "scopes",
+    "source_field": "batch",
+    "source_label": "批次",
+    "disposition": "统一名称",
+    "targets": [
+      "scopes.batch_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "scopes",
+    "source_field": "notes",
+    "source_label": "说明",
+    "disposition": "保留",
+    "targets": [
+      "scopes.notes"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "scopes",
+    "source_field": "source_sheet",
+    "source_label": "原表名称",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "scopes",
+    "source_field": "source_row",
+    "source_label": "原记录位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "scopes",
+    "source_field": "scope_id",
+    "source_label": "范围ID",
+    "disposition": "保留",
+    "targets": [
+      "scopes.scope_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "scopes",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "scopes.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "scopes",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "scopes.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "scopes",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "scopes.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "scopes",
+    "source_field": "source_record_id",
+    "source_label": "来源记录ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "devices",
+    "source_field": "kind",
+    "source_label": "设备类型",
+    "disposition": "保留",
+    "targets": [
+      "devices.kind"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "devices",
+    "source_field": "nameplate",
+    "source_label": "铭牌型号",
+    "disposition": "保留",
+    "targets": [
+      "devices.nameplate"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "devices",
+    "source_field": "material_code",
+    "source_label": "物料代码",
+    "disposition": "保留",
+    "targets": [
+      "devices.material_code"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "devices",
+    "source_field": "vehicle_no",
+    "source_label": "车号",
+    "disposition": "保留",
+    "targets": [
+      "devices.vehicle_no"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "devices",
+    "source_field": "equipment_no",
+    "source_label": "其他设备编号",
+    "disposition": "保留",
+    "targets": [
+      "devices.equipment_no"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "devices",
+    "source_field": "mac",
+    "source_label": "MAC地址",
+    "disposition": "保留",
+    "targets": [
+      "devices.mac"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "devices",
+    "source_field": "sn",
+    "source_label": "SN序列号",
+    "disposition": "保留",
+    "targets": [
+      "devices.sn"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "devices",
+    "source_field": "software_identifier",
+    "source_label": "软件标识符",
+    "disposition": "保留",
+    "targets": [
+      "devices.software_identifier"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "devices",
+    "source_field": "factory_version",
+    "source_label": "出厂嵌入式版本",
+    "disposition": "保留",
+    "targets": [
+      "devices.factory_version"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "devices",
+    "source_field": "current_version",
+    "source_label": "当前运行版本",
+    "disposition": "保留",
+    "targets": [
+      "devices.current_version"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "devices",
+    "source_field": "region",
+    "source_label": "区域",
+    "disposition": "统一名称",
+    "targets": [
+      "devices.installed_location"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "devices",
+    "source_field": "batch",
+    "source_label": "批次",
+    "disposition": "统一名称",
+    "targets": [
+      "devices.implementation_batch"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "devices",
+    "source_field": "arrival_date",
+    "source_label": "到货日期",
+    "disposition": "保留",
+    "targets": [
+      "devices.arrival_date"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "devices",
+    "source_field": "notes",
+    "source_label": "备注",
+    "disposition": "保留",
+    "targets": [
+      "devices.notes"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "devices",
+    "source_field": "source_sequence",
+    "source_label": "原表序号",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原表序号用于追溯，不作设备身份；用车号/设备编号/SN与设备ID区分"
+  },
+  {
+    "source_table": "devices",
+    "source_field": "source_sheet",
+    "source_label": "原表名称",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "devices",
+    "source_field": "source_row",
+    "source_label": "原记录位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "devices",
+    "source_field": "scope_id",
+    "source_label": "主范围ID",
+    "disposition": "保留",
+    "targets": [
+      "devices.scope_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "devices",
+    "source_field": "device_id",
+    "source_label": "设备ID",
+    "disposition": "保留",
+    "targets": [
+      "devices.device_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "devices",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "devices.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "devices",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "devices.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "devices",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "devices.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "devices",
+    "source_field": "source_record_id",
+    "source_label": "来源记录ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "record_kind",
+    "source_label": "计划记录类别",
+    "disposition": "合并",
+    "targets": [
+      "tasks.node_type"
+    ],
+    "reason": "合并为大节点/小节点/实施动作，一个层级树"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "wbs",
+    "source_label": "WBS展示编号",
+    "disposition": "保留",
+    "targets": [
+      "tasks.wbs"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "name",
+    "source_label": "任务名称",
+    "disposition": "保留",
+    "targets": [
+      "tasks.name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "plan_level",
+    "source_label": "计划层级",
+    "disposition": "保留",
+    "targets": [
+      "tasks.plan_level"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "parent_name",
+    "source_label": "上级任务",
+    "disposition": "保留",
+    "targets": [
+      "tasks.parent_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "owner_name",
+    "source_label": "责任人",
+    "disposition": "保留",
+    "targets": [
+      "tasks.owner_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "planned_start",
+    "source_label": "计划开始",
+    "disposition": "保留",
+    "targets": [
+      "tasks.planned_start"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "planned_finish",
+    "source_label": "计划完成",
+    "disposition": "保留",
+    "targets": [
+      "tasks.planned_finish"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "actual_start",
+    "source_label": "实际开始",
+    "disposition": "保留",
+    "targets": [
+      "tasks.actual_start"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "actual_finish",
+    "source_label": "实际完成",
+    "disposition": "保留",
+    "targets": [
+      "tasks.actual_finish"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "status",
+    "source_label": "执行状态",
+    "disposition": "保留",
+    "targets": [
+      "tasks.status"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "node_type",
+    "source_label": "节点类型",
+    "disposition": "保留",
+    "targets": [
+      "tasks.node_type"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "category",
+    "source_label": "分类",
+    "disposition": "保留",
+    "targets": [
+      "tasks.category"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "measure",
+    "source_label": "计量方式",
+    "disposition": "保留",
+    "targets": [
+      "tasks.measure"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "planned_quantity",
+    "source_label": "计划总数量",
+    "disposition": "保留",
+    "targets": [
+      "tasks.planned_quantity"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "unit",
+    "source_label": "计量单位",
+    "disposition": "保留",
+    "targets": [
+      "tasks.unit"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "forecast_finish",
+    "source_label": "预测完成",
+    "disposition": "保留",
+    "targets": [
+      "tasks.forecast_finish"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "notes",
+    "source_label": "备注",
+    "disposition": "保留",
+    "targets": [
+      "tasks.notes"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "source_main_no",
+    "source_label": "主节点序号 No",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "旧计划/施工来源信息进入25追溯；当前层级、数量和日期由当前字段维护"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "source_main_name",
+    "source_label": "主任务 Task List",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "旧计划/施工来源信息进入25追溯；当前层级、数量和日期由当前字段维护"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "source_output",
+    "source_label": "对应表格关联输出",
+    "disposition": "保留",
+    "targets": [
+      "tasks.source_output"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "calendar_days",
+    "source_label": "自然日工期 Calender days",
+    "disposition": "保留",
+    "targets": [
+      "tasks.calendar_days"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "working_days",
+    "source_label": "工作日工期 Working Days",
+    "disposition": "保留",
+    "targets": [
+      "tasks.working_days"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "deviation_days",
+    "source_label": "原表偏差 Deviation Days",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "历史偏差是旧口径值；当前App分别计算当前计划/基线与实际差异"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "responsible_org",
+    "source_label": "责任组织",
+    "disposition": "保留",
+    "targets": [
+      "tasks.responsible_org"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "original_wbs",
+    "source_label": "原主计划编号",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "旧计划/施工来源信息进入25追溯；当前层级、数量和日期由当前字段维护"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "original_name",
+    "source_label": "原主计划名称",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "旧计划/施工来源信息进入25追溯；当前层级、数量和日期由当前字段维护"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "applicability",
+    "source_label": "适用状态",
+    "disposition": "保留",
+    "targets": [
+      "tasks.applicability"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "stat_role",
+    "source_label": "统计角色",
+    "disposition": "保留",
+    "targets": [
+      "tasks.stat_role"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "library_id",
+    "source_label": "动作模板编号",
+    "disposition": "保留",
+    "targets": [
+      "tasks.library_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "source_detail",
+    "source_label": "动作来源与归类依据",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "旧计划/施工来源信息进入25追溯；当前层级、数量和日期由当前字段维护"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "construction_f02",
+    "source_label": "序号",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "旧计划/施工来源信息进入25追溯；当前层级、数量和日期由当前字段维护"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "construction_f03",
+    "source_label": "工序",
+    "disposition": "合并",
+    "targets": [
+      "tasks.name"
+    ],
+    "reason": "工序名称归入任务名称；与任务名称冲突时保留原值到25待核对"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "construction_f04",
+    "source_label": "施工内容",
+    "disposition": "统一名称",
+    "targets": [
+      "tasks.detail"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "construction_f05",
+    "source_label": "总工程量",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "旧计划/施工来源信息进入25追溯；当前层级、数量和日期由当前字段维护"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "construction_f06",
+    "source_label": "完成量",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "旧计划/施工来源信息进入25追溯；当前层级、数量和日期由当前字段维护"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "construction_f07",
+    "source_label": "进度",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "旧计划/施工来源信息进入25追溯；当前层级、数量和日期由当前字段维护"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "construction_f08",
+    "source_label": "最大投入人数",
+    "disposition": "统一名称",
+    "targets": [
+      "tasks.max_staff"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "construction_f09",
+    "source_label": "开始 时间",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "旧计划/施工来源信息进入25追溯；当前层级、数量和日期由当前字段维护"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "construction_f10",
+    "source_label": "完成 时间",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "旧计划/施工来源信息进入25追溯；当前层级、数量和日期由当前字段维护"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "construction_f11",
+    "source_label": "时长",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "旧计划/施工来源信息进入25追溯；当前层级、数量和日期由当前字段维护"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "construction_kind",
+    "source_label": "施工类别",
+    "disposition": "统一名称",
+    "targets": [
+      "tasks.work_type"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "construction_notes",
+    "source_label": "补充说明",
+    "disposition": "合并",
+    "targets": [
+      "tasks.notes"
+    ],
+    "reason": "补充说明合并备注，按原字段名保留段落"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "source_sheet",
+    "source_label": "原表名称",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "source_row",
+    "source_label": "原记录位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "parent_id",
+    "source_label": "上级任务ID",
+    "disposition": "保留",
+    "targets": [
+      "tasks.parent_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "owner_id",
+    "source_label": "负责人ID",
+    "disposition": "保留",
+    "targets": [
+      "tasks.owner_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "scope_id",
+    "source_label": "主范围ID",
+    "disposition": "保留",
+    "targets": [
+      "tasks.scope_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "task_id",
+    "source_label": "任务ID",
+    "disposition": "保留",
+    "targets": [
+      "tasks.task_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "tasks.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "tasks.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "tasks.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "source_record_id",
+    "source_label": "来源记录ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "source_ref",
+    "source_label": "原表位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "construction_source_id",
+    "source_label": "施工来源记录ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "旧计划/施工来源信息进入25追溯；当前层级、数量和日期由当前字段维护"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "progress_weight",
+    "source_label": "同级统计权重",
+    "disposition": "保留",
+    "targets": [
+      "tasks.progress_weight"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "quantity_source",
+    "source_label": "任务数量统计来源",
+    "disposition": "保留",
+    "targets": [
+      "tasks.quantity_source"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tasks",
+    "source_field": "test_count_basis",
+    "source_label": "测试完成计数口径",
+    "disposition": "保留",
+    "targets": [
+      "tasks.test_count_basis"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "record_kind",
+    "source_label": "数量记录类别",
+    "disposition": "保留",
+    "targets": [
+      "quantities.record_kind"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "task_name",
+    "source_label": "任务名称",
+    "disposition": "保留",
+    "targets": [
+      "quantities.task_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "business_date",
+    "source_label": "计划日期",
+    "disposition": "统一名称",
+    "targets": [
+      "quantities.business_date"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "quantity",
+    "source_label": "计划完成数量",
+    "disposition": "统一名称",
+    "targets": [
+      "quantities.quantity"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "notes",
+    "source_label": "备注",
+    "disposition": "保留",
+    "targets": [
+      "quantities.notes"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "execution_business_date",
+    "source_label": "业务日期",
+    "disposition": "合并",
+    "targets": [
+      "quantities.business_date"
+    ],
+    "reason": "记录类别决定计划日期或实际业务日期，同一行只用一个日期"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "delta",
+    "source_label": "完成数量变化",
+    "disposition": "合并",
+    "targets": [
+      "quantities.quantity"
+    ],
+    "reason": "统一数量列；日计划为计划量，数量确认正数，更正为负数"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "performer_name",
+    "source_label": "执行人",
+    "disposition": "保留",
+    "targets": [
+      "quantities.performer_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "reason",
+    "source_label": "完成或调整说明",
+    "disposition": "保留",
+    "targets": [
+      "quantities.reason"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "construction_name",
+    "source_label": "工序或施工内容",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "历史施工刻度先核对日期/任务/数值；不得直接混入当前实际完成量"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "construction_daily_record_kind",
+    "source_label": "记录类别",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "历史施工刻度先核对日期/任务/数值；不得直接混入当前实际完成量"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "date",
+    "source_label": "日期",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "历史施工刻度先核对日期/任务/数值；不得直接混入当前实际完成量"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "raw_period",
+    "source_label": "原月份日期刻度",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "历史施工刻度先核对日期/任务/数值；不得直接混入当前实际完成量"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "raw_row_label",
+    "source_label": "原行标题",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "历史施工刻度先核对日期/任务/数值；不得直接混入当前实际完成量"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "raw_value",
+    "source_label": "原记录值",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "历史施工刻度先核对日期/任务/数值；不得直接混入当前实际完成量"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "normalized_value",
+    "source_label": "确认后数值",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "历史施工刻度先核对日期/任务/数值；不得直接混入当前实际完成量"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "time_status",
+    "source_label": "时间确认状态",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "历史施工刻度先核对日期/任务/数值；不得直接混入当前实际完成量"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "construction_daily_notes",
+    "source_label": "补充说明",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "历史施工刻度先核对日期/任务/数值；不得直接混入当前实际完成量"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "unit",
+    "source_label": "数量单位",
+    "disposition": "保留",
+    "targets": [
+      "quantities.unit"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "attempt",
+    "source_label": "测试轮次",
+    "disposition": "保留",
+    "targets": [
+      "quantities.attempt"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "test_result",
+    "source_label": "测试结果",
+    "disposition": "保留",
+    "targets": [
+      "quantities.test_result"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "first_completion",
+    "source_label": "是否首次完成",
+    "disposition": "计算派生",
+    "targets": [
+      "tests.completion_state"
+    ],
+    "reason": "从任务模式/有效确认记录计算，不单独填写"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "counting_source",
+    "source_label": "数量统计来源",
+    "disposition": "计算派生",
+    "targets": [
+      "tasks.quantity_source"
+    ],
+    "reason": "从任务模式/有效确认记录计算，不单独填写"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "source_sheet",
+    "source_label": "原表名称",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "source_row",
+    "source_label": "原记录位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "task_id",
+    "source_label": "任务ID",
+    "disposition": "保留",
+    "targets": [
+      "quantities.task_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "record_id",
+    "source_label": "记录ID",
+    "disposition": "保留",
+    "targets": [
+      "quantities.record_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "quantities.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "quantities.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "quantities.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "source_record_id",
+    "source_label": "来源记录ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "performed_by",
+    "source_label": "执行者ID",
+    "disposition": "保留",
+    "targets": [
+      "quantities.performed_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "reverses_id",
+    "source_label": "更正原记录ID",
+    "disposition": "保留",
+    "targets": [
+      "quantities.reverses_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "source_ref",
+    "source_label": "原表位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "construction_id",
+    "source_label": "施工记录ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "历史施工刻度先核对日期/任务/数值；不得直接混入当前实际完成量"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "test_case_id",
+    "source_label": "测试用例ID",
+    "disposition": "保留",
+    "targets": [
+      "quantities.test_case_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "issue_id",
+    "source_label": "关联问题ID",
+    "disposition": "保留",
+    "targets": [
+      "quantities.issue_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "quantities",
+    "source_field": "execution_kind",
+    "source_label": "执行记录类型",
+    "disposition": "保留",
+    "targets": [
+      "quantities.execution_kind"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "sequence",
+    "source_label": "序号",
+    "disposition": "保留",
+    "targets": [
+      "issues.sequence"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "description",
+    "source_label": "问题描述",
+    "disposition": "保留",
+    "targets": [
+      "issues.description"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "issue_type",
+    "source_label": "类型",
+    "disposition": "保留",
+    "targets": [
+      "issues.issue_type"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "severity",
+    "source_label": "紧急",
+    "disposition": "保留",
+    "targets": [
+      "issues.severity"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "status",
+    "source_label": "状态",
+    "disposition": "保留",
+    "targets": [
+      "issues.status"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "proposer_name",
+    "source_label": "提出人",
+    "disposition": "保留",
+    "targets": [
+      "issues.proposer_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "owner_name",
+    "source_label": "责任人",
+    "disposition": "保留",
+    "targets": [
+      "issues.owner_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "discovery_party",
+    "source_label": "问题发现方",
+    "disposition": "保留",
+    "targets": [
+      "issues.discovery_party"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "discovered_at",
+    "source_label": "发现时间",
+    "disposition": "保留",
+    "targets": [
+      "issues.discovered_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "resolution",
+    "source_label": "处理方法&解决方案",
+    "disposition": "保留",
+    "targets": [
+      "issues.resolution"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "resolved_at",
+    "source_label": "实际解决时间",
+    "disposition": "保留",
+    "targets": [
+      "issues.resolved_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "external_no",
+    "source_label": "问题单号",
+    "disposition": "保留",
+    "targets": [
+      "issues.external_no"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "resolution_workdays",
+    "source_label": "问题单解决周期",
+    "disposition": "保留",
+    "targets": [
+      "issues.resolution_workdays"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "notes",
+    "source_label": "备注",
+    "disposition": "保留",
+    "targets": [
+      "issues.notes"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "occurred_at",
+    "source_label": "发生时间",
+    "disposition": "保留",
+    "targets": [
+      "issues.occurred_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "title",
+    "source_label": "问题标题",
+    "disposition": "保留",
+    "targets": [
+      "issues.title"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "registered_at",
+    "source_label": "首次登记时间",
+    "disposition": "保留",
+    "targets": [
+      "issues.registered_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "reporter_name",
+    "source_label": "填报人",
+    "disposition": "保留",
+    "targets": [
+      "issues.reporter_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "closed_at",
+    "source_label": "实际关闭时间",
+    "disposition": "保留",
+    "targets": [
+      "issues.closed_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "phase",
+    "source_label": "项目阶段",
+    "disposition": "保留",
+    "targets": [
+      "issues.phase"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "next_action",
+    "source_label": "下一步动作",
+    "disposition": "保留",
+    "targets": [
+      "issues.next_action"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "expected_release",
+    "source_label": "预计解除日期",
+    "disposition": "保留",
+    "targets": [
+      "issues.expected_release"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "source_sheet",
+    "source_label": "原表名称",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "source_row",
+    "source_label": "原记录位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "proposer_id",
+    "source_label": "提出人成员ID",
+    "disposition": "保留",
+    "targets": [
+      "issues.proposer_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "owner_id",
+    "source_label": "责任成员ID",
+    "disposition": "保留",
+    "targets": [
+      "issues.owner_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "reported_by",
+    "source_label": "填报成员ID",
+    "disposition": "保留",
+    "targets": [
+      "issues.reported_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "issue_id",
+    "source_label": "问题ID",
+    "disposition": "保留",
+    "targets": [
+      "issues.issue_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "issues.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "issues.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "issues.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "issues",
+    "source_field": "source_record_id",
+    "source_label": "来源记录ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "links",
+    "source_field": "relation",
+    "source_label": "关系类型",
+    "disposition": "保留",
+    "targets": [
+      "links.relation"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "links",
+    "source_field": "source_type",
+    "source_label": "来源类型",
+    "disposition": "保留",
+    "targets": [
+      "links.source_type"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "links",
+    "source_field": "source_name",
+    "source_label": "来源名称",
+    "disposition": "保留",
+    "targets": [
+      "links.source_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "links",
+    "source_field": "target_type",
+    "source_label": "目标类型",
+    "disposition": "保留",
+    "targets": [
+      "links.target_type"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "links",
+    "source_field": "target_name",
+    "source_label": "关联对象名称",
+    "disposition": "保留",
+    "targets": [
+      "links.target_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "links",
+    "source_field": "description",
+    "source_label": "影响或关系说明",
+    "disposition": "保留",
+    "targets": [
+      "links.description"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "links",
+    "source_field": "status",
+    "source_label": "关系状态",
+    "disposition": "保留",
+    "targets": [
+      "links.status"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "links",
+    "source_field": "effective_date",
+    "source_label": "生效日期",
+    "disposition": "保留",
+    "targets": [
+      "links.effective_date"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "links",
+    "source_field": "released_date",
+    "source_label": "解除日期",
+    "disposition": "保留",
+    "targets": [
+      "links.released_date"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "links",
+    "source_field": "release_basis",
+    "source_label": "解除依据",
+    "disposition": "保留",
+    "targets": [
+      "links.release_basis"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "links",
+    "source_field": "constraint",
+    "source_label": "关系用途",
+    "disposition": "保留",
+    "targets": [
+      "links.constraint"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "links",
+    "source_field": "lead_workdays",
+    "source_label": "提前工作日数",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "迁移时需确认依赖方向后转为有符号间隔；不得机械反转"
+  },
+  {
+    "source_table": "links",
+    "source_field": "source_sheet",
+    "source_label": "原表名称",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "links",
+    "source_field": "source_row",
+    "source_label": "原记录位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "links",
+    "source_field": "source_id",
+    "source_label": "来源ID",
+    "disposition": "保留",
+    "targets": [
+      "links.source_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "links",
+    "source_field": "target_id",
+    "source_label": "目标ID",
+    "disposition": "保留",
+    "targets": [
+      "links.target_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "links",
+    "source_field": "link_id",
+    "source_label": "关联ID",
+    "disposition": "保留",
+    "targets": [
+      "links.link_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "links",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "links.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "links",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "links.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "links",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "links.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "links",
+    "source_field": "source_record_id",
+    "source_label": "来源记录ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "links",
+    "source_field": "dependency_type",
+    "source_label": "任务依赖类型",
+    "disposition": "保留",
+    "targets": [
+      "links.dependency_type"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "links",
+    "source_field": "lag_workdays",
+    "source_label": "依赖间隔工作日",
+    "disposition": "保留",
+    "targets": [
+      "links.lag_workdays"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "milestones",
+    "source_field": "name",
+    "source_label": "里程碑名称",
+    "disposition": "保留",
+    "targets": [
+      "milestones.name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "milestones",
+    "source_field": "planned_date",
+    "source_label": "计划日期",
+    "disposition": "保留",
+    "targets": [
+      "milestones.planned_date"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "milestones",
+    "source_field": "forecast_date",
+    "source_label": "预测日期",
+    "disposition": "保留",
+    "targets": [
+      "milestones.forecast_date"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "milestones",
+    "source_field": "actual_date",
+    "source_label": "实际达成日期",
+    "disposition": "保留",
+    "targets": [
+      "milestones.actual_date"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "milestones",
+    "source_field": "status",
+    "source_label": "节点状态",
+    "disposition": "保留",
+    "targets": [
+      "milestones.status"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "milestones",
+    "source_field": "conditions",
+    "source_label": "项目约定条件",
+    "disposition": "保留",
+    "targets": [
+      "milestones.conditions"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "milestones",
+    "source_field": "owner_name",
+    "source_label": "负责人",
+    "disposition": "保留",
+    "targets": [
+      "milestones.owner_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "milestones",
+    "source_field": "notes",
+    "source_label": "备注",
+    "disposition": "保留",
+    "targets": [
+      "milestones.notes"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "milestones",
+    "source_field": "source_sheet",
+    "source_label": "原表名称",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "milestones",
+    "source_field": "source_row",
+    "source_label": "原记录位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "milestones",
+    "source_field": "owner_id",
+    "source_label": "负责人ID",
+    "disposition": "保留",
+    "targets": [
+      "milestones.owner_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "milestones",
+    "source_field": "scope_id",
+    "source_label": "范围ID",
+    "disposition": "保留",
+    "targets": [
+      "milestones.scope_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "milestones",
+    "source_field": "milestone_id",
+    "source_label": "里程碑ID",
+    "disposition": "保留",
+    "targets": [
+      "milestones.milestone_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "milestones",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "milestones.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "milestones",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "milestones.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "milestones",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "milestones.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "milestones",
+    "source_field": "source_record_id",
+    "source_label": "来源记录ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "materials",
+    "source_field": "record_kind",
+    "source_label": "物料来源类别",
+    "disposition": "保留",
+    "targets": [
+      "materials.record_kind"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "materials",
+    "source_field": "material_items_f01",
+    "source_label": "序号",
+    "disposition": "统一名称",
+    "targets": [
+      "materials.sequence"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "materials",
+    "source_field": "material_items_f02",
+    "source_label": "类型",
+    "disposition": "统一名称",
+    "targets": [
+      "materials.kind"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "materials",
+    "source_field": "material_items_f03",
+    "source_label": "模块",
+    "disposition": "统一名称",
+    "targets": [
+      "materials.module"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "materials",
+    "source_field": "material_items_f04",
+    "source_label": "物料代码",
+    "disposition": "统一名称",
+    "targets": [
+      "materials.material_code"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "materials",
+    "source_field": "material_items_f05",
+    "source_label": "物料型号",
+    "disposition": "统一名称",
+    "targets": [
+      "materials.model"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "materials",
+    "source_field": "material_items_f06",
+    "source_label": "单位",
+    "disposition": "统一名称",
+    "targets": [
+      "materials.unit"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "materials",
+    "source_field": "material_items_f07",
+    "source_label": "实际下单数量",
+    "disposition": "统一名称",
+    "targets": [
+      "materials.ordered_quantity"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "materials",
+    "source_field": "material_items_f08",
+    "source_label": "合同数量",
+    "disposition": "统一名称",
+    "targets": [
+      "materials.contract_quantity"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "materials",
+    "source_field": "task_name",
+    "source_label": "任务名称",
+    "disposition": "保留",
+    "targets": [
+      "materials.task_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "materials",
+    "source_field": "notes",
+    "source_label": "补充说明",
+    "disposition": "保留",
+    "targets": [
+      "materials.notes"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "materials",
+    "source_field": "supplement_f02",
+    "source_label": "物料",
+    "disposition": "统一名称",
+    "targets": [
+      "materials.name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "materials",
+    "source_field": "supplement_f03",
+    "source_label": "数量",
+    "disposition": "统一名称",
+    "targets": [
+      "materials.supplement_quantity"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "materials",
+    "source_field": "supplement_f04",
+    "source_label": "进度",
+    "disposition": "统一名称",
+    "targets": [
+      "materials.status"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "materials",
+    "source_field": "supplement_f05",
+    "source_label": "对接人",
+    "disposition": "统一名称",
+    "targets": [
+      "materials.contact_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "materials",
+    "source_field": "supplement_f06",
+    "source_label": "预计出发日期",
+    "disposition": "统一名称",
+    "targets": [
+      "materials.expected_departure"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "materials",
+    "source_field": "supplement_f07",
+    "source_label": "携带人",
+    "disposition": "统一名称",
+    "targets": [
+      "materials.carrier"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "materials",
+    "source_field": "source_ref",
+    "source_label": "原表位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "materials",
+    "source_field": "source_sheet",
+    "source_label": "原表名称",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "materials",
+    "source_field": "source_row",
+    "source_label": "原记录位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "materials",
+    "source_field": "task_id",
+    "source_label": "任务ID",
+    "disposition": "保留",
+    "targets": [
+      "materials.task_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "materials",
+    "source_field": "record_id",
+    "source_label": "记录ID",
+    "disposition": "保留",
+    "targets": [
+      "materials.record_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "materials",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "materials.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "materials",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "materials.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "materials",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "materials.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "materials",
+    "source_field": "source_record_id",
+    "source_label": "来源记录ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "deliveries",
+    "source_field": "name",
+    "source_label": "物料名称",
+    "disposition": "保留",
+    "targets": [
+      "deliveries.name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "deliveries",
+    "source_field": "material_code",
+    "source_label": "物料代码",
+    "disposition": "保留",
+    "targets": [
+      "deliveries.material_code"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "deliveries",
+    "source_field": "batch",
+    "source_label": "到货批次",
+    "disposition": "保留",
+    "targets": [
+      "deliveries.batch"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "deliveries",
+    "source_field": "unit",
+    "source_label": "单位",
+    "disposition": "保留",
+    "targets": [
+      "deliveries.unit"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "deliveries",
+    "source_field": "planned_quantity",
+    "source_label": "本批计划数量",
+    "disposition": "保留",
+    "targets": [
+      "deliveries.planned_quantity"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "deliveries",
+    "source_field": "received_quantity",
+    "source_label": "本批实收数量",
+    "disposition": "保留",
+    "targets": [
+      "deliveries.received_quantity"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "deliveries",
+    "source_field": "usable_quantity",
+    "source_label": "本批可用数量",
+    "disposition": "保留",
+    "targets": [
+      "deliveries.usable_quantity"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "deliveries",
+    "source_field": "planned_date",
+    "source_label": "预计到达时间",
+    "disposition": "保留",
+    "targets": [
+      "deliveries.planned_date"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "deliveries",
+    "source_field": "actual_date",
+    "source_label": "实际到货时间",
+    "disposition": "保留",
+    "targets": [
+      "deliveries.actual_date"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "deliveries",
+    "source_field": "shipment_no",
+    "source_label": "运单号",
+    "disposition": "保留",
+    "targets": [
+      "deliveries.shipment_no"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "deliveries",
+    "source_field": "receiver_name",
+    "source_label": "接货人",
+    "disposition": "保留",
+    "targets": [
+      "deliveries.receiver_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "deliveries",
+    "source_field": "unpacked_at",
+    "source_label": "开箱时间",
+    "disposition": "动作关联",
+    "targets": [
+      "tasks.task_id"
+    ],
+    "reason": "开箱属于第7节点实施动作；11到货页经08关联查看05/06结果，迁移旧值必须转为动作并核对"
+  },
+  {
+    "source_table": "deliveries",
+    "source_field": "unpack_status",
+    "source_label": "开箱状态",
+    "disposition": "动作关联",
+    "targets": [
+      "tasks.task_id"
+    ],
+    "reason": "开箱属于第7节点实施动作；11到货页经08关联查看05/06结果，迁移旧值必须转为动作并核对"
+  },
+  {
+    "source_table": "deliveries",
+    "source_field": "unpacker_name",
+    "source_label": "开箱操作人",
+    "disposition": "动作关联",
+    "targets": [
+      "tasks.task_id"
+    ],
+    "reason": "开箱属于第7节点实施动作；11到货页经08关联查看05/06结果，迁移旧值必须转为动作并核对"
+  },
+  {
+    "source_table": "deliveries",
+    "source_field": "notes",
+    "source_label": "缺损或备注",
+    "disposition": "保留",
+    "targets": [
+      "deliveries.notes"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "deliveries",
+    "source_field": "shipment_method",
+    "source_label": "发运方式",
+    "disposition": "保留",
+    "targets": [
+      "deliveries.shipment_method"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "deliveries",
+    "source_field": "shipment_time",
+    "source_label": "发运时间",
+    "disposition": "保留",
+    "targets": [
+      "deliveries.shipment_time"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "deliveries",
+    "source_field": "material_item_name",
+    "source_label": "合同物料名称",
+    "disposition": "合并",
+    "targets": [
+      "deliveries.name"
+    ],
+    "reason": "统一物料名称，由10物料主记录显示"
+  },
+  {
+    "source_table": "deliveries",
+    "source_field": "source_sheet",
+    "source_label": "原表名称",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "deliveries",
+    "source_field": "source_row",
+    "source_label": "原记录位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "deliveries",
+    "source_field": "scope_id",
+    "source_label": "范围ID",
+    "disposition": "保留",
+    "targets": [
+      "deliveries.scope_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "deliveries",
+    "source_field": "delivery_id",
+    "source_label": "到货ID",
+    "disposition": "保留",
+    "targets": [
+      "deliveries.delivery_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "deliveries",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "deliveries.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "deliveries",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "deliveries.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "deliveries",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "deliveries.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "deliveries",
+    "source_field": "material_item_id",
+    "source_label": "合同物料ID",
+    "disposition": "合并",
+    "targets": [
+      "deliveries.material_id"
+    ],
+    "reason": "统一引用10物料主记录，不再双ID"
+  },
+  {
+    "source_table": "deliveries",
+    "source_field": "source_record_id",
+    "source_label": "来源记录ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "deliveries",
+    "source_field": "material_id",
+    "source_label": "物料主记录ID",
+    "disposition": "保留",
+    "targets": [
+      "deliveries.material_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "systems",
+    "source_field": "record_kind",
+    "source_label": "配置记录类别",
+    "disposition": "保留",
+    "targets": [
+      "systems.record_kind"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "systems",
+    "source_field": "services_f02",
+    "source_label": "IP address",
+    "disposition": "统一名称",
+    "targets": [
+      "systems.ip"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "systems",
+    "source_field": "services_f03",
+    "source_label": "账号 account",
+    "disposition": "统一名称",
+    "targets": [
+      "systems.account"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "systems",
+    "source_field": "services_f04",
+    "source_label": "密码 password",
+    "disposition": "统一名称",
+    "targets": [
+      "systems.secret"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "systems",
+    "source_field": "services_f05",
+    "source_label": "网址",
+    "disposition": "统一名称",
+    "targets": [
+      "systems.url"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "systems",
+    "source_field": "service_name",
+    "source_label": "服务或设备名称",
+    "disposition": "保留",
+    "targets": [
+      "systems.service_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "systems",
+    "source_field": "remote_id",
+    "source_label": "ID:",
+    "disposition": "保留",
+    "targets": [
+      "systems.remote_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "systems",
+    "source_field": "remote_password",
+    "source_label": "PASSWORD:",
+    "disposition": "保留",
+    "targets": [
+      "systems.remote_password"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "systems",
+    "source_field": "project_number",
+    "source_label": "项目编号",
+    "disposition": "合并",
+    "targets": [
+      "project.number"
+    ],
+    "reason": "项目编号只在01维护，配置页显示项目上下文"
+  },
+  {
+    "source_table": "systems",
+    "source_field": "unused_ip",
+    "source_label": "空闲IP",
+    "disposition": "合并",
+    "targets": [
+      "systems.ip"
+    ],
+    "reason": "空闲地址以配置类别=空闲IP保存，同一地址列"
+  },
+  {
+    "source_table": "systems",
+    "source_field": "connection_notes",
+    "source_label": "连接与版本说明",
+    "disposition": "保留",
+    "targets": [
+      "systems.connection_notes"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "systems",
+    "source_field": "task_name",
+    "source_label": "任务名称",
+    "disposition": "保留",
+    "targets": [
+      "systems.task_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "systems",
+    "source_field": "notes",
+    "source_label": "补充说明",
+    "disposition": "保留",
+    "targets": [
+      "systems.notes"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "systems",
+    "source_field": "network_f01",
+    "source_label": "序号",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "历史序号用于来源定位"
+  },
+  {
+    "source_table": "systems",
+    "source_field": "network_f02",
+    "source_label": "设备名称",
+    "disposition": "合并",
+    "targets": [
+      "systems.service_name"
+    ],
+    "reason": "统一服务或设备名称，冲突值保留追溯"
+  },
+  {
+    "source_table": "systems",
+    "source_field": "network_f03",
+    "source_label": "IP地址",
+    "disposition": "合并",
+    "targets": [
+      "systems.ip"
+    ],
+    "reason": "同一端点仅一个IP；不同网卡/VIP拆成不同端点行，冲突值先待核对"
+  },
+  {
+    "source_table": "systems",
+    "source_field": "network_f04",
+    "source_label": "掩码",
+    "disposition": "统一名称",
+    "targets": [
+      "systems.subnet"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "systems",
+    "source_field": "network_f05",
+    "source_label": "网关GW",
+    "disposition": "统一名称",
+    "targets": [
+      "systems.gateway"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "systems",
+    "source_field": "network_f06",
+    "source_label": "VLAN",
+    "disposition": "统一名称",
+    "targets": [
+      "systems.vlan"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "systems",
+    "source_field": "source_ref",
+    "source_label": "原表位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "systems",
+    "source_field": "source_sheet",
+    "source_label": "原表名称",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "systems",
+    "source_field": "source_row",
+    "source_label": "原记录位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "systems",
+    "source_field": "task_id",
+    "source_label": "任务ID",
+    "disposition": "保留",
+    "targets": [
+      "systems.task_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "systems",
+    "source_field": "record_id",
+    "source_label": "记录ID",
+    "disposition": "保留",
+    "targets": [
+      "systems.record_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "systems",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "systems.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "systems",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "systems.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "systems",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "systems.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "systems",
+    "source_field": "source_record_id",
+    "source_label": "来源记录ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "systems",
+    "source_field": "device_id",
+    "source_label": "设备ID",
+    "disposition": "保留",
+    "targets": [
+      "systems.device_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "record_kind",
+    "source_label": "现场记录类别",
+    "disposition": "保留",
+    "targets": [
+      "site_records.record_kind"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "hardware_f01",
+    "source_label": "大类",
+    "disposition": "统一名称",
+    "targets": [
+      "site_records.category"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "hardware_f02",
+    "source_label": "分项",
+    "disposition": "统一名称",
+    "targets": [
+      "site_records.item"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "hardware_f03",
+    "source_label": "施工人",
+    "disposition": "统一名称",
+    "targets": [
+      "site_records.contractor"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "hardware_f04",
+    "source_label": "HIK负责人",
+    "disposition": "统一名称",
+    "targets": [
+      "site_records.hik_owner"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "hardware_f05",
+    "source_label": "实施周期",
+    "disposition": "统一名称",
+    "targets": [
+      "site_records.period"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "hardware_f06",
+    "source_label": "目前进度",
+    "disposition": "统一名称",
+    "targets": [
+      "site_records.progress_note"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "aisle",
+    "source_label": "巷道",
+    "disposition": "保留",
+    "targets": [
+      "site_records.aisle"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "position",
+    "source_label": "列或工作位置",
+    "disposition": "保留",
+    "targets": [
+      "site_records.position"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "result_raw",
+    "source_label": "该位置实施结果原文",
+    "disposition": "保留",
+    "targets": [
+      "site_records.result_raw"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "scope_span",
+    "source_label": "原合并范围说明",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原表布局追溯；现场业务位置字段保留"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "task_name",
+    "source_label": "任务名称",
+    "disposition": "保留",
+    "targets": [
+      "site_records.task_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "notes",
+    "source_label": "补充说明",
+    "disposition": "保留",
+    "targets": [
+      "site_records.notes"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "mechanical_f02",
+    "source_label": "区域号",
+    "disposition": "统一名称",
+    "targets": [
+      "site_records.area"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "mechanical_f03",
+    "source_label": "工作站",
+    "disposition": "统一名称",
+    "targets": [
+      "site_records.station"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "mechanical_f04",
+    "source_label": "STU",
+    "disposition": "统一名称",
+    "targets": [
+      "site_records.stu"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "mechanical_f05",
+    "source_label": "状态",
+    "disposition": "统一名称",
+    "targets": [
+      "site_records.allocation_status"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "rack_region",
+    "source_label": "货架区域",
+    "disposition": "保留",
+    "targets": [
+      "site_records.rack_region"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "pair_index",
+    "source_label": "原分配组序号",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原表布局追溯；现场业务位置字段保留"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "stu_secondary",
+    "source_label": "STU（第二台）",
+    "disposition": "保留",
+    "targets": [
+      "site_records.stu_secondary"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "original_section",
+    "source_label": "原分区列组",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原表布局追溯；现场业务位置字段保留"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "source_ref",
+    "source_label": "原表位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "source_sheet",
+    "source_label": "原表名称",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "source_row",
+    "source_label": "原记录位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "task_id",
+    "source_label": "任务ID",
+    "disposition": "保留",
+    "targets": [
+      "site_records.task_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "record_id",
+    "source_label": "记录ID",
+    "disposition": "保留",
+    "targets": [
+      "site_records.record_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "site_records.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "site_records.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "site_records.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "source_record_id",
+    "source_label": "来源记录ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "site_records",
+    "source_field": "device_id",
+    "source_label": "设备ID",
+    "disposition": "保留",
+    "targets": [
+      "site_records.device_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "upgrades",
+    "source_field": "f01",
+    "source_label": "序号",
+    "disposition": "统一名称",
+    "targets": [
+      "upgrades.sequence"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "upgrades",
+    "source_field": "f02",
+    "source_label": "时间",
+    "disposition": "统一名称",
+    "targets": [
+      "upgrades.date"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "upgrades",
+    "source_field": "f03",
+    "source_label": "类别",
+    "disposition": "统一名称",
+    "targets": [
+      "upgrades.kind"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "upgrades",
+    "source_field": "f04",
+    "source_label": "升级包",
+    "disposition": "统一名称",
+    "targets": [
+      "upgrades.package"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "upgrades",
+    "source_field": "f05",
+    "source_label": "升级内容",
+    "disposition": "统一名称",
+    "targets": [
+      "upgrades.content"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "upgrades",
+    "source_field": "f06",
+    "source_label": "出包人",
+    "disposition": "统一名称",
+    "targets": [
+      "upgrades.publisher"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "upgrades",
+    "source_field": "f07",
+    "source_label": "执行升级人",
+    "disposition": "统一名称",
+    "targets": [
+      "upgrades.performer"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "upgrades",
+    "source_field": "device_name",
+    "source_label": "关联设备或系统",
+    "disposition": "保留",
+    "targets": [
+      "upgrades.device_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "upgrades",
+    "source_field": "task_name",
+    "source_label": "任务名称",
+    "disposition": "保留",
+    "targets": [
+      "upgrades.task_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "upgrades",
+    "source_field": "notes",
+    "source_label": "补充说明",
+    "disposition": "保留",
+    "targets": [
+      "upgrades.notes"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "upgrades",
+    "source_field": "source_ref",
+    "source_label": "原表位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "upgrades",
+    "source_field": "source_sheet",
+    "source_label": "原表名称",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "upgrades",
+    "source_field": "source_row",
+    "source_label": "原记录位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "upgrades",
+    "source_field": "device_id",
+    "source_label": "设备ID",
+    "disposition": "保留",
+    "targets": [
+      "upgrades.device_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "upgrades",
+    "source_field": "task_id",
+    "source_label": "任务ID",
+    "disposition": "保留",
+    "targets": [
+      "upgrades.task_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "upgrades",
+    "source_field": "record_id",
+    "source_label": "记录ID",
+    "disposition": "保留",
+    "targets": [
+      "upgrades.record_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "upgrades",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "upgrades.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "upgrades",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "upgrades.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "upgrades",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "upgrades.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "upgrades",
+    "source_field": "source_record_id",
+    "source_label": "来源记录ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "tests",
+    "source_field": "f01",
+    "source_label": "序号",
+    "disposition": "统一名称",
+    "targets": [
+      "tests.sequence"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tests",
+    "source_field": "f02",
+    "source_label": "分类",
+    "disposition": "统一名称",
+    "targets": [
+      "tests.category"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tests",
+    "source_field": "f03",
+    "source_label": "测试内容",
+    "disposition": "统一名称",
+    "targets": [
+      "tests.content"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tests",
+    "source_field": "f04",
+    "source_label": "计划测试时间",
+    "disposition": "统一名称",
+    "targets": [
+      "tests.planned_date"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tests",
+    "source_field": "f05",
+    "source_label": "实际测试时间",
+    "disposition": "统一名称",
+    "targets": [
+      "tests.last_run_date"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tests",
+    "source_field": "f06",
+    "source_label": "测试结果",
+    "disposition": "统一名称",
+    "targets": [
+      "tests.last_result"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tests",
+    "source_field": "f07",
+    "source_label": "测试执行人",
+    "disposition": "统一名称",
+    "targets": [
+      "tests.last_performer"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tests",
+    "source_field": "issue_name",
+    "source_label": "关联问题",
+    "disposition": "合并",
+    "targets": [
+      "links.target_name"
+    ],
+    "reason": "一条用例可关联多个问题，统一08关联"
+  },
+  {
+    "source_table": "tests",
+    "source_field": "task_name",
+    "source_label": "任务名称",
+    "disposition": "保留",
+    "targets": [
+      "tests.task_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tests",
+    "source_field": "notes",
+    "source_label": "补充说明",
+    "disposition": "保留",
+    "targets": [
+      "tests.notes"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tests",
+    "source_field": "test_total",
+    "source_label": "用例数量",
+    "disposition": "粒度迁移",
+    "targets": [
+      "tasks.quantity_source"
+    ],
+    "reason": "15每行固定为一条独立用例；旧批次数量转05手工数量任务，逐项模式不得静默丢弃批次数量"
+  },
+  {
+    "source_table": "tests",
+    "source_field": "source_ref",
+    "source_label": "原表位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "tests",
+    "source_field": "source_sheet",
+    "source_label": "原表名称",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "tests",
+    "source_field": "source_row",
+    "source_label": "原记录位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "tests",
+    "source_field": "issue_id",
+    "source_label": "问题ID",
+    "disposition": "合并",
+    "targets": [
+      "links.target_id"
+    ],
+    "reason": "多个问题统一08关联"
+  },
+  {
+    "source_table": "tests",
+    "source_field": "task_id",
+    "source_label": "任务ID",
+    "disposition": "保留",
+    "targets": [
+      "tests.task_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tests",
+    "source_field": "record_id",
+    "source_label": "记录ID",
+    "disposition": "保留",
+    "targets": [
+      "tests.record_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tests",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "tests.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tests",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "tests.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tests",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "tests.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tests",
+    "source_field": "source_record_id",
+    "source_label": "来源记录ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "tests",
+    "source_field": "test_last_run",
+    "source_label": "最近执行记录ID",
+    "disposition": "保留",
+    "targets": [
+      "tests.test_last_run"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tests",
+    "source_field": "test_grain",
+    "source_label": "测试记录粒度",
+    "disposition": "粒度迁移",
+    "targets": [
+      "tasks.quantity_source"
+    ],
+    "reason": "15每行固定为一条独立用例；旧批次数量转05手工数量任务，逐项模式不得静默丢弃批次数量"
+  },
+  {
+    "source_table": "tests",
+    "source_field": "completion_state",
+    "source_label": "完成确认状态",
+    "disposition": "保留",
+    "targets": [
+      "tests.completion_state"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "tests",
+    "source_field": "first_confirmed_date",
+    "source_label": "首次确认完成日期",
+    "disposition": "保留",
+    "targets": [
+      "tests.first_confirmed_date"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "record_kind",
+    "source_label": "事项记录类别",
+    "disposition": "保留",
+    "targets": [
+      "requests.record_kind"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "requests_f01",
+    "source_label": "序号",
+    "disposition": "统一名称",
+    "targets": [
+      "requests.sequence"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "requests_f02",
+    "source_label": "紧急",
+    "disposition": "统一名称",
+    "targets": [
+      "requests.urgency"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "requests_f03",
+    "source_label": "状态",
+    "disposition": "统一名称",
+    "targets": [
+      "requests.status"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "requests_f04",
+    "source_label": "提出时间",
+    "disposition": "统一名称",
+    "targets": [
+      "requests.raised_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "requests_f05",
+    "source_label": "分类",
+    "disposition": "统一名称",
+    "targets": [
+      "requests.category"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "requests_f06",
+    "source_label": "负责人",
+    "disposition": "统一名称",
+    "targets": [
+      "requests.owner"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "requests_f07",
+    "source_label": "产研对接人",
+    "disposition": "统一名称",
+    "targets": [
+      "requests.product_contact"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "requests_f08",
+    "source_label": "需求名称",
+    "disposition": "统一名称",
+    "targets": [
+      "requests.name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "requests_f09",
+    "source_label": "需求细节和进展",
+    "disposition": "统一名称",
+    "targets": [
+      "requests.detail"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "requests_f10",
+    "source_label": "是否为新需求",
+    "disposition": "统一名称",
+    "targets": [
+      "requests.is_new"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "requests_f11",
+    "source_label": "是否已提变更单",
+    "disposition": "统一名称",
+    "targets": [
+      "requests.change_submitted"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "requests_f12",
+    "source_label": "是否已邮件客户做最后confirm",
+    "disposition": "统一名称",
+    "targets": [
+      "requests.customer_confirmed"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "requests_f13",
+    "source_label": "是否已出包",
+    "disposition": "统一名称",
+    "targets": [
+      "requests.package_ready"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "requests_f14",
+    "source_label": "出包时间",
+    "disposition": "统一名称",
+    "targets": [
+      "requests.package_date"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "requests_f15",
+    "source_label": "对应定制单编号",
+    "disposition": "统一名称",
+    "targets": [
+      "requests.custom_order"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "requests_f16",
+    "source_label": "是否已测试（测试环境）",
+    "disposition": "统一名称",
+    "targets": [
+      "requests.tested_test_env"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "requests_f17",
+    "source_label": "是否已测试（生产环境）",
+    "disposition": "统一名称",
+    "targets": [
+      "requests.tested_prod_env"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "requests_f18",
+    "source_label": "客户是否有comment，优化进展",
+    "disposition": "统一名称",
+    "targets": [
+      "requests.customer_feedback"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "task_name",
+    "source_label": "任务名称",
+    "disposition": "保留",
+    "targets": [
+      "requests.task_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "notes",
+    "source_label": "补充说明",
+    "disposition": "保留",
+    "targets": [
+      "requests.notes"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "improvements_f02",
+    "source_label": "事项",
+    "disposition": "合并",
+    "targets": [
+      "requests.name"
+    ],
+    "reason": "统一需求/事项名称"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "improvements_f03",
+    "source_label": "当前状态",
+    "disposition": "合并",
+    "targets": [
+      "requests.status"
+    ],
+    "reason": "统一当前状态，迁移按来源值保留并人工映射"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "improvements_f04",
+    "source_label": "改善建议",
+    "disposition": "统一名称",
+    "targets": [
+      "requests.suggestion"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "improvements_f05",
+    "source_label": "改善后方案",
+    "disposition": "统一名称",
+    "targets": [
+      "requests.solution"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "improvements_f06",
+    "source_label": "提出人",
+    "disposition": "统一名称",
+    "targets": [
+      "requests.proposer"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "source_ref",
+    "source_label": "原表位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "source_sheet",
+    "source_label": "原表名称",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "source_row",
+    "source_label": "原记录位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "task_id",
+    "source_label": "任务ID",
+    "disposition": "保留",
+    "targets": [
+      "requests.task_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "record_id",
+    "source_label": "记录ID",
+    "disposition": "保留",
+    "targets": [
+      "requests.record_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "requests.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "requests.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "requests.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "requests",
+    "source_field": "source_record_id",
+    "source_label": "来源记录ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "risks",
+    "source_field": "record_kind",
+    "source_label": "风险记录类别",
+    "disposition": "合并",
+    "targets": [
+      "risks.focus"
+    ],
+    "reason": "是否重点跟进已表达区别"
+  },
+  {
+    "source_table": "risks",
+    "source_field": "risks_f01",
+    "source_label": "序号",
+    "disposition": "统一名称",
+    "targets": [
+      "risks.sequence"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "risks",
+    "source_field": "risks_f02",
+    "source_label": "模块",
+    "disposition": "统一名称",
+    "targets": [
+      "risks.module"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "risks",
+    "source_field": "risks_f03",
+    "source_label": "事项",
+    "disposition": "统一名称",
+    "targets": [
+      "risks.name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "risks",
+    "source_field": "risks_f04",
+    "source_label": "风险等级",
+    "disposition": "统一名称",
+    "targets": [
+      "risks.level"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "risks",
+    "source_field": "risks_f05",
+    "source_label": "风险项",
+    "disposition": "统一名称",
+    "targets": [
+      "risks.description"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "risks",
+    "source_field": "risks_f06",
+    "source_label": "解决方法",
+    "disposition": "统一名称",
+    "targets": [
+      "risks.response"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "risks",
+    "source_field": "risks_f07",
+    "source_label": "识别日期",
+    "disposition": "统一名称",
+    "targets": [
+      "risks.identified_date"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "risks",
+    "source_field": "risks_f08",
+    "source_label": "解决日期",
+    "disposition": "统一名称",
+    "targets": [
+      "risks.resolved_date"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "risks",
+    "source_field": "risks_f09",
+    "source_label": "进度",
+    "disposition": "统一名称",
+    "targets": [
+      "risks.status"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "risks",
+    "source_field": "risks_f10",
+    "source_label": "责任人",
+    "disposition": "统一名称",
+    "targets": [
+      "risks.owner"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "risks",
+    "source_field": "task_name",
+    "source_label": "任务名称",
+    "disposition": "保留",
+    "targets": [
+      "risks.task_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "risks",
+    "source_field": "notes",
+    "source_label": "补充说明",
+    "disposition": "保留",
+    "targets": [
+      "risks.notes"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "risks",
+    "source_field": "key_risks_f02",
+    "source_label": "风险点",
+    "disposition": "合并",
+    "targets": [
+      "risks.description"
+    ],
+    "reason": "重点风险的风险点统一风险说明"
+  },
+  {
+    "source_table": "risks",
+    "source_field": "key_risks_f03",
+    "source_label": "对策",
+    "disposition": "合并",
+    "targets": [
+      "risks.response"
+    ],
+    "reason": "对策统一应对措施"
+  },
+  {
+    "source_table": "risks",
+    "source_field": "key_risks_f04",
+    "source_label": "是否完成",
+    "disposition": "合并",
+    "targets": [
+      "risks.status"
+    ],
+    "reason": "是否完成映射为处理状态；歧义保留到25"
+  },
+  {
+    "source_table": "risks",
+    "source_field": "focus",
+    "source_label": "是否重点跟进",
+    "disposition": "保留",
+    "targets": [
+      "risks.focus"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "risks",
+    "source_field": "source_ref",
+    "source_label": "原表位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "risks",
+    "source_field": "source_sheet",
+    "source_label": "原表名称",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "risks",
+    "source_field": "source_row",
+    "source_label": "原记录位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "risks",
+    "source_field": "task_id",
+    "source_label": "任务ID",
+    "disposition": "保留",
+    "targets": [
+      "risks.task_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "risks",
+    "source_field": "record_id",
+    "source_label": "记录ID",
+    "disposition": "保留",
+    "targets": [
+      "risks.record_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "risks",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "risks.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "risks",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "risks.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "risks",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "risks.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "risks",
+    "source_field": "source_record_id",
+    "source_label": "来源记录ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "record_kind",
+    "source_label": "资料记录类别",
+    "disposition": "保留",
+    "targets": [
+      "documents.record_kind"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "project_docs_f01",
+    "source_label": "序号",
+    "disposition": "统一名称",
+    "targets": [
+      "documents.sequence"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "project_docs_f02",
+    "source_label": "信息名称",
+    "disposition": "合并",
+    "targets": [
+      "documents.name"
+    ],
+    "reason": "信息名称/资料名称统一附件名称，差异原文保留25"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "project_docs_f03",
+    "source_label": "提供人",
+    "disposition": "统一名称",
+    "targets": [
+      "documents.provider"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "project_docs_f04",
+    "source_label": "获取链接",
+    "disposition": "合并",
+    "targets": [
+      "documents.link"
+    ],
+    "reason": "链接统一；多个不同链接拆独立资料行并关联"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "project_docs_f05",
+    "source_label": "版本日期更新",
+    "disposition": "统一名称",
+    "targets": [
+      "documents.version_date"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "task_name",
+    "source_label": "任务名称",
+    "disposition": "保留",
+    "targets": [
+      "documents.task_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "notes",
+    "source_label": "补充说明",
+    "disposition": "保留",
+    "targets": [
+      "documents.notes"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "handover_f01",
+    "source_label": "x",
+    "disposition": "统一名称",
+    "targets": [
+      "documents.check_mark"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "handover_f02",
+    "source_label": "Category",
+    "disposition": "统一名称",
+    "targets": [
+      "documents.category"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "handover_f03",
+    "source_label": "Name of doc",
+    "disposition": "合并",
+    "targets": [
+      "documents.name"
+    ],
+    "reason": "信息名称/资料名称统一附件名称，差异原文保留25"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "handover_f04",
+    "source_label": "Translation of doc",
+    "disposition": "统一名称",
+    "targets": [
+      "documents.translation"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "handover_f05",
+    "source_label": "是否已有资料",
+    "disposition": "统一名称",
+    "targets": [
+      "documents.available"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "handover_f06",
+    "source_label": "进展",
+    "disposition": "统一名称",
+    "targets": [
+      "documents.status"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "handover_f07",
+    "source_label": "负责人",
+    "disposition": "统一名称",
+    "targets": [
+      "documents.owner"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "handover_f08",
+    "source_label": "文件名称",
+    "disposition": "统一名称",
+    "targets": [
+      "documents.filename"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "file_link",
+    "source_label": "文件链接",
+    "disposition": "合并",
+    "targets": [
+      "documents.link"
+    ],
+    "reason": "链接统一；多个不同链接拆独立资料行并关联"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "submitted_at",
+    "source_label": "提交日期",
+    "disposition": "保留",
+    "targets": [
+      "documents.submitted_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "accepted_at",
+    "source_label": "接收确认日期",
+    "disposition": "保留",
+    "targets": [
+      "documents.accepted_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "name",
+    "source_label": "附件名称",
+    "disposition": "保留",
+    "targets": [
+      "documents.name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "kind",
+    "source_label": "附件类型",
+    "disposition": "保留",
+    "targets": [
+      "documents.kind"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "source_anchor",
+    "source_label": "原锚点或位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原图片/部件仍保留在原文件及来源追溯，不声称已自动提取所有附件"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "source_part",
+    "source_label": "原包部件路径",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原图片/部件仍保留在原文件及来源追溯，不声称已自动提取所有附件"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "link",
+    "source_label": "文件或受控查看入口",
+    "disposition": "保留",
+    "targets": [
+      "documents.link"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "hash",
+    "source_label": "附件校验值",
+    "disposition": "保留",
+    "targets": [
+      "documents.hash"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "description",
+    "source_label": "内容说明",
+    "disposition": "保留",
+    "targets": [
+      "documents.description"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "mapping_status",
+    "source_label": "关联确认状态",
+    "disposition": "保留",
+    "targets": [
+      "documents.mapping_status"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "source_ref",
+    "source_label": "原表位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "source_sheet",
+    "source_label": "原表名称",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "source_row",
+    "source_label": "原记录位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "task_id",
+    "source_label": "任务ID",
+    "disposition": "保留",
+    "targets": [
+      "documents.task_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "record_id",
+    "source_label": "记录ID",
+    "disposition": "保留",
+    "targets": [
+      "documents.record_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "documents.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "documents.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "documents.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "documents",
+    "source_field": "source_record_id",
+    "source_label": "来源记录ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "training",
+    "source_field": "f01",
+    "source_label": "序号",
+    "disposition": "统一名称",
+    "targets": [
+      "training.sequence"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "training",
+    "source_field": "f02",
+    "source_label": "培训内容",
+    "disposition": "统一名称",
+    "targets": [
+      "training.content"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "training",
+    "source_field": "f03",
+    "source_label": "培训人（HIK）",
+    "disposition": "统一名称",
+    "targets": [
+      "training.trainer"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "training",
+    "source_field": "f04",
+    "source_label": "培训对象",
+    "disposition": "统一名称",
+    "targets": [
+      "training.audience"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "training",
+    "source_field": "f05",
+    "source_label": "参与人名单",
+    "disposition": "统一名称",
+    "targets": [
+      "training.participants"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "training",
+    "source_field": "f06",
+    "source_label": "培训时间",
+    "disposition": "统一名称",
+    "targets": [
+      "training.date"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "training",
+    "source_field": "f07",
+    "source_label": "登记表链接",
+    "disposition": "统一名称",
+    "targets": [
+      "training.register_link"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "training",
+    "source_field": "task_name",
+    "source_label": "任务名称",
+    "disposition": "保留",
+    "targets": [
+      "training.task_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "training",
+    "source_field": "notes",
+    "source_label": "补充说明",
+    "disposition": "保留",
+    "targets": [
+      "training.notes"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "training",
+    "source_field": "source_ref",
+    "source_label": "原表位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "training",
+    "source_field": "source_sheet",
+    "source_label": "原表名称",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "training",
+    "source_field": "source_row",
+    "source_label": "原记录位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "training",
+    "source_field": "task_id",
+    "source_label": "任务ID",
+    "disposition": "保留",
+    "targets": [
+      "training.task_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "training",
+    "source_field": "record_id",
+    "source_label": "记录ID",
+    "disposition": "保留",
+    "targets": [
+      "training.record_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "training",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "training.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "training",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "training.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "training",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "training.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "training",
+    "source_field": "source_record_id",
+    "source_label": "来源记录ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "staffing",
+    "source_field": "f01",
+    "source_label": "序号",
+    "disposition": "统一名称",
+    "targets": [
+      "staffing.sequence"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "staffing",
+    "source_field": "f02",
+    "source_label": "施工内容",
+    "disposition": "统一名称",
+    "targets": [
+      "staffing.work"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "staffing",
+    "source_field": "f03",
+    "source_label": "姓名",
+    "disposition": "统一名称",
+    "targets": [
+      "staffing.person"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "staffing",
+    "source_field": "f04",
+    "source_label": "职位",
+    "disposition": "统一名称",
+    "targets": [
+      "staffing.position"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "staffing",
+    "source_field": "f05",
+    "source_label": "进场日期",
+    "disposition": "统一名称",
+    "targets": [
+      "staffing.arrival"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "staffing",
+    "source_field": "f06",
+    "source_label": "离开日期",
+    "disposition": "统一名称",
+    "targets": [
+      "staffing.departure"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "staffing",
+    "source_field": "f07",
+    "source_label": "总时长",
+    "disposition": "统一名称",
+    "targets": [
+      "staffing.duration"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "staffing",
+    "source_field": "group",
+    "source_label": "原人员分组",
+    "disposition": "保留",
+    "targets": [
+      "staffing.group"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "staffing",
+    "source_field": "task_name",
+    "source_label": "任务名称",
+    "disposition": "保留",
+    "targets": [
+      "staffing.task_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "staffing",
+    "source_field": "notes",
+    "source_label": "补充说明",
+    "disposition": "保留",
+    "targets": [
+      "staffing.notes"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "staffing",
+    "source_field": "source_ref",
+    "source_label": "原表位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "staffing",
+    "source_field": "source_sheet",
+    "source_label": "原表名称",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "staffing",
+    "source_field": "source_row",
+    "source_label": "原记录位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "staffing",
+    "source_field": "task_id",
+    "source_label": "任务ID",
+    "disposition": "保留",
+    "targets": [
+      "staffing.task_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "staffing",
+    "source_field": "record_id",
+    "source_label": "记录ID",
+    "disposition": "保留",
+    "targets": [
+      "staffing.record_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "staffing",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "staffing.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "staffing",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "staffing.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "staffing",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "staffing.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "staffing",
+    "source_field": "source_record_id",
+    "source_label": "来源记录ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "attendance",
+    "source_field": "record_kind",
+    "source_label": "人员记录类别",
+    "disposition": "保留",
+    "targets": [
+      "attendance.record_kind"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "attendance",
+    "source_field": "name",
+    "source_label": "姓名或人员组",
+    "disposition": "保留",
+    "targets": [
+      "attendance.name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "attendance",
+    "source_field": "construction",
+    "source_label": "施工内容",
+    "disposition": "保留",
+    "targets": [
+      "attendance.construction"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "attendance",
+    "source_field": "date",
+    "source_label": "日期",
+    "disposition": "保留",
+    "targets": [
+      "attendance.date"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "attendance",
+    "source_field": "raw_period",
+    "source_label": "原月份日期刻度",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "历史人数组/日期刻度核对后才能转为每日出勤，避免与实际出勤重复"
+  },
+  {
+    "source_table": "attendance",
+    "source_field": "raw_value",
+    "source_label": "原投入记录",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "历史人数组/日期刻度核对后才能转为每日出勤，避免与实际出勤重复"
+  },
+  {
+    "source_table": "attendance",
+    "source_field": "quantity",
+    "source_label": "确认后投入人数",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "历史人数组/日期刻度核对后才能转为每日出勤，避免与实际出勤重复"
+  },
+  {
+    "source_table": "attendance",
+    "source_field": "time_status",
+    "source_label": "时间确认状态",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "历史人数组/日期刻度核对后才能转为每日出勤，避免与实际出勤重复"
+  },
+  {
+    "source_table": "attendance",
+    "source_field": "task_name",
+    "source_label": "任务名称",
+    "disposition": "保留",
+    "targets": [
+      "attendance.task_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "attendance",
+    "source_field": "notes",
+    "source_label": "补充说明",
+    "disposition": "保留",
+    "targets": [
+      "attendance.notes"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "attendance",
+    "source_field": "report_date",
+    "source_label": "日报日期",
+    "disposition": "合并",
+    "targets": [
+      "attendance.date"
+    ],
+    "reason": "统一出勤日期"
+  },
+  {
+    "source_table": "attendance",
+    "source_field": "crew",
+    "source_label": "人员类别",
+    "disposition": "保留",
+    "targets": [
+      "attendance.crew"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "attendance",
+    "source_field": "planned",
+    "source_label": "今日计划",
+    "disposition": "保留",
+    "targets": [
+      "attendance.planned"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "attendance",
+    "source_field": "actual",
+    "source_label": "实际出勤",
+    "disposition": "保留",
+    "targets": [
+      "attendance.actual"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "attendance",
+    "source_field": "tomorrow",
+    "source_label": "明日计划",
+    "disposition": "保留",
+    "targets": [
+      "attendance.tomorrow"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "attendance",
+    "source_field": "source_ref",
+    "source_label": "原表位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "attendance",
+    "source_field": "source_sheet",
+    "source_label": "原表名称",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "attendance",
+    "source_field": "source_row",
+    "source_label": "原记录位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "attendance",
+    "source_field": "staffing_id",
+    "source_label": "人员计划ID",
+    "disposition": "保留",
+    "targets": [
+      "attendance.staffing_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "attendance",
+    "source_field": "task_id",
+    "source_label": "任务ID",
+    "disposition": "保留",
+    "targets": [
+      "attendance.task_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "attendance",
+    "source_field": "record_id",
+    "source_label": "记录ID",
+    "disposition": "保留",
+    "targets": [
+      "attendance.record_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "attendance",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "attendance.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "attendance",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "attendance.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "attendance",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "attendance.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "attendance",
+    "source_field": "source_record_id",
+    "source_label": "来源记录ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "attendance",
+    "source_field": "report_id",
+    "source_label": "日报快照ID",
+    "disposition": "保留",
+    "targets": [
+      "attendance.report_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "resource_week",
+    "source_field": "week",
+    "source_label": "周标识",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "周标识按项目日历日期生成"
+  },
+  {
+    "source_table": "resource_week",
+    "source_field": "weekday",
+    "source_label": "星期",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "星期按日期显示"
+  },
+  {
+    "source_table": "resource_week",
+    "source_field": "date",
+    "source_label": "日期",
+    "disposition": "保留",
+    "targets": [
+      "resource_week.date"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "resource_week",
+    "source_field": "demand",
+    "source_label": "人员需求",
+    "disposition": "保留",
+    "targets": [
+      "resource_week.demand"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "resource_week",
+    "source_field": "people",
+    "source_label": "人员",
+    "disposition": "保留",
+    "targets": [
+      "resource_week.people"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "resource_week",
+    "source_field": "remark",
+    "source_label": "备注",
+    "disposition": "保留",
+    "targets": [
+      "resource_week.remark"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "resource_week",
+    "source_field": "task_name",
+    "source_label": "任务名称",
+    "disposition": "保留",
+    "targets": [
+      "resource_week.task_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "resource_week",
+    "source_field": "notes",
+    "source_label": "补充说明",
+    "disposition": "合并",
+    "targets": [
+      "resource_week.remark"
+    ],
+    "reason": "合并备注"
+  },
+  {
+    "source_table": "resource_week",
+    "source_field": "source_ref",
+    "source_label": "原表位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "resource_week",
+    "source_field": "source_sheet",
+    "source_label": "原表名称",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "resource_week",
+    "source_field": "source_row",
+    "source_label": "原记录位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "resource_week",
+    "source_field": "task_id",
+    "source_label": "任务ID",
+    "disposition": "保留",
+    "targets": [
+      "resource_week.task_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "resource_week",
+    "source_field": "record_id",
+    "source_label": "记录ID",
+    "disposition": "保留",
+    "targets": [
+      "resource_week.record_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "resource_week",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "resource_week.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "resource_week",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "resource_week.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "resource_week",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "resource_week.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "resource_week",
+    "source_field": "source_record_id",
+    "source_label": "来源记录ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "reports",
+    "source_field": "report_date",
+    "source_label": "报告日期",
+    "disposition": "保留",
+    "targets": [
+      "reports.report_date"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "reports",
+    "source_field": "report_revision",
+    "source_label": "日报修订",
+    "disposition": "保留",
+    "targets": [
+      "reports.report_revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "reports",
+    "source_field": "cutoff_at",
+    "source_label": "数据截止时间",
+    "disposition": "保留",
+    "targets": [
+      "reports.cutoff_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "reports",
+    "source_field": "baseline_id",
+    "source_label": "基线ID",
+    "disposition": "保留",
+    "targets": [
+      "reports.baseline_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "reports",
+    "source_field": "tasks_completed_today",
+    "source_label": "当日完成普通动作数",
+    "disposition": "保留",
+    "targets": [
+      "reports.tasks_completed_today"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "reports",
+    "source_field": "early_completed_today",
+    "source_label": "当日提前完成普通动作数",
+    "disposition": "保留",
+    "targets": [
+      "reports.early_completed_today"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "reports",
+    "source_field": "issues_new",
+    "source_label": "当日新增问题数",
+    "disposition": "保留",
+    "targets": [
+      "reports.issues_new"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "reports",
+    "source_field": "issues_closed",
+    "source_label": "当日关闭问题数",
+    "disposition": "保留",
+    "targets": [
+      "reports.issues_closed"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "reports",
+    "source_field": "issues_overdue",
+    "source_label": "当前超时未解决数",
+    "disposition": "保留",
+    "targets": [
+      "reports.issues_overdue"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "reports",
+    "source_field": "affected_tasks",
+    "source_label": "受影响任务数",
+    "disposition": "保留",
+    "targets": [
+      "reports.affected_tasks"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "reports",
+    "source_field": "affected_milestones",
+    "source_label": "受影响里程碑数",
+    "disposition": "保留",
+    "targets": [
+      "reports.affected_milestones"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "reports",
+    "source_field": "summary",
+    "source_label": "人工补充",
+    "disposition": "保留",
+    "targets": [
+      "reports.summary"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "reports",
+    "source_field": "snapshot_json",
+    "source_label": "指标与来源快照JSON",
+    "disposition": "统一名称",
+    "targets": [
+      "reports.snapshot_json"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "reports",
+    "source_field": "report_id",
+    "source_label": "日报ID",
+    "disposition": "保留",
+    "targets": [
+      "reports.report_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "reports",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "reports.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "reports",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "reports.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "reports",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "reports.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "reports",
+    "source_field": "archive_status",
+    "source_label": "归档状态",
+    "disposition": "保留",
+    "targets": [
+      "reports.archive_status"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "reports",
+    "source_field": "archive_operation_id",
+    "source_label": "归档操作ID",
+    "disposition": "保留",
+    "targets": [
+      "reports.archive_operation_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "reports",
+    "source_field": "metric_version",
+    "source_label": "统计规则版本",
+    "disposition": "保留",
+    "targets": [
+      "reports.metric_version"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "daily_records",
+    "source_field": "record_kind",
+    "source_label": "日报明细类别",
+    "disposition": "保留",
+    "targets": [
+      "daily_records.record_kind"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "daily_records",
+    "source_field": "implementation_daily_f01",
+    "source_label": "日期",
+    "disposition": "统一名称",
+    "targets": [
+      "daily_records.date"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "daily_records",
+    "source_field": "implementation_daily_f03",
+    "source_label": "每日实施记录",
+    "disposition": "统一名称",
+    "targets": [
+      "daily_records.work_note"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "daily_records",
+    "source_field": "implementation_daily_f04",
+    "source_label": "备注",
+    "disposition": "统一名称",
+    "targets": [
+      "daily_records.remark"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "daily_records",
+    "source_field": "implementation_daily_f05",
+    "source_label": "项目负责人",
+    "disposition": "统一名称",
+    "targets": [
+      "daily_records.pm"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "daily_records",
+    "source_field": "implementation_daily_f06",
+    "source_label": "项目实施人员",
+    "disposition": "统一名称",
+    "targets": [
+      "daily_records.engineers"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "daily_records",
+    "source_field": "weekday",
+    "source_label": "星期",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "星期由日期显示"
+  },
+  {
+    "source_table": "daily_records",
+    "source_field": "task_name",
+    "source_label": "任务名称",
+    "disposition": "保留",
+    "targets": [
+      "daily_records.task_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "daily_records",
+    "source_field": "notes",
+    "source_label": "补充说明",
+    "disposition": "合并",
+    "targets": [
+      "daily_records.remark"
+    ],
+    "reason": "合并备注"
+  },
+  {
+    "source_table": "daily_records",
+    "source_field": "daily_work_f01",
+    "source_label": "类别",
+    "disposition": "统一名称",
+    "targets": [
+      "daily_records.category"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "daily_records",
+    "source_field": "daily_work_f02",
+    "source_label": "序号",
+    "disposition": "统一名称",
+    "targets": [
+      "daily_records.sequence"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "daily_records",
+    "source_field": "daily_work_f03",
+    "source_label": "今日计划",
+    "disposition": "统一名称",
+    "targets": [
+      "daily_records.today_plan"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "daily_records",
+    "source_field": "daily_work_f04",
+    "source_label": "今日实绩",
+    "disposition": "统一名称",
+    "targets": [
+      "daily_records.today_actual"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "daily_records",
+    "source_field": "daily_work_f05",
+    "source_label": "评价",
+    "disposition": "统一名称",
+    "targets": [
+      "daily_records.evaluation"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "daily_records",
+    "source_field": "daily_work_f06",
+    "source_label": "次日计划",
+    "disposition": "统一名称",
+    "targets": [
+      "daily_records.next_plan"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "daily_records",
+    "source_field": "report_date",
+    "source_label": "日报日期",
+    "disposition": "合并",
+    "targets": [
+      "daily_records.date"
+    ],
+    "reason": "统一业务日期"
+  },
+  {
+    "source_table": "daily_records",
+    "source_field": "daily_coordination_f02",
+    "source_label": "事项",
+    "disposition": "统一名称",
+    "targets": [
+      "daily_records.coordination"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "daily_records",
+    "source_field": "daily_coordination_f06",
+    "source_label": "责任人",
+    "disposition": "统一名称",
+    "targets": [
+      "daily_records.owner"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "daily_records",
+    "source_field": "source_ref",
+    "source_label": "原表位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "daily_records",
+    "source_field": "source_sheet",
+    "source_label": "原表名称",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "daily_records",
+    "source_field": "source_row",
+    "source_label": "原记录位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "daily_records",
+    "source_field": "task_id",
+    "source_label": "任务ID",
+    "disposition": "保留",
+    "targets": [
+      "daily_records.task_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "daily_records",
+    "source_field": "record_id",
+    "source_label": "记录ID",
+    "disposition": "保留",
+    "targets": [
+      "daily_records.record_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "daily_records",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "daily_records.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "daily_records",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "daily_records.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "daily_records",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "daily_records.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "daily_records",
+    "source_field": "source_record_id",
+    "source_label": "来源记录ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "daily_records",
+    "source_field": "report_id",
+    "source_label": "日报快照ID",
+    "disposition": "保留",
+    "targets": [
+      "daily_records.report_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "record_kind",
+    "source_label": "历史统计类别",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原历史统计连同原字段名和值保存在来源JSON，不参与当前进度"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "daily_overall_f08",
+    "source_label": "序号",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原历史统计连同原字段名和值保存在来源JSON，不参与当前进度"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "daily_overall_f09",
+    "source_label": "事项",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原历史统计连同原字段名和值保存在来源JSON，不参与当前进度"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "daily_overall_f10",
+    "source_label": "总计",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原历史统计连同原字段名和值保存在来源JSON，不参与当前进度"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "daily_overall_f11",
+    "source_label": "已完成",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原历史统计连同原字段名和值保存在来源JSON，不参与当前进度"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "daily_overall_f12",
+    "source_label": "进度",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原历史统计连同原字段名和值保存在来源JSON，不参与当前进度"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "daily_overall_f13",
+    "source_label": "备注",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原历史统计连同原字段名和值保存在来源JSON，不参与当前进度"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "report_date",
+    "source_label": "日报日期",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原历史统计连同原字段名和值保存在来源JSON，不参与当前进度"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "task_name",
+    "source_label": "任务名称",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原历史统计连同原字段名和值保存在来源JSON，不参与当前进度"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "notes",
+    "source_label": "补充说明",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原历史统计连同原字段名和值保存在来源JSON，不参与当前进度"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "period",
+    "source_label": "原周区间标题",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原历史统计连同原字段名和值保存在来源JSON，不参与当前进度"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "period_start",
+    "source_label": "区间开始",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原历史统计连同原字段名和值保存在来源JSON，不参与当前进度"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "period_end",
+    "source_label": "区间结束",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原历史统计连同原字段名和值保存在来源JSON，不参与当前进度"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "work",
+    "source_label": "工作内容",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原历史统计连同原字段名和值保存在来源JSON，不参与当前进度"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "total",
+    "source_label": "总量",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原历史统计连同原字段名和值保存在来源JSON，不参与当前进度"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "plan",
+    "source_label": "本周计划",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原历史统计连同原字段名和值保存在来源JSON，不参与当前进度"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "prior",
+    "source_label": "原截至今日完成",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原历史统计连同原字段名和值保存在来源JSON，不参与当前进度"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "cumulative",
+    "source_label": "累计完成",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原历史统计连同原字段名和值保存在来源JSON，不参与当前进度"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "overall",
+    "source_label": "总体进度原值",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原历史统计连同原字段名和值保存在来源JSON，不参与当前进度"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "week_progress",
+    "source_label": "本周进度原值",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原历史统计连同原字段名和值保存在来源JSON，不参与当前进度"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "prior_label",
+    "source_label": "原截至日期表头",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原历史统计连同原字段名和值保存在来源JSON，不参与当前进度"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "quality_note",
+    "source_label": "数据质量说明",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原历史统计连同原字段名和值保存在来源JSON，不参与当前进度"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "source_ref",
+    "source_label": "原表位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "source_sheet",
+    "source_label": "原表名称",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "source_row",
+    "source_label": "原记录位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "task_id",
+    "source_label": "任务ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原历史统计连同原字段名和值保存在来源JSON，不参与当前进度"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "record_id",
+    "source_label": "记录ID",
+    "disposition": "保留",
+    "targets": [
+      "report_history.record_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "report_history.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "report_history.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "report_history.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "source_record_id",
+    "source_label": "来源记录ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "report_history",
+    "source_field": "report_id",
+    "source_label": "日报快照ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "原历史统计连同原字段名和值保存在来源JSON，不参与当前进度"
+  },
+  {
+    "source_table": "calendar",
+    "source_field": "date",
+    "source_label": "日期",
+    "disposition": "保留",
+    "targets": [
+      "calendar.date"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "calendar",
+    "source_field": "is_workday",
+    "source_label": "是否工作日",
+    "disposition": "保留",
+    "targets": [
+      "calendar.is_workday"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "calendar",
+    "source_field": "reason",
+    "source_label": "例外说明",
+    "disposition": "保留",
+    "targets": [
+      "calendar.reason"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "calendar",
+    "source_field": "source_sheet",
+    "source_label": "原表名称",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "calendar",
+    "source_field": "source_row",
+    "source_label": "原记录位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "calendar",
+    "source_field": "calendar_id",
+    "source_label": "日历例外ID",
+    "disposition": "保留",
+    "targets": [
+      "calendar.calendar_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "calendar",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "calendar.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "calendar",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "calendar.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "calendar",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "calendar.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "calendar",
+    "source_field": "source_record_id",
+    "source_label": "来源记录ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "baselines",
+    "source_field": "baseline_id",
+    "source_label": "基线版本ID",
+    "disposition": "保留",
+    "targets": [
+      "baselines.baseline_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "baselines",
+    "source_field": "created_at",
+    "source_label": "建立时间",
+    "disposition": "保留",
+    "targets": [
+      "baselines.created_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "baselines",
+    "source_field": "entity_type",
+    "source_label": "对象类型",
+    "disposition": "保留",
+    "targets": [
+      "baselines.entity_type"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "baselines",
+    "source_field": "entity_id",
+    "source_label": "对象ID",
+    "disposition": "保留",
+    "targets": [
+      "baselines.entity_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "baselines",
+    "source_field": "name_snapshot",
+    "source_label": "名称快照",
+    "disposition": "保留",
+    "targets": [
+      "baselines.name_snapshot"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "baselines",
+    "source_field": "parent_id_snapshot",
+    "source_label": "父级快照",
+    "disposition": "保留",
+    "targets": [
+      "baselines.parent_id_snapshot"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "baselines",
+    "source_field": "plan_start_snapshot",
+    "source_label": "开始快照",
+    "disposition": "保留",
+    "targets": [
+      "baselines.plan_start_snapshot"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "baselines",
+    "source_field": "plan_finish_snapshot",
+    "source_label": "完成快照",
+    "disposition": "保留",
+    "targets": [
+      "baselines.plan_finish_snapshot"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "baselines",
+    "source_field": "quantity_snapshot",
+    "source_label": "数量快照",
+    "disposition": "保留",
+    "targets": [
+      "baselines.quantity_snapshot"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "baselines",
+    "source_field": "snapshot_json",
+    "source_label": "其他字段快照JSON",
+    "disposition": "统一名称",
+    "targets": [
+      "baselines.snapshot_json"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "baselines",
+    "source_field": "reason",
+    "source_label": "基线说明",
+    "disposition": "保留",
+    "targets": [
+      "baselines.reason"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "baselines",
+    "source_field": "baseline_row_id",
+    "source_label": "基线行ID",
+    "disposition": "保留",
+    "targets": [
+      "baselines.baseline_row_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "baselines",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "baselines.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "baselines",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "baselines.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "baselines",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "baselines.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "baselines",
+    "source_field": "record_kind",
+    "source_label": "基线记录类别",
+    "disposition": "保留",
+    "targets": [
+      "baselines.record_kind"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "baselines",
+    "source_field": "publish_status",
+    "source_label": "基线发布状态",
+    "disposition": "保留",
+    "targets": [
+      "baselines.publish_status"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "baselines",
+    "source_field": "operation_id",
+    "source_label": "保存操作ID",
+    "disposition": "保留",
+    "targets": [
+      "baselines.operation_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "journal",
+    "source_field": "record_kind",
+    "source_label": "日志记录类别",
+    "disposition": "保留",
+    "targets": [
+      "journal.record_kind"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "journal",
+    "source_field": "started_at",
+    "source_label": "开始时间",
+    "disposition": "保留",
+    "targets": [
+      "journal.started_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "journal",
+    "source_field": "status",
+    "source_label": "保存状态",
+    "disposition": "保留",
+    "targets": [
+      "journal.status"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "journal",
+    "source_field": "target_summary",
+    "source_label": "涉及记录",
+    "disposition": "保留",
+    "targets": [
+      "journal.target_summary"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "journal",
+    "source_field": "request_id",
+    "source_label": "请求标识",
+    "disposition": "保留",
+    "targets": [
+      "journal.request_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "journal",
+    "source_field": "verified_at",
+    "source_label": "复核时间",
+    "disposition": "保留",
+    "targets": [
+      "journal.verified_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "journal",
+    "source_field": "notes",
+    "source_label": "结果说明",
+    "disposition": "保留",
+    "targets": [
+      "journal.notes"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "journal",
+    "source_field": "event_at",
+    "source_label": "记录时间",
+    "disposition": "保留",
+    "targets": [
+      "journal.event_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "journal",
+    "source_field": "business_at",
+    "source_label": "业务时间",
+    "disposition": "保留",
+    "targets": [
+      "journal.business_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "journal",
+    "source_field": "entity_type",
+    "source_label": "对象类型",
+    "disposition": "保留",
+    "targets": [
+      "journal.entity_type"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "journal",
+    "source_field": "entity_id",
+    "source_label": "对象ID",
+    "disposition": "保留",
+    "targets": [
+      "journal.entity_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "journal",
+    "source_field": "event_type",
+    "source_label": "事件类型",
+    "disposition": "保留",
+    "targets": [
+      "journal.event_type"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "journal",
+    "source_field": "field_key",
+    "source_label": "变化字段",
+    "disposition": "保留",
+    "targets": [
+      "journal.field_key"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "journal",
+    "source_field": "before",
+    "source_label": "原值",
+    "disposition": "保留",
+    "targets": [
+      "journal.before"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "journal",
+    "source_field": "after",
+    "source_label": "新值",
+    "disposition": "保留",
+    "targets": [
+      "journal.after"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "journal",
+    "source_field": "actor_id",
+    "source_label": "操作者ID",
+    "disposition": "保留",
+    "targets": [
+      "journal.actor_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "journal",
+    "source_field": "operation_id",
+    "source_label": "保存操作ID",
+    "disposition": "保留",
+    "targets": [
+      "journal.operation_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "journal",
+    "source_field": "reason",
+    "source_label": "原因",
+    "disposition": "保留",
+    "targets": [
+      "journal.reason"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "journal",
+    "source_field": "record_id",
+    "source_label": "记录ID",
+    "disposition": "合并",
+    "targets": [
+      "journal.journal_id"
+    ],
+    "reason": "日志只保留唯一日志行ID，操作ID负责跨行分组"
+  },
+  {
+    "source_table": "journal",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "journal.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "journal",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "journal.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "journal",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "journal.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "journal",
+    "source_field": "journal_id",
+    "source_label": "日志行ID",
+    "disposition": "保留",
+    "targets": [
+      "journal.journal_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "journal",
+    "source_field": "event_key",
+    "source_label": "事件去重键",
+    "disposition": "保留",
+    "targets": [
+      "journal.event_key"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "journal",
+    "source_field": "payload_json",
+    "source_label": "操作载荷JSON",
+    "disposition": "保留",
+    "targets": [
+      "journal.payload_json"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "journal",
+    "source_field": "payload_version",
+    "source_label": "载荷格式版本",
+    "disposition": "保留",
+    "targets": [
+      "journal.payload_version"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "journal",
+    "source_field": "operation_sequence",
+    "source_label": "操作内序号",
+    "disposition": "保留",
+    "targets": [
+      "journal.operation_sequence"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "custom_fields",
+    "source_field": "entity_type",
+    "source_label": "对象类型",
+    "disposition": "保留",
+    "targets": [
+      "custom_fields.entity_type"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "custom_fields",
+    "source_field": "entity_id",
+    "source_label": "对象ID",
+    "disposition": "保留",
+    "targets": [
+      "custom_fields.entity_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "custom_fields",
+    "source_field": "field_key",
+    "source_label": "字段键",
+    "disposition": "保留",
+    "targets": [
+      "custom_fields.field_key"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "custom_fields",
+    "source_field": "label",
+    "source_label": "显示名称",
+    "disposition": "保留",
+    "targets": [
+      "custom_fields.label"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "custom_fields",
+    "source_field": "value_type",
+    "source_label": "数据类型",
+    "disposition": "保留",
+    "targets": [
+      "custom_fields.value_type"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "custom_fields",
+    "source_field": "value",
+    "source_label": "字段值",
+    "disposition": "保留",
+    "targets": [
+      "custom_fields.value"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "custom_fields",
+    "source_field": "unit",
+    "source_label": "单位",
+    "disposition": "保留",
+    "targets": [
+      "custom_fields.unit"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "custom_fields",
+    "source_field": "notes",
+    "source_label": "说明",
+    "disposition": "保留",
+    "targets": [
+      "custom_fields.notes"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "custom_fields",
+    "source_field": "source_sheet",
+    "source_label": "原表名称",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "custom_fields",
+    "source_field": "source_row",
+    "source_label": "原记录位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "custom_fields",
+    "source_field": "custom_value_id",
+    "source_label": "扩展字段ID",
+    "disposition": "保留",
+    "targets": [
+      "custom_fields.custom_value_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "custom_fields",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "custom_fields.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "custom_fields",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "custom_fields.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "custom_fields",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "custom_fields.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "custom_fields",
+    "source_field": "source_record_id",
+    "source_label": "来源记录ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "instructions",
+    "source_field": "f01",
+    "source_label": "序号",
+    "disposition": "统一名称",
+    "targets": [
+      "instructions.sequence"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "instructions",
+    "source_field": "f02",
+    "source_label": "项目信息表目录及要求",
+    "disposition": "统一名称",
+    "targets": [
+      "instructions.name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "instructions",
+    "source_field": "f03",
+    "source_label": "要求",
+    "disposition": "统一名称",
+    "targets": [
+      "instructions.requirement"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "instructions",
+    "source_field": "f04",
+    "source_label": "责任人",
+    "disposition": "统一名称",
+    "targets": [
+      "instructions.owner"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "instructions",
+    "source_field": "f05",
+    "source_label": "审核确认人",
+    "disposition": "统一名称",
+    "targets": [
+      "instructions.reviewer"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "instructions",
+    "source_field": "app_rule",
+    "source_label": "当前App处理",
+    "disposition": "保留",
+    "targets": [
+      "instructions.app_rule"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "instructions",
+    "source_field": "task_name",
+    "source_label": "任务名称",
+    "disposition": "保留",
+    "targets": [
+      "instructions.task_name"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "instructions",
+    "source_field": "notes",
+    "source_label": "补充说明",
+    "disposition": "保留",
+    "targets": [
+      "instructions.notes"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "instructions",
+    "source_field": "source_ref",
+    "source_label": "原表位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "instructions",
+    "source_field": "source_sheet",
+    "source_label": "原表名称",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "instructions",
+    "source_field": "source_row",
+    "source_label": "原记录位置",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  },
+  {
+    "source_table": "instructions",
+    "source_field": "task_id",
+    "source_label": "任务ID",
+    "disposition": "保留",
+    "targets": [
+      "instructions.task_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "instructions",
+    "source_field": "record_id",
+    "source_label": "记录ID",
+    "disposition": "保留",
+    "targets": [
+      "instructions.record_id"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "instructions",
+    "source_field": "updated_at",
+    "source_label": "记录更新时间",
+    "disposition": "保留",
+    "targets": [
+      "instructions.updated_at"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "instructions",
+    "source_field": "updated_by",
+    "source_label": "更新者ID",
+    "disposition": "保留",
+    "targets": [
+      "instructions.updated_by"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "instructions",
+    "source_field": "revision",
+    "source_label": "记录版本",
+    "disposition": "保留",
+    "targets": [
+      "instructions.revision"
+    ],
+    "reason": "保留业务含义"
+  },
+  {
+    "source_table": "instructions",
+    "source_field": "source_record_id",
+    "source_label": "来源记录ID",
+    "disposition": "历史追溯",
+    "targets": [
+      "report_history.source_values"
+    ],
+    "reason": "导入时写入25的来源文件/表/位置及原字段值；日常新建不要求来源"
+  }
+]

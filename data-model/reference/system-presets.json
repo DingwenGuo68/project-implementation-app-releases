@@ -1,0 +1,188 @@
+{
+  "status": "included_in_SYS_as_unselected_presets",
+  "source_file": "项目信息记录表---可视化工具 (1).xlsx",
+  "selection_rule": "PM或实施选择适用条目后创建；可增加实例、改名和新增；不预填账号密码、IP或端口",
+  "identity_rule": "主数据库、数据库登录_VIP及Postgres数据库可能有关联，不能据名称认定为三个独立实例；wcs_db_default和rcs_default等条目的技术类型需按项目核对",
+  "items": [
+    {
+      "preset_key": "source_04_A2",
+      "name": "服务器1",
+      "source_sheet": "04-设备IP汇总",
+      "source_cell": "A2",
+      "selected_by_default": false,
+      "usage": "备选项目，选择后按项目创建配置记录；不代表实际已部署",
+      "default_connection_values": null
+    },
+    {
+      "preset_key": "source_04_A3",
+      "name": "服务器2",
+      "source_sheet": "04-设备IP汇总",
+      "source_cell": "A3",
+      "selected_by_default": false,
+      "usage": "备选项目，选择后按项目创建配置记录；不代表实际已部署",
+      "default_connection_values": null
+    },
+    {
+      "preset_key": "source_04_A4",
+      "name": "服务器3",
+      "source_sheet": "04-设备IP汇总",
+      "source_cell": "A4",
+      "selected_by_default": false,
+      "usage": "备选项目，选择后按项目创建配置记录；不代表实际已部署",
+      "default_connection_values": null
+    },
+    {
+      "preset_key": "source_04_A5",
+      "name": "RCS登录-VIP",
+      "source_sheet": "04-设备IP汇总",
+      "source_cell": "A5",
+      "selected_by_default": false,
+      "usage": "备选项目，选择后按项目创建配置记录；不代表实际已部署",
+      "default_connection_values": null
+    },
+    {
+      "preset_key": "source_04_A6",
+      "name": "RAMS告警管理服务",
+      "source_sheet": "04-设备IP汇总",
+      "source_cell": "A6",
+      "selected_by_default": false,
+      "usage": "备选项目，选择后按项目创建配置记录；不代表实际已部署",
+      "default_connection_values": null
+    },
+    {
+      "preset_key": "source_04_A7",
+      "name": "ROMS服务外部IP",
+      "source_sheet": "04-设备IP汇总",
+      "source_cell": "A7",
+      "selected_by_default": false,
+      "usage": "备选项目，选择后按项目创建配置记录；不代表实际已部署",
+      "default_connection_values": null
+    },
+    {
+      "preset_key": "source_04_A8",
+      "name": "组件RCS1服务外部IP",
+      "source_sheet": "04-设备IP汇总",
+      "source_cell": "A8",
+      "selected_by_default": false,
+      "usage": "备选项目，选择后按项目创建配置记录；不代表实际已部署",
+      "default_connection_values": null
+    },
+    {
+      "preset_key": "source_04_A9",
+      "name": "主数据库",
+      "source_sheet": "04-设备IP汇总",
+      "source_cell": "A9",
+      "selected_by_default": false,
+      "usage": "备选项目，选择后按项目创建配置记录；不代表实际已部署",
+      "default_connection_values": null
+    },
+    {
+      "preset_key": "source_04_A10",
+      "name": "数据库登录_VIP",
+      "source_sheet": "04-设备IP汇总",
+      "source_cell": "A10",
+      "selected_by_default": false,
+      "usage": "备选项目，选择后按项目创建配置记录；不代表实际已部署",
+      "default_connection_values": null
+    },
+    {
+      "preset_key": "source_04_A11",
+      "name": "Postgres数据库",
+      "source_sheet": "04-设备IP汇总",
+      "source_cell": "A11",
+      "selected_by_default": false,
+      "usage": "备选项目，选择后按项目创建配置记录；不代表实际已部署",
+      "default_connection_values": null
+    },
+    {
+      "preset_key": "source_04_A14",
+      "name": "Redis",
+      "source_sheet": "04-设备IP汇总",
+      "source_cell": "A14",
+      "selected_by_default": false,
+      "usage": "备选项目，选择后按项目创建配置记录；不代表实际已部署",
+      "default_connection_values": null
+    },
+    {
+      "preset_key": "source_04_A15",
+      "name": "RabbitMQ",
+      "source_sheet": "04-设备IP汇总",
+      "source_cell": "A15",
+      "selected_by_default": false,
+      "usage": "备选项目，选择后按项目创建配置记录；不代表实际已部署",
+      "default_connection_values": null
+    },
+    {
+      "preset_key": "source_04_A16",
+      "name": "EMQX控制台",
+      "source_sheet": "04-设备IP汇总",
+      "source_cell": "A16",
+      "selected_by_default": false,
+      "usage": "备选项目，选择后按项目创建配置记录；不代表实际已部署",
+      "default_connection_values": null
+    },
+    {
+      "preset_key": "source_04_A17",
+      "name": "MinIO",
+      "source_sheet": "04-设备IP汇总",
+      "source_cell": "A17",
+      "selected_by_default": false,
+      "usage": "备选项目，选择后按项目创建配置记录；不代表实际已部署",
+      "default_connection_values": null
+    },
+    {
+      "preset_key": "source_04_A18",
+      "name": "运维门户",
+      "source_sheet": "04-设备IP汇总",
+      "source_cell": "A18",
+      "selected_by_default": false,
+      "usage": "备选项目，选择后按项目创建配置记录；不代表实际已部署",
+      "default_connection_values": null
+    },
+    {
+      "preset_key": "source_04_A19",
+      "name": "wcs_db_default",
+      "source_sheet": "04-设备IP汇总",
+      "source_cell": "A19",
+      "selected_by_default": false,
+      "usage": "备选项目，选择后按项目创建配置记录；不代表实际已部署",
+      "default_connection_values": null
+    },
+    {
+      "preset_key": "source_04_A20",
+      "name": "cms_web",
+      "source_sheet": "04-设备IP汇总",
+      "source_cell": "A20",
+      "selected_by_default": false,
+      "usage": "备选项目，选择后按项目创建配置记录；不代表实际已部署",
+      "default_connection_values": null
+    },
+    {
+      "preset_key": "source_04_A21",
+      "name": "rcs_default",
+      "source_sheet": "04-设备IP汇总",
+      "source_cell": "A21",
+      "selected_by_default": false,
+      "usage": "备选项目，选择后按项目创建配置记录；不代表实际已部署",
+      "default_connection_values": null
+    },
+    {
+      "preset_key": "source_04_A22",
+      "name": "业务门户",
+      "source_sheet": "04-设备IP汇总",
+      "source_cell": "A22",
+      "selected_by_default": false,
+      "usage": "备选项目，选择后按项目创建配置记录；不代表实际已部署",
+      "default_connection_values": null
+    },
+    {
+      "preset_key": "source_04_A23",
+      "name": "IWMS",
+      "source_sheet": "04-设备IP汇总",
+      "source_cell": "A23",
+      "selected_by_default": false,
+      "usage": "备选项目，选择后按项目创建配置记录；不代表实际已部署",
+      "default_connection_values": null
+    }
+  ]
+}

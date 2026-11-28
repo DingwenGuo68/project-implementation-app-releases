@@ -1,0 +1,71 @@
+// New-version check against the public release repository on GitHub. Releases are tagged
+// v<version> (e.g. v0.4.70) and carry the installer. The App checks at every start and then hourly;
+// a result is reused for CACHE_MINUTES so reloads do not use up GitHub's anonymous limit
+// (60 requests per hour per address). A failed check (offline, blocked) stays silent.
+import { APP_VERSION } from './cloud-workbook.mjs';
+
+export const RELEASE_REPO = 'DingwenGuo68/project-implementation-app-releases';
+export const RELEASES_PAGE = `https://github.com/${RELEASE_REPO}/releases`;
+const LATEST_API = `https://api.github.com/repos/${RELEASE_REPO}/releases/latest`;
+const CACHE_MINUTES = 20;
+// A release published without its installer yet is looked at again soon.
+const NO_INSTALLER_MINUTES = 3;
+const CACHE_KEY = 'pi-update-check';
+const SKIP_KEY = 'pi-update-skip';
+
+const parts = v => String(v || '').trim().replace(/^v/i, '').split(/[.-]/).map(n => (/^\d+$/.test(n) ? Number(n) : 0));
+// > 0 when a is newer than b.
+export function compareVersions(a, b) {
+  const x = parts(a), y = parts(b);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    const d = (x[i] || 0) - (y[i] || 0);
+    if (d) return d;
+  }
+  return 0;
+}
+
+// GitHub release → what the App shows.
+export function releaseInfo(release) {
+  if (!release || release.draft || release.prerelease || !release.tag_name) return null;
+  const installer = (release.assets || []).find(a => /\.exe$/i.test(a.name));
+  return {
+    version: String(release.tag_name).replace(/^v/i, ''),
+    name: release.name || release.tag_name,
+    notes: String(release.body || '').trim(),
+    published: String(release.published_at || '').slice(0, 10),
+    page: release.html_url || RELEASES_PAGE,
+    installer: installer ? { name: installer.name, url: installer.browser_download_url, size: installer.size } : null,
+  };
+}
+
+const storage = () => { try { return window.localStorage; } catch { return null; } };
+const readJson = key => { try { return JSON.parse(storage()?.getItem(key) || 'null'); } catch { return null; } };
+const writeJson = (key, value) => { try { storage()?.setItem(key, JSON.stringify(value)); } catch { /* private mode */ } };
+
+// Returns the latest release when it is newer than this App (and not skipped), else null.
+export async function checkForUpdate({ force = false, current = APP_VERSION, fetcher = globalThis.fetch, now = Date.now() } = {}) {
+  let cached = readJson(CACHE_KEY);
+  const maxAge = (cached?.release && !cached.release.installer ? NO_INSTALLER_MINUTES : CACHE_MINUTES) * 60000;
+  if (force || !cached || now - cached.at > maxAge) {
+    try {
+      const res = await fetcher(LATEST_API, { headers: { Accept: 'application/vnd.github+json' } });
+      if (res.status === 404) cached = { at: now, release: null }; // no release published yet
+      else if (!res.ok) return null;
+      else cached = { at: now, release: releaseInfo(await res.json()) };
+      writeJson(CACHE_KEY, cached);
+    } catch { return null; }
+  }
+  const release = cached.release;
+  if (!release || compareVersions(release.version, current) <= 0) return null;
+  if (!force && readJson(SKIP_KEY) === release.version) return null;
+  return release;
+}
+
+export const skipVersion = version => writeJson(SKIP_KEY, version);
+
+// Plain-text release notes: markdown marks removed, first lines only.
+export function notesPreview(notes, lines = 6) {
+  return String(notes || '').split(/\r?\n/)
+    .map(line => line.replace(/^#+\s*/, '').replace(/\*\*|__|`/g, '').trim())
+    .filter(Boolean).slice(0, lines).join('\n');
+}

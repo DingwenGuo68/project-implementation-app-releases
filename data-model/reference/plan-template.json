@@ -1,0 +1,2227 @@
+{
+  "version": "plan.reference.v3",
+  "sources": [
+    "原项目信息记录表：01-项目计划表",
+    "已整理的XMind实施动作归类（2026-09-24）",
+    "用户确认的联调分类与计划定义动作"
+  ],
+  "note": "完整参考集合，PM按项目裁剪；包含7.9新增建议、RCS/WMS软件部署及原动作标题中“分类 / 动作”的层级归类。名称本身的亮/灭灯、货架/围栏等斜杠保留；不扩展原标题未表达的导图层级，不含未完成导图分支的具体测试用例。",
+  "nodes": [
+    {
+      "key": "1",
+      "parent": null,
+      "name": "合同",
+      "source_name": "Contract",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "2",
+      "parent": null,
+      "name": "项目设计与方案",
+      "source_name": "Project desgn and solution",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "3",
+      "parent": null,
+      "name": "研发",
+      "source_name": "R&D",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "4",
+      "parent": null,
+      "name": "物料生产",
+      "source_name": "Material production",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "5",
+      "parent": null,
+      "name": "运输",
+      "source_name": "Transportation",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "6",
+      "parent": null,
+      "name": "现场检查",
+      "source_name": "Site inspection",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "7",
+      "parent": null,
+      "name": "现场安装与调试",
+      "source_name": "Site Installation & Commissioning",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "8",
+      "parent": null,
+      "name": "系统联调",
+      "source_name": "System commissioning",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "9",
+      "parent": null,
+      "name": "项目上线",
+      "source_name": "Project Go live",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "10",
+      "parent": null,
+      "name": "验收",
+      "source_name": "Acceptance",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "1.1",
+      "parent": "1",
+      "name": "合同签署",
+      "source_name": "Contract signing",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "2.1",
+      "parent": "2",
+      "name": "项目范围确定",
+      "source_name": "Project scope fix",
+      "proposed": false,
+      "source_output": "00-干系人登记册（PM）"
+    },
+    {
+      "key": "2.2",
+      "parent": "2",
+      "name": "硬件设备方案讨论与确认",
+      "source_name": "Hardware equipment design discussion and confirmation (Layout, AMR, Fence, Rack, Safety Solution)",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "2.3",
+      "parent": "2",
+      "name": "API接口细节及功能需求讨论",
+      "source_name": "Discussion on API interface details and functional requirements (RCS, iWMS)",
+      "proposed": false,
+      "source_output": "000-项目信息汇总"
+    },
+    {
+      "key": "2.4",
+      "parent": "2",
+      "name": "设计冻结及技术规格签署",
+      "source_name": "Design freeze and technical specification document signing",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "3.1",
+      "parent": "3",
+      "name": "系统开发",
+      "source_name": "System development ",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "3.2",
+      "parent": "3",
+      "name": "HIK内部系统测试",
+      "source_name": "System testing HIK internally",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "4.1",
+      "parent": "4",
+      "name": "中国AGV及项目物料生产",
+      "source_name": "AGV & Project material production (from China)",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "4.2",
+      "parent": "4",
+      "name": "欧洲货架/围栏生产",
+      "source_name": "4.2 Rack/Fence production (EU supplier)",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "5.1",
+      "parent": "5",
+      "name": "中国物料运输与清关（第一批）",
+      "source_name": "HIK material (China) Transportation & Custom clearance- 2 months（First batch）",
+      "proposed": false,
+      "source_output": "03-物料到货记录"
+    },
+    {
+      "key": "5.2",
+      "parent": "5",
+      "name": "中国物料运输与清关（第二批）",
+      "source_name": "HIK material (China) Transportation & Custom clearance- 2 months（Second batch）",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "5.3",
+      "parent": "5",
+      "name": "安全方案物料空运",
+      "source_name": "Safety solution (by air)",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "5.4",
+      "parent": "5",
+      "name": "欧洲货架交付",
+      "source_name": "Rack delivery from EU",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "5.5",
+      "parent": "5",
+      "name": "欧洲围栏交付",
+      "source_name": "Fence delivery from EU",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "6.1",
+      "parent": "6",
+      "name": "地面勘察",
+      "source_name": "Ground Investigation",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "6.2",
+      "parent": "6",
+      "name": "地面就绪及报告",
+      "source_name": "Ground ready and Report",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "6.3",
+      "parent": "6",
+      "name": "地面整改",
+      "source_name": "Ground Remediation",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "6.4",
+      "parent": "6",
+      "name": "网络施工",
+      "source_name": "Network Construction",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "6.5",
+      "parent": "6",
+      "name": "电气实施",
+      "source_name": "Electrical Implementation",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "7.1",
+      "parent": "7",
+      "name": "地码实施",
+      "source_name": "Ground code implementation",
+      "proposed": false,
+      "source_output": "02-实施问题跟踪表"
+    },
+    {
+      "key": "7.2",
+      "parent": "7",
+      "name": "货架安装",
+      "source_name": "Rack installation",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "7.3",
+      "parent": "7",
+      "name": "安全方案硬件安装",
+      "source_name": "Safety solution hardware installation",
+      "proposed": false,
+      "source_output": "06-硬件细化实施记录表"
+    },
+    {
+      "key": "7.4",
+      "parent": "7",
+      "name": "STU导轨安装",
+      "source_name": "STU guide rail installation",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "7.5",
+      "parent": "7",
+      "name": "STU安装",
+      "source_name": "STU installation",
+      "proposed": false,
+      "source_output": "07-升级记录"
+    },
+    {
+      "key": "7.6",
+      "parent": "7",
+      "name": "Q1P实施",
+      "source_name": "Q1P implementation",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "7.7",
+      "parent": "7",
+      "name": "软件安装",
+      "source_name": "Software installation",
+      "proposed": false,
+      "source_output": "04-设备IP汇总"
+    },
+    {
+      "key": "7.8",
+      "parent": "7",
+      "name": "地图绘制",
+      "source_name": "Draw the map",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "8.1",
+      "parent": "8",
+      "name": "仿真测试",
+      "source_name": "Simulation test",
+      "proposed": false,
+      "source_output": "02-实施问题跟踪表"
+    },
+    {
+      "key": "8.2",
+      "parent": "8",
+      "name": "UAT及API测试",
+      "source_name": "UAT test, API test",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "8.3",
+      "parent": "8",
+      "name": "机械效率测试",
+      "source_name": "Mechanical efficiency test",
+      "proposed": false,
+      "source_output": "05-新需求记录"
+    },
+    {
+      "key": "8.4",
+      "parent": "8",
+      "name": "安全方案联调",
+      "source_name": "Safety solution commissioning",
+      "proposed": false,
+      "source_output": "07-升级记录"
+    },
+    {
+      "key": "8.5",
+      "parent": "8",
+      "name": "全部工作站PLC就绪",
+      "source_name": "All station PLC ready time",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "8.6",
+      "parent": "8",
+      "name": "全系统测试与爬坡",
+      "source_name": "Full system (all parts) test + Ramp up phase",
+      "proposed": false,
+      "source_output": "08-系统测试详细计划表"
+    },
+    {
+      "key": "9.1",
+      "parent": "9",
+      "name": "入库上线",
+      "source_name": "Inbound Go-Live",
+      "proposed": false,
+      "source_output": "09-上线后问题记录表"
+    },
+    {
+      "key": "9.2",
+      "parent": "9",
+      "name": "出库上线",
+      "source_name": "Outbound Go-Live",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "9.3",
+      "parent": "9",
+      "name": "产能爬坡",
+      "source_name": "Ramp-Up",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "10.1",
+      "parent": "10",
+      "name": "初步验收",
+      "source_name": "Preliminary acceptance",
+      "proposed": false,
+      "source_output": "10-As-Build给客户文件"
+    },
+    {
+      "key": "10.2",
+      "parent": "10",
+      "name": "培训",
+      "source_name": "Training",
+      "proposed": false,
+      "source_output": "11-客户培训记录"
+    },
+    {
+      "key": "10.3",
+      "parent": "10",
+      "name": "最终生产验收",
+      "source_name": "Final Acceptance for production",
+      "proposed": false,
+      "source_output": ""
+    },
+    {
+      "key": "7.9",
+      "parent": "7",
+      "name": "外设安装与单体配置",
+      "source_name": "外设安装与单体配置",
+      "proposed": true,
+      "source_output": ""
+    },
+    {
+      "key": "7.7.1",
+      "parent": "7.7",
+      "name": "RCS软件部署",
+      "source_name": "RCS-2000安装部署",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / RCS-2000安装部署",
+      "proposed": true,
+      "full_only": true,
+      "source_output": "",
+      "hierarchy_group": {
+        "key": "rcs",
+        "prefix": "RCS-2000部署",
+        "legacy_parent": "7.7"
+      }
+    },
+    {
+      "key": "7.7.2",
+      "parent": "7.7",
+      "name": "WMS软件部署（iWMS）",
+      "source_name": "iWMS 安装部署",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / iWMS 安装部署",
+      "proposed": true,
+      "full_only": true,
+      "source_output": "",
+      "hierarchy_group": {
+        "key": "wms",
+        "prefix": "iWMS部署",
+        "legacy_parent": "7.7"
+      }
+    },
+    {
+      "key": "7.7.3",
+      "parent": "7.7",
+      "name": "服务配置",
+      "source_name": "服务配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 平台基础配置 / 服务配置",
+      "proposed": true,
+      "full_only": true,
+      "source_output": "",
+      "hierarchy_group": {
+        "key": "service-config",
+        "prefix": "服务配置",
+        "legacy_parent": "7.7"
+      }
+    },
+    {
+      "key": "7.7.4",
+      "parent": "7.7",
+      "name": "平台基础配置",
+      "source_name": "平台基础配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 平台基础配置",
+      "proposed": true,
+      "full_only": true,
+      "source_output": "",
+      "hierarchy_group": {
+        "key": "platform-config",
+        "prefix": "平台基础配置",
+        "legacy_parent": "7.7"
+      }
+    },
+    {
+      "key": "7.7.5",
+      "parent": "7.7",
+      "name": "通用配置",
+      "source_name": "通用配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 基础业务配置 / 通用配置",
+      "proposed": true,
+      "full_only": true,
+      "source_output": "",
+      "hierarchy_group": {
+        "key": "common-config",
+        "prefix": "通用配置",
+        "legacy_parent": "7.7"
+      }
+    },
+    {
+      "key": "7.7.6",
+      "parent": "7.7",
+      "name": "料箱机器人经典功能配置",
+      "source_name": "料箱机器人经典功能配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 基础业务配置 / 料箱机器人经典功能配置",
+      "proposed": true,
+      "full_only": true,
+      "source_output": "",
+      "hierarchy_group": {
+        "key": "ctu-function-config",
+        "prefix": "料箱机器人经典功能配置",
+        "legacy_parent": "7.7"
+      }
+    },
+    {
+      "key": "7.7.7",
+      "parent": "7.7",
+      "name": "RCS配置",
+      "source_name": "RCS配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 系统初始化 / RCS配置",
+      "proposed": true,
+      "full_only": true,
+      "source_output": "",
+      "hierarchy_group": {
+        "key": "rcs-config",
+        "prefix": "RCS配置",
+        "legacy_parent": "7.7"
+      }
+    },
+    {
+      "key": "7.7.8",
+      "parent": "7.7",
+      "name": "WMS配置",
+      "source_name": "WMS配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 系统初始化 / WMS配置",
+      "proposed": true,
+      "full_only": true,
+      "source_output": "",
+      "hierarchy_group": {
+        "key": "wms-config",
+        "prefix": "WMS配置",
+        "legacy_parent": "7.7"
+      }
+    },
+    {
+      "key": "7.7.9",
+      "parent": "7.7",
+      "name": "WMS基础配置",
+      "source_name": "WMS基础配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 基础配置 / WMS基础配置",
+      "proposed": true,
+      "full_only": true,
+      "source_output": "",
+      "hierarchy_group": {
+        "key": "wms-base-config",
+        "prefix": "WMS基础配置",
+        "legacy_parent": "7.7"
+      }
+    },
+    {
+      "key": "7.7.10",
+      "parent": "7.7",
+      "name": "系统管理",
+      "source_name": "系统管理",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 基础配置 / WMS基础配置 / 系统管理",
+      "proposed": true,
+      "full_only": true,
+      "source_output": "",
+      "hierarchy_group": {
+        "key": "system-management",
+        "prefix": "系统管理",
+        "legacy_parent": "7.7"
+      }
+    },
+    {
+      "key": "7.7.11",
+      "parent": "7.7",
+      "name": "菜单管理",
+      "source_name": "菜单管理",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 基础配置 / WMS基础配置 / 系统管理 / 菜单管理",
+      "proposed": true,
+      "full_only": true,
+      "source_output": "",
+      "hierarchy_group": {
+        "key": "menu-management",
+        "prefix": "菜单管理",
+        "legacy_parent": "7.7"
+      }
+    },
+    {
+      "key": "7.7.12",
+      "parent": "7.7",
+      "name": "基础配置",
+      "source_name": "基础配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 基础配置 / WMS基础配置 / 基础配置",
+      "proposed": true,
+      "full_only": true,
+      "source_output": "",
+      "hierarchy_group": {
+        "key": "base-config",
+        "prefix": "基础配置",
+        "legacy_parent": "7.7"
+      }
+    },
+    {
+      "key": "7.7.13",
+      "parent": "7.7",
+      "name": "业务场景配置",
+      "source_name": "业务场景配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 业务场景配置",
+      "proposed": true,
+      "full_only": true,
+      "source_output": "",
+      "hierarchy_group": {
+        "key": "business-scenario-config",
+        "prefix": "业务场景配置",
+        "legacy_parent": "7.7"
+      }
+    },
+    {
+      "key": "7.8.1",
+      "parent": "7.8",
+      "name": "拓扑图构建",
+      "source_name": "拓扑图构建",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 拓扑图构建",
+      "proposed": true,
+      "full_only": true,
+      "source_output": "",
+      "hierarchy_group": {
+        "key": "topology-construction",
+        "prefix": "拓扑图构建",
+        "legacy_parent": "7.8"
+      }
+    },
+    {
+      "key": "7.8.2",
+      "parent": "7.8",
+      "name": "地图编辑",
+      "source_name": "地图编辑",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 拓扑图构建 / 地图编辑",
+      "proposed": true,
+      "full_only": true,
+      "source_output": "",
+      "hierarchy_group": {
+        "key": "map-editing",
+        "prefix": "地图编辑",
+        "legacy_parent": "7.8"
+      }
+    },
+    {
+      "key": "7.8.3",
+      "parent": "7.8",
+      "name": "地图配置",
+      "source_name": "地图配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 平台基础配置 / 地图配置",
+      "proposed": true,
+      "full_only": true,
+      "source_output": "",
+      "hierarchy_group": {
+        "key": "map-config",
+        "prefix": "地图配置",
+        "legacy_parent": "7.8"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "key": "LIB-X004",
+      "parent": "6.5",
+      "name": "电力部署",
+      "source_name": "电力部署",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 基础设施与设备安装 / 客户设施 / 电力部署",
+      "detail": "现场供电施工",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X005",
+      "parent": "6.4",
+      "name": "网络部署",
+      "source_name": "网络部署",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 基础设施与设备安装 / 客户设施 / 网络部署",
+      "detail": "现场网络施工",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X006",
+      "parent": "6.2",
+      "name": "场地清空",
+      "source_name": "场地清空",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 基础设施与设备安装 / 客户设施 / 场地清空",
+      "detail": "场地就绪；与6.1检查、6.3整改关联",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X014",
+      "parent": "7.2",
+      "name": "货架安装贴码",
+      "source_name": "货架安装贴码",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 基础设施与设备安装 / 设备到场安装 / 货架安装贴码",
+      "detail": "货架安装与贴码",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X017",
+      "parent": "7.1",
+      "name": "地面画线",
+      "source_name": "地面画线",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 基础设施与设备安装 / 设备到场安装 / 地图构建 / 二维码地图构建 / 地面画线",
+      "detail": "二维码地面实施",
+      "applicability_note": "地面码导航适用；与SLAM分开选择"
+    },
+    {
+      "key": "LIB-X018",
+      "parent": "7.1",
+      "name": "地面贴码",
+      "source_name": "地面贴码",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 基础设施与设备安装 / 设备到场安装 / 地图构建 / 二维码地图构建 / 地面贴码",
+      "detail": "二维码地面实施",
+      "applicability_note": "地面码导航适用；与SLAM分开选择"
+    },
+    {
+      "key": "LIB-X019",
+      "parent": "7.8",
+      "name": "L-SLAM地图构建",
+      "source_name": "L-SLAM地图构建",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 基础设施与设备安装 / 设备到场安装 / 地图构建 / L-SLAM地图构建",
+      "detail": "按实际导航方式启用SLAM建图",
+      "applicability_note": "仅对应SLAM导航适用；不能要求地面码车型扫图"
+    },
+    {
+      "key": "LIB-X020",
+      "parent": "7.8",
+      "name": "V-SLAM地图构建",
+      "source_name": "V-SLAM地图构建",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 基础设施与设备安装 / 设备到场安装 / 地图构建 / V-SLAM地图构建",
+      "detail": "按实际导航方式启用SLAM建图",
+      "applicability_note": "仅对应SLAM导航适用；不能要求地面码车型扫图"
+    },
+    {
+      "key": "LIB-X021",
+      "parent": "7.9",
+      "name": "充电桩安装",
+      "source_name": "充电桩",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 基础设施与设备安装 / 设备到场安装 / 充电桩",
+      "detail": "原39项没有准确覆盖该外设；新增小节点建议，仍归第7大节点",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X022",
+      "parent": "7.9",
+      "name": "输送线安装",
+      "source_name": "输送线",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 基础设施与设备安装 / 设备到场安装 / 输送线",
+      "detail": "原39项没有准确覆盖该外设；新增小节点建议，仍归第7大节点",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X023",
+      "parent": "7.9",
+      "name": "播种墙安装",
+      "source_name": "播种墙",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 基础设施与设备安装 / 设备到场安装 / 播种墙",
+      "detail": "原39项没有准确覆盖该外设；新增小节点建议，仍归第7大节点",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X024",
+      "parent": "7.9",
+      "name": "人工工作站安装",
+      "source_name": "人工工作站",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 基础设施与设备安装 / 设备到场安装 / 人工工作站",
+      "detail": "原39项没有准确覆盖该外设；新增小节点建议，仍归第7大节点",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X025",
+      "parent": "7.9",
+      "name": "梳齿工作站安装",
+      "source_name": "梳齿工作站",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 基础设施与设备安装 / 设备到场安装 / 梳齿工作站",
+      "detail": "原39项没有准确覆盖该外设；新增小节点建议，仍归第7大节点",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X026",
+      "parent": "7.3",
+      "name": "安全门系统安装",
+      "source_name": "安全门系统",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 基础设施与设备安装 / 设备到场安装 / 安全门系统",
+      "detail": "安全设施硬件安装",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X030",
+      "parent": "7.6",
+      "name": "外观检测",
+      "source_name": "外观检测",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 硬件调试 / 机器人调试 / 机器人开箱测试 / 外观检测",
+      "detail": "机器人实施；STU专用工作可另选7.5，一个实例只选一个主归属",
+      "applicability_note": "按车型/车号/批次实例化；可改7.6名称，STU工作另选7.5"
+    },
+    {
+      "key": "LIB-X031",
+      "parent": "7.6",
+      "name": "传感器检测",
+      "source_name": "传感器检测",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 硬件调试 / 机器人调试 / 机器人开箱测试 / 传感器检测",
+      "detail": "机器人实施；STU专用工作可另选7.5，一个实例只选一个主归属",
+      "applicability_note": "按车型/车号/批次实例化；可改7.6名称，STU工作另选7.5"
+    },
+    {
+      "key": "LIB-X032",
+      "parent": "7.6",
+      "name": "执行机构检测",
+      "source_name": "执行机构检测",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 硬件调试 / 机器人调试 / 机器人开箱测试 / 执行机构检测",
+      "detail": "机器人实施；STU专用工作可另选7.5，一个实例只选一个主归属",
+      "applicability_note": "按车型/车号/批次实例化；可改7.6名称，STU工作另选7.5"
+    },
+    {
+      "key": "LIB-X034",
+      "parent": "7.6",
+      "name": "机器人入网流程",
+      "source_name": "机器人入网流程",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 硬件调试 / 机器人调试 / 机器人入网及配置 / 机器人入网流程",
+      "detail": "机器人实施；STU专用工作可另选7.5，一个实例只选一个主归属",
+      "applicability_note": "按车型/车号/批次实例化；可改7.6名称，STU工作另选7.5"
+    },
+    {
+      "key": "LIB-X035",
+      "parent": "7.6",
+      "name": "机器人基础配置检查",
+      "source_name": "机器人基础配置检查",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 硬件调试 / 机器人调试 / 机器人入网及配置 / 机器人基础配置检查",
+      "detail": "机器人实施；STU专用工作可另选7.5，一个实例只选一个主归属",
+      "applicability_note": "按车型/车号/批次实例化；可改7.6名称，STU工作另选7.5"
+    },
+    {
+      "key": "LIB-X038",
+      "parent": "7.3",
+      "name": "plc软件烧录",
+      "source_name": "plc软件烧录",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 硬件调试 / 外设配置 / 安全系统 / plc软件烧录",
+      "detail": "硬件烧录、单体配置和检查；系统联调通过另记8.4",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X041",
+      "parent": "7.3",
+      "name": "光栅硬件程序烧录",
+      "source_name": "光栅硬件程序烧录",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 硬件调试 / 外设配置 / 安全系统 / 光栅硬件程序烧录",
+      "detail": "硬件烧录、单体配置和检查；系统联调通过另记8.4",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X042",
+      "parent": "7.3",
+      "name": "其他传感器调试",
+      "source_name": "其他传感器调试",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 硬件调试 / 外设配置 / 安全系统 / 其他传感器调试",
+      "detail": "硬件烧录、单体配置和检查；系统联调通过另记8.4",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X043",
+      "parent": "7.3",
+      "name": "单体测试",
+      "source_name": "单体测试",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 硬件调试 / 外设配置 / 安全系统 / 单体测试",
+      "detail": "硬件烧录、单体配置和检查；系统联调通过另记8.4",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X044",
+      "parent": "7.9",
+      "name": "输送线单体配置",
+      "source_name": "输送线",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 硬件调试 / 外设配置 / 输送线",
+      "detail": "外设单体配置；联合测试另归8.5/8.6，安装不等于联调通过",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X047",
+      "parent": "7.9",
+      "name": "梳齿工作站传感器调试",
+      "source_name": "传感器调试",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 硬件调试 / 外设配置 / 梳齿工作站 / 传感器调试",
+      "detail": "外设单体配置；联合测试另归8.5/8.6，安装不等于联调通过",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X049",
+      "parent": "7.9",
+      "name": "光栅程序烧录",
+      "source_name": "光栅程序烧录",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 硬件调试 / 外设配置 / 桌面工作站 / 光栅程序烧录",
+      "detail": "外设单体配置；联合测试另归8.5/8.6，安装不等于联调通过",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X050",
+      "parent": "7.9",
+      "name": "桌面工作站传感器调试",
+      "source_name": "传感器调试",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 硬件调试 / 外设配置 / 桌面工作站 / 传感器调试",
+      "detail": "外设单体配置；联合测试另归8.5/8.6，安装不等于联调通过",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X052",
+      "parent": "7.9",
+      "name": "播种位IP配置",
+      "source_name": "IP配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 硬件调试 / 外设配置 / 播种位 / IP配置",
+      "detail": "外设单体配置；联合测试另归8.5/8.6，安装不等于联调通过",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X053",
+      "parent": "7.9",
+      "name": "播种位编号配置",
+      "source_name": "播种位编号配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 硬件调试 / 外设配置 / 播种位 / 播种位编号配置",
+      "detail": "外设单体配置；联合测试另归8.5/8.6，安装不等于联调通过",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X055",
+      "parent": "7.9",
+      "name": "亮/灭灯压力测试",
+      "source_name": "亮/灭灯压力测试",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 硬件调试 / 外设配置 / 播种位 / 硬件压测 / 亮/灭灯压力测试",
+      "detail": "外设单体配置；联合测试另归8.5/8.6，安装不等于联调通过",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X056",
+      "parent": "7.9",
+      "name": "充电桩配置",
+      "source_name": "充电桩配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 硬件调试 / 外设配置 / 充电桩配置",
+      "detail": "外设单体配置；联合测试另归8.5/8.6，安装不等于联调通过",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X060",
+      "parent": "7.7",
+      "name": "操作系统版本检查",
+      "source_name": "操作系统版本检查",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 服务器检查 / 操作系统安装（客户） / 操作系统版本检查",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X061",
+      "parent": "7.7",
+      "name": "服务器配置检查",
+      "source_name": "服务器配置检查",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 服务器检查 / 操作系统安装（客户） / 服务器配置检查",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X067",
+      "parent": "7.7.1",
+      "name": "集群包上传（dre）",
+      "source_name": "RCS-2000部署 / 集群包上传（dre）",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / RCS-2000安装部署 / 集群安装 / 集群包上传（dre）",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X068",
+      "parent": "7.7.1",
+      "name": "集群解压安装",
+      "source_name": "RCS-2000部署 / 集群解压安装",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / RCS-2000安装部署 / 集群安装 / 集群解压安装",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X069",
+      "parent": "7.7.1",
+      "name": "IP配置",
+      "source_name": "RCS-2000部署 / IP配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / RCS-2000安装部署 / 集群安装 / IP配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X070",
+      "parent": "7.7.1",
+      "name": "账户密码设置",
+      "source_name": "RCS-2000部署 / 账户密码设置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / RCS-2000安装部署 / 集群安装 / 账户密码设置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X072",
+      "parent": "7.7.1",
+      "name": "核心包上传",
+      "source_name": "RCS-2000部署 / 核心包上传",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / RCS-2000安装部署 / 核心服务安装 / 核心包上传",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X073",
+      "parent": "7.7.1",
+      "name": "核心包部署配置",
+      "source_name": "RCS-2000部署 / 核心包部署配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / RCS-2000安装部署 / 核心服务安装 / 核心包部署配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X081",
+      "parent": "7.7.1",
+      "name": "产品包上传",
+      "source_name": "RCS-2000部署 / 产品包上传",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / RCS-2000安装部署 / 产品包安装 / 产品包上传",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X082",
+      "parent": "7.7.1",
+      "name": "wcs1组件配置",
+      "source_name": "RCS-2000部署 / wcs1组件配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / RCS-2000安装部署 / 产品包安装 / wcs1组件配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X083",
+      "parent": "7.7.1",
+      "name": "wcs-nginx配置",
+      "source_name": "RCS-2000部署 / wcs-nginx配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / RCS-2000安装部署 / 产品包安装 / wcs-nginx配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X084",
+      "parent": "7.7.1",
+      "name": "rtas配置",
+      "source_name": "RCS-2000部署 / rtas配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / RCS-2000安装部署 / 产品包安装 / rtas配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X085",
+      "parent": "7.7.1",
+      "name": "roms配置",
+      "source_name": "RCS-2000部署 / roms配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / RCS-2000安装部署 / 产品包安装 / roms配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X086",
+      "parent": "7.7.1",
+      "name": "rcs1配置",
+      "source_name": "RCS-2000部署 / rcs1配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / RCS-2000安装部署 / 产品包安装 / rcs1配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X087",
+      "parent": "7.7.1",
+      "name": "rcs-nginx配置",
+      "source_name": "RCS-2000部署 / rcs-nginx配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / RCS-2000安装部署 / 产品包安装 / rcs-nginx配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X088",
+      "parent": "7.7.1",
+      "name": "rcms配置",
+      "source_name": "RCS-2000部署 / rcms配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / RCS-2000安装部署 / 产品包安装 / rcms配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X089",
+      "parent": "7.7.1",
+      "name": "rams配置",
+      "source_name": "RCS-2000部署 / rams配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / RCS-2000安装部署 / 产品包安装 / rams配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X090",
+      "parent": "7.7.1",
+      "name": "pipelinedb配置",
+      "source_name": "RCS-2000部署 / pipelinedb配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / RCS-2000安装部署 / 产品包安装 / pipelinedb配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X091",
+      "parent": "7.7.1",
+      "name": "datameta 配置",
+      "source_name": "RCS-2000部署 / datameta 配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / RCS-2000安装部署 / 产品包安装 / datameta 配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X092",
+      "parent": "7.7.1",
+      "name": "datameta-nginx配置",
+      "source_name": "RCS-2000部署 / datameta-nginx配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / RCS-2000安装部署 / 产品包安装 / datameta-nginx配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X093",
+      "parent": "7.7.1",
+      "name": "许可激活",
+      "source_name": "RCS-2000部署 / 许可激活",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / RCS-2000安装部署 / 许可激活",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X094",
+      "parent": "7.7.1",
+      "name": "扩展服务部署",
+      "source_name": "RCS-2000部署 / 扩展服务部署",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / RCS-2000安装部署 / 扩展服务部署",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X099",
+      "parent": "7.7.2",
+      "name": "操作系统配置检查",
+      "source_name": "iWMS部署 / 操作系统配置检查",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / iWMS 安装部署 / 服务器检查 / 操作系统安装（客户） / 操作系统配置检查",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X101",
+      "parent": "7.7.2",
+      "name": "集群包上传（dre）",
+      "source_name": "iWMS部署 / 集群包上传（dre）",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / iWMS 安装部署 / 集群安装 / 集群包上传（dre）",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X102",
+      "parent": "7.7.2",
+      "name": "集群包解压安装",
+      "source_name": "iWMS部署 / 集群包解压安装",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / iWMS 安装部署 / 集群安装 / 集群包解压安装",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X103",
+      "parent": "7.7.2",
+      "name": "ip 配置",
+      "source_name": "iWMS部署 / ip 配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / iWMS 安装部署 / 集群安装 / ip 配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X104",
+      "parent": "7.7.2",
+      "name": "磁盘分配",
+      "source_name": "iWMS部署 / 磁盘分配",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / iWMS 安装部署 / 集群安装 / 磁盘分配",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X105",
+      "parent": "7.7.2",
+      "name": "组件账户密码配置",
+      "source_name": "iWMS部署 / 组件账户密码配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / iWMS 安装部署 / 集群安装 / 组件账户密码配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X107",
+      "parent": "7.7.2",
+      "name": "核心服务包上传",
+      "source_name": "iWMS部署 / 核心服务包上传",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / iWMS 安装部署 / 核心服务安装 / 核心服务包上传",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X108",
+      "parent": "7.7.2",
+      "name": "核心包部署配置",
+      "source_name": "iWMS部署 / 核心包部署配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / iWMS 安装部署 / 核心服务安装 / 核心包部署配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X116",
+      "parent": "7.7.2",
+      "name": "RCS产品包上传",
+      "source_name": "iWMS部署 / 产品包上传",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / iWMS 安装部署 / RCS产品包安装 / 产品包上传",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X117",
+      "parent": "7.7.2",
+      "name": "wcs1组件配置",
+      "source_name": "iWMS部署 / wcs1组件配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / iWMS 安装部署 / RCS产品包安装 / wcs1组件配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X118",
+      "parent": "7.7.2",
+      "name": "wcs-nginx配置",
+      "source_name": "iWMS部署 / wcs-nginx配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / iWMS 安装部署 / RCS产品包安装 / wcs-nginx配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X119",
+      "parent": "7.7.2",
+      "name": "rtas配置",
+      "source_name": "iWMS部署 / rtas配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / iWMS 安装部署 / RCS产品包安装 / rtas配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X120",
+      "parent": "7.7.2",
+      "name": "roms配置",
+      "source_name": "iWMS部署 / roms配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / iWMS 安装部署 / RCS产品包安装 / roms配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X121",
+      "parent": "7.7.2",
+      "name": "rcs1配置",
+      "source_name": "iWMS部署 / rcs1配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / iWMS 安装部署 / RCS产品包安装 / rcs1配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X122",
+      "parent": "7.7.2",
+      "name": "rcs-nginx配置",
+      "source_name": "iWMS部署 / rcs-nginx配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / iWMS 安装部署 / RCS产品包安装 / rcs-nginx配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X123",
+      "parent": "7.7.2",
+      "name": "rcms配置",
+      "source_name": "iWMS部署 / rcms配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / iWMS 安装部署 / RCS产品包安装 / rcms配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X124",
+      "parent": "7.7.2",
+      "name": "rams配置",
+      "source_name": "iWMS部署 / rams配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / iWMS 安装部署 / RCS产品包安装 / rams配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X125",
+      "parent": "7.7.2",
+      "name": "pipelinedb配置",
+      "source_name": "iWMS部署 / pipelinedb配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / iWMS 安装部署 / RCS产品包安装 / pipelinedb配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X126",
+      "parent": "7.7.2",
+      "name": "datameta 配置",
+      "source_name": "iWMS部署 / datameta 配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / iWMS 安装部署 / RCS产品包安装 / datameta 配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X127",
+      "parent": "7.7.2",
+      "name": "datameta-nginx配置",
+      "source_name": "iWMS部署 / datameta-nginx配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / iWMS 安装部署 / RCS产品包安装 / datameta-nginx配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X129",
+      "parent": "7.7.2",
+      "name": "iWMS产品包上传",
+      "source_name": "iWMS部署 / 产品包上传",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / iWMS 安装部署 / iWms产品包安装 / 产品包上传",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X130",
+      "parent": "7.7.2",
+      "name": "wms组件配置安装",
+      "source_name": "iWMS部署 / wms组件配置安装",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / iWMS 安装部署 / iWms产品包安装 / wms组件配置安装",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X131",
+      "parent": "7.7.2",
+      "name": "许可激活",
+      "source_name": "iWMS部署 / 许可激活",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / iWMS 安装部署 / 许可激活",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "按部署架构和环境选用；同一共享组件只实例化一次"
+    },
+    {
+      "key": "LIB-X135",
+      "parent": "7.8.1",
+      "name": "地图配置",
+      "source_name": "拓扑图构建 / 地图配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 拓扑图构建 / 地图配置",
+      "detail": "地图与拓扑构建；参数留在动作详情，不能全部计成任务",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X144",
+      "parent": "7.8.2",
+      "name": "基础元素配置",
+      "source_name": "地图编辑 / 基础元素配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 拓扑图构建 / 地图编辑 / 基础元素配置",
+      "detail": "地图与拓扑构建；参数留在动作详情，不能全部计成任务",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X151",
+      "parent": "7.8.2",
+      "name": "业务元素配置",
+      "source_name": "地图编辑 / 业务元素配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 拓扑图构建 / 地图编辑 / 业务元素配置",
+      "detail": "地图与拓扑构建；参数留在动作详情，不能全部计成任务",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X156",
+      "parent": "7.8.2",
+      "name": "点属性配置",
+      "source_name": "地图编辑 / 点属性配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 拓扑图构建 / 地图编辑 / 点属性配置",
+      "detail": "地图与拓扑构建；参数留在动作详情，不能全部计成任务",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X200",
+      "parent": "7.8.2",
+      "name": "线属性",
+      "source_name": "地图编辑 / 线属性",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 拓扑图构建 / 地图编辑 / 线属性",
+      "detail": "地图与拓扑构建；参数留在动作详情，不能全部计成任务",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X216",
+      "parent": "7.8.2",
+      "name": "SLAM点位绘制",
+      "source_name": "地图编辑 / SLAM点位绘制",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 拓扑图构建 / 地图编辑 / SLAM点位绘制",
+      "detail": "地图与拓扑构建；参数留在动作详情，不能全部计成任务",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X217",
+      "parent": "7.8.2",
+      "name": "仓储场景路线布局",
+      "source_name": "地图编辑 / 仓储场景路线布局",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 拓扑图构建 / 地图编辑 / 仓储场景路线布局",
+      "detail": "地图与拓扑构建；参数留在动作详情，不能全部计成任务",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X224",
+      "parent": "7.8.2",
+      "name": "通道线路设计",
+      "source_name": "地图编辑 / 通道线路设计",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 拓扑图构建 / 地图编辑 / 通道线路设计",
+      "detail": "地图与拓扑构建；参数留在动作详情，不能全部计成任务",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X226",
+      "parent": "7.8.2",
+      "name": "排队位布局",
+      "source_name": "地图编辑 / 排队位布局",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 拓扑图构建 / 地图编辑 / 排队位布局",
+      "detail": "地图与拓扑构建；参数留在动作详情，不能全部计成任务",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X229",
+      "parent": "7.8.2",
+      "name": "货架旋转点",
+      "source_name": "地图编辑 / 货架旋转点",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 拓扑图构建 / 地图编辑 / 货架旋转点",
+      "detail": "地图与拓扑构建；参数留在动作详情，不能全部计成任务",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X230",
+      "parent": "7.8.2",
+      "name": "工作台方向",
+      "source_name": "地图编辑 / 工作台方向",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 拓扑图构建 / 地图编辑 / 工作台方向",
+      "detail": "地图与拓扑构建；参数留在动作详情，不能全部计成任务",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X231",
+      "parent": "7.8.2",
+      "name": "地图校验",
+      "source_name": "地图编辑 / 地图校验",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 拓扑图构建 / 地图编辑 / 地图校验",
+      "detail": "地图与拓扑构建；参数留在动作详情，不能全部计成任务",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X232",
+      "parent": "7.8.1",
+      "name": "库区配置",
+      "source_name": "拓扑图构建 / 库区配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 拓扑图构建 / 库区配置",
+      "detail": "地图与拓扑构建；参数留在动作详情，不能全部计成任务",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X258",
+      "parent": "7.8.3",
+      "name": "地图创建",
+      "source_name": "地图配置 / 地图创建",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 平台基础配置 / 地图配置 / 地图创建",
+      "detail": "地图与拓扑构建；参数留在动作详情，不能全部计成任务",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X261",
+      "parent": "7.7.3",
+      "name": "RCS能力集",
+      "source_name": "服务配置 / RCS能力集",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 平台基础配置 / 服务配置 / RCS能力集",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X274",
+      "parent": "7.7.3",
+      "name": "应用注册",
+      "source_name": "服务配置 / 应用注册",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 平台基础配置 / 服务配置 / 应用注册",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X276",
+      "parent": "7.7.4",
+      "name": "AMR配置",
+      "source_name": "平台基础配置 / AMR配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 平台基础配置 / AMR配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X296",
+      "parent": "7.7.4",
+      "name": "存储架配置",
+      "source_name": "平台基础配置 / 存储架配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 平台基础配置 / 存储架配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X356",
+      "parent": "7.7.4",
+      "name": "任务触发",
+      "source_name": "平台基础配置 / 任务触发",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 平台基础配置 / 任务触发",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X361",
+      "parent": "7.7.5",
+      "name": "任务流程导入与编辑",
+      "source_name": "通用配置 / 任务流程导入与编辑",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 基础业务配置 / 通用配置 / 任务流程导入与编辑",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X362",
+      "parent": "7.7.5",
+      "name": "消息通知",
+      "source_name": "通用配置 / 消息通知",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 基础业务配置 / 通用配置 / 消息通知",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X365",
+      "parent": "7.7.5",
+      "name": "关联点",
+      "source_name": "通用配置 / 关联点",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 基础业务配置 / 通用配置 / 关联点",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X368",
+      "parent": "7.7.5",
+      "name": "路径",
+      "source_name": "通用配置 / 路径",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 基础业务配置 / 通用配置 / 路径",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X371",
+      "parent": "7.7.5",
+      "name": "区域",
+      "source_name": "通用配置 / 区域",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 基础业务配置 / 通用配置 / 区域",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X373",
+      "parent": "7.7.5",
+      "name": "充电策略",
+      "source_name": "通用配置 / 充电策略",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 基础业务配置 / 通用配置 / 充电策略",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X376",
+      "parent": "7.7.5",
+      "name": "AMR水位管理",
+      "source_name": "通用配置 / AMR水位管理",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 基础业务配置 / 通用配置 / AMR水位管理",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "PM按项目范围选择；未实例化不计项目进度"
+    },
+    {
+      "key": "LIB-X378",
+      "parent": "7.7.6",
+      "name": "高度控制",
+      "source_name": "料箱机器人经典功能配置 / 高度控制",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 基础业务配置 / 料箱机器人经典功能配置 / 高度控制",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X387",
+      "parent": "7.7.6",
+      "name": "限制区域",
+      "source_name": "料箱机器人经典功能配置 / 限制区域",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 基础业务配置 / 料箱机器人经典功能配置 / 限制区域",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X390",
+      "parent": "7.7.6",
+      "name": "输送线信息检测功能",
+      "source_name": "料箱机器人经典功能配置 / 输送线信息检测功能",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 基础业务配置 / 料箱机器人经典功能配置 / 输送线信息检测功能",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X408",
+      "parent": "7.7.6",
+      "name": "效率优化",
+      "source_name": "料箱机器人经典功能配置 / 效率优化",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 基础业务配置 / 料箱机器人经典功能配置 / 效率优化",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X428",
+      "parent": "7.7.6",
+      "name": "派生任务",
+      "source_name": "料箱机器人经典功能配置 / 派生任务",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 基础业务配置 / 料箱机器人经典功能配置 / 派生任务",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X429",
+      "parent": "7.7.6",
+      "name": "多工位",
+      "source_name": "料箱机器人经典功能配置 / 多工位",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 基础业务配置 / 料箱机器人经典功能配置 / 多工位",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X430",
+      "parent": "7.7.6",
+      "name": "顺序出库",
+      "source_name": "料箱机器人经典功能配置 / 顺序出库",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 基础业务配置 / 料箱机器人经典功能配置 / 顺序出库",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X434",
+      "parent": "7.7.6",
+      "name": "料箱探测",
+      "source_name": "料箱机器人经典功能配置 / 料箱探测",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 基础业务配置 / 料箱机器人经典功能配置 / 料箱探测",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X435",
+      "parent": "7.7.6",
+      "name": "方向控制",
+      "source_name": "料箱机器人经典功能配置 / 方向控制",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 基础业务配置 / 料箱机器人经典功能配置 / 方向控制",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X438",
+      "parent": "7.7.6",
+      "name": "正向对接",
+      "source_name": "料箱机器人经典功能配置 / 正向对接",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 基础业务配置 / 料箱机器人经典功能配置 / 正向对接",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X442",
+      "parent": "7.7.6",
+      "name": "称重功能",
+      "source_name": "料箱机器人经典功能配置 / 称重功能",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 基础业务配置 / 料箱机器人经典功能配置 / 称重功能",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X443",
+      "parent": "7.7.6",
+      "name": "放货探测仓位有料切换仓位",
+      "source_name": "料箱机器人经典功能配置 / 放货探测仓位有料切换仓位",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 基础业务配置 / 料箱机器人经典功能配置 / 放货探测仓位有料切换仓位",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X444",
+      "parent": "7.7.6",
+      "name": "时间窗",
+      "source_name": "料箱机器人经典功能配置 / 时间窗",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 基础业务配置 / 料箱机器人经典功能配置 / 时间窗",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X445",
+      "parent": "7.7.6",
+      "name": "固定仓位",
+      "source_name": "料箱机器人经典功能配置 / 固定仓位",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 基础业务配置 / 料箱机器人经典功能配置 / 固定仓位",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X446",
+      "parent": "7.7.6",
+      "name": "跨楼层",
+      "source_name": "料箱机器人经典功能配置 / 跨楼层",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / RCS / 基础业务配置 / 料箱机器人经典功能配置 / 跨楼层",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X452",
+      "parent": "7.7.7",
+      "name": "应用注册",
+      "source_name": "RCS配置 / 应用注册",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 系统初始化 / RCS配置 / 应用注册",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X455",
+      "parent": "7.7.7",
+      "name": "数据同步权限",
+      "source_name": "RCS配置 / 数据同步权限",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 系统初始化 / RCS配置 / 数据同步权限",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X457",
+      "parent": "7.7.7",
+      "name": "业务数据通知",
+      "source_name": "RCS配置 / 业务数据通知",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 系统初始化 / RCS配置 / 业务数据通知",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X461",
+      "parent": "7.7.8",
+      "name": "应用注册",
+      "source_name": "WMS配置 / 应用注册",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 系统初始化 / WMS配置 / 应用注册",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X463",
+      "parent": "7.7.8",
+      "name": "CMS基础数据同步",
+      "source_name": "WMS配置 / CMS基础数据同步",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 系统初始化 / WMS配置 / CMS基础数据同步",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X467",
+      "parent": "7.7.9",
+      "name": "统一架构运维平台",
+      "source_name": "WMS基础配置 / 统一架构运维平台",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 基础配置 / WMS基础配置 / 统一架构运维平台",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X473",
+      "parent": "7.7.10",
+      "name": "任务类型",
+      "source_name": "系统管理 / 任务类型",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 基础配置 / WMS基础配置 / 系统管理 / 任务类型",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X475",
+      "parent": "7.7.10",
+      "name": "单据类型",
+      "source_name": "系统管理 / 单据类型",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 基础配置 / WMS基础配置 / 系统管理 / 单据类型",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X477",
+      "parent": "7.7.10",
+      "name": "数据字典",
+      "source_name": "系统管理 / 数据字典",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 基础配置 / WMS基础配置 / 系统管理 / 数据字典",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X479",
+      "parent": "7.7.11",
+      "name": "DataView",
+      "source_name": "菜单管理 / DataView",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 基础配置 / WMS基础配置 / 系统管理 / 菜单管理 / DataView",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X480",
+      "parent": "7.7.10",
+      "name": "多语言维护",
+      "source_name": "系统管理 / 多语言维护",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 基础配置 / WMS基础配置 / 系统管理 / 多语言维护",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X482",
+      "parent": "7.7.12",
+      "name": "仓库",
+      "source_name": "基础配置 / 仓库",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 基础配置 / WMS基础配置 / 基础配置 / 仓库",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X484",
+      "parent": "7.7.12",
+      "name": "工作站",
+      "source_name": "基础配置 / 工作站",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 基础配置 / WMS基础配置 / 基础配置 / 工作站",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X488",
+      "parent": "7.7.12",
+      "name": "货主",
+      "source_name": "基础配置 / 货主",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 基础配置 / WMS基础配置 / 基础配置 / 货主",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X490",
+      "parent": "7.7.12",
+      "name": "库区",
+      "source_name": "基础配置 / 库区",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 基础配置 / WMS基础配置 / 基础配置 / 库区",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X493",
+      "parent": "7.7.12",
+      "name": "通道配置（可选）",
+      "source_name": "通道 / 可选",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 基础配置 / WMS基础配置 / 基础配置 / 通道 / 可选",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X495",
+      "parent": "7.7.12",
+      "name": "容器类型",
+      "source_name": "基础配置 / 容器类型",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 基础配置 / WMS基础配置 / 基础配置 / 容器类型",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X499",
+      "parent": "7.7.9",
+      "name": "物料管理",
+      "source_name": "WMS基础配置 / 物料管理",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 基础配置 / WMS基础配置 / 物料管理",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X500",
+      "parent": "7.7.9",
+      "name": "策略配置",
+      "source_name": "WMS基础配置 / 策略配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 基础配置 / WMS基础配置 / 策略配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X501",
+      "parent": "7.7.9",
+      "name": "分播墙配置",
+      "source_name": "WMS基础配置 / 分播墙配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 基础配置 / WMS基础配置 / 分播墙配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X502",
+      "parent": "7.7.9",
+      "name": "多工位缓存出库",
+      "source_name": "WMS基础配置 / 多工位缓存出库",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 基础配置 / WMS基础配置 / 多工位缓存出库",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X503",
+      "parent": "7.7.9",
+      "name": "大小车配置",
+      "source_name": "WMS基础配置 / 大小车配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 基础配置 / WMS基础配置 / 大小车配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X504",
+      "parent": "7.7.9",
+      "name": "DataView基础配置",
+      "source_name": "WMS基础配置 / DataView基础配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 基础配置 / WMS基础配置 / DataView基础配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X505",
+      "parent": "7.7.9",
+      "name": "ClientView基础配置",
+      "source_name": "WMS基础配置 / ClientView基础配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 基础配置 / WMS基础配置 / ClientView基础配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X506",
+      "parent": "7.7.9",
+      "name": "DataFlow配置",
+      "source_name": "WMS基础配置 / DataFlow配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 基础配置 / WMS基础配置 / DataFlow配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X508",
+      "parent": "7.7.13",
+      "name": "潜伏货到人配置",
+      "source_name": "业务场景配置 / 潜伏货到人配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 业务场景配置 / 潜伏货到人配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X509",
+      "parent": "7.7.13",
+      "name": "CTU拣选架配置",
+      "source_name": "业务场景配置 / CTU拣选架配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 业务场景配置 / CTU拣选架配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X510",
+      "parent": "7.7.13",
+      "name": "CTU输送线配置",
+      "source_name": "业务场景配置 / CTU输送线配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 业务场景配置 / CTU输送线配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X511",
+      "parent": "7.7.13",
+      "name": "叉车配置",
+      "source_name": "业务场景配置 / 叉车配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 业务场景配置 / 叉车配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X512",
+      "parent": "7.7.13",
+      "name": "CTU接驳配置",
+      "source_name": "业务场景配置 / CTU接驳配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 业务场景配置 / CTU接驳配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X513",
+      "parent": "7.7.13",
+      "name": "CMS常见配置参数",
+      "source_name": "业务场景配置 / CMS常见配置参数",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 业务场景配置 / CMS常见配置参数",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X514",
+      "parent": "7.7.13",
+      "name": "TRP CTU大小车配置",
+      "source_name": "业务场景配置 / TRP CTU大小车配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 业务场景配置 / TRP CTU大小车配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-X515",
+      "parent": "7.7.13",
+      "name": "STRP STU大小车配置",
+      "source_name": "业务场景配置 / STRP STU大小车配置",
+      "source": "XMind 2026-09-24已保存导图",
+      "source_path": "机器人项目实施开始 / 软件安装调试 / 软件系统基础功能配置 / iWMS+RCS / 业务场景配置 / STRP STU大小车配置",
+      "detail": "软件部署、平台基础配置与业务功能配置；不是已完成系统联调",
+      "applicability_note": "仅项目使用对应车型/业务功能时选用，不把参数示例当通用要求"
+    },
+    {
+      "key": "LIB-UI",
+      "parent": "8.2",
+      "name": "内部接口测试：定义具体测试项、总数及每日计划",
+      "source_name": "内部接口测试：定义具体测试项、总数及每日计划",
+      "source": "原主计划及用户已确认需求",
+      "source_path": "用户确认：具体测试内容、数量和日计划由PM与技术实施按材料定义",
+      "detail": "仅提供管理入口；不冒充XMind已完成联调分支",
+      "applicability_note": "具体用例和数量尚未填写；不预设测试通过"
+    },
+    {
+      "key": "LIB-UU",
+      "parent": "8.2",
+      "name": "上游接口联合测试：定义双方范围、总数及每日计划",
+      "source_name": "上游接口联合测试：定义双方范围、总数及每日计划",
+      "source": "原主计划及用户已确认需求",
+      "source_path": "用户确认：具体测试内容、数量和日计划由PM与技术实施按材料定义",
+      "detail": "仅提供管理入口；不冒充XMind已完成联调分支",
+      "applicability_note": "具体用例和数量尚未填写；不预设测试通过"
+    },
+    {
+      "key": "LIB-UA",
+      "parent": "8.2",
+      "name": "UAT测试：按项目材料定义测试项及完成计划",
+      "source_name": "UAT测试：按项目材料定义测试项及完成计划",
+      "source": "原主计划及用户已确认需求",
+      "source_path": "用户确认：具体测试内容、数量和日计划由PM与技术实施按材料定义",
+      "detail": "仅提供管理入口；不冒充XMind已完成联调分支",
+      "applicability_note": "具体用例和数量尚未填写；不预设测试通过"
+    },
+    {
+      "key": "LIB-US",
+      "parent": "8.4",
+      "name": "安全系统联调：按项目范围定义动作与结果",
+      "source_name": "安全系统联调：按项目范围定义动作与结果",
+      "source": "原主计划及用户已确认需求",
+      "source_path": "用户确认：具体测试内容、数量和日计划由PM与技术实施按材料定义",
+      "detail": "仅提供管理入口；不冒充XMind已完成联调分支",
+      "applicability_note": "具体用例和数量尚未填写；不预设测试通过"
+    },
+    {
+      "key": "LIB-UP",
+      "parent": "8.5",
+      "name": "工作站PLC联调与就绪：按设备定义动作与数量",
+      "source_name": "工作站PLC联调与就绪：按设备定义动作与数量",
+      "source": "原主计划及用户已确认需求",
+      "source_path": "用户确认：具体测试内容、数量和日计划由PM与技术实施按材料定义",
+      "detail": "仅提供管理入口；不冒充XMind已完成联调分支",
+      "applicability_note": "具体用例和数量尚未填写；不预设测试通过"
+    },
+    {
+      "key": "LIB-UF",
+      "parent": "8.6",
+      "name": "全系统联合测试：按区域、批次或业务范围定义测试与数量",
+      "source_name": "全系统联合测试：按区域、批次或业务范围定义测试与数量",
+      "source": "原主计划及用户已确认需求",
+      "source_path": "用户确认：具体测试内容、数量和日计划由PM与技术实施按材料定义",
+      "detail": "仅提供管理入口；不冒充XMind已完成联调分支",
+      "applicability_note": "具体用例和数量尚未填写；不预设测试通过"
+    }
+  ]
+}

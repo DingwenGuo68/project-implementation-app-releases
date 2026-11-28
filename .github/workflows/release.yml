@@ -1,0 +1,77 @@
+name: 打包并发布
+# Releases follow the version in package.json:
+#  - push to main (or a tag v<version>): if release v<version> has no installer yet, test, build the
+#    Windows installer and publish it (creating the release when needed); otherwise nothing to do.
+#  - run by hand (Actions → 打包并发布 → Run workflow) to rebuild and replace the installer.
+# Release notes come from release-notes/v<version>.md when present.
+# The App's update check reads the latest release and installs its .exe.
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: release
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: 版本与是否需要发布
+        id: plan
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          DESKTOP=$(node -p "require('./desktop/package.json').version")
+          test "$VERSION" = "$DESKTOP" || { echo "package.json $VERSION ≠ desktop/package.json $DESKTOP"; exit 1; }
+          TAG="v$VERSION"
+          if [ "${GITHUB_REF_TYPE}" = tag ] && [ "${GITHUB_REF_NAME}" != "$TAG" ]; then echo "标签 ${GITHUB_REF_NAME} 与版本 $TAG 不一致"; exit 1; fi
+          FILE="ProjectImplementationApp-Setup-$VERSION.exe"
+          HAS=$(gh release view "$TAG" --json assets --jq "[.assets[].name] | index(\"$FILE\") != null" 2>/dev/null || echo false)
+          NEED=true
+          if [ "$HAS" = true ] && [ "${GITHUB_EVENT_NAME}" != workflow_dispatch ]; then NEED=false; fi
+          echo "tag=$TAG version=$VERSION installer-present=$HAS build=$NEED"
+          { echo "tag=$TAG"; echo "version=$VERSION"; echo "file=$FILE"; echo "need=$NEED"; } >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        if: steps.plan.outputs.need == 'true'
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            desktop/package-lock.json
+      - if: steps.plan.outputs.need == 'true'
+        run: npm ci
+      - if: steps.plan.outputs.need == 'true'
+        run: npm run test:all
+      - if: steps.plan.outputs.need == 'true'
+        run: npm run build
+      - if: steps.plan.outputs.need == 'true'
+        run: npm ci
+        working-directory: desktop
+      - if: steps.plan.outputs.need == 'true'
+        run: npm run dist
+        working-directory: desktop
+      - name: 发布
+        if: steps.plan.outputs.need == 'true'
+        env:
+          TAG: ${{ steps.plan.outputs.tag }}
+          VERSION: ${{ steps.plan.outputs.version }}
+          FILE: desktop/release/${{ steps.plan.outputs.file }}
+        run: |
+          ls -l "$FILE"
+          NOTES="release-notes/$TAG.md"
+          [ -f "$NOTES" ] || { echo "项目实施App $VERSION" > notes.tmp.md; NOTES=notes.tmp.md; }
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "$FILE" --clobber
+          else
+            gh release create "$TAG" "$FILE" --target "$GITHUB_SHA" --title "项目实施App $VERSION" --notes-file "$NOTES" --latest
+          fi
+          gh release view "$TAG" --json assets --jq '.assets[] | "\(.name) \(.size)"'

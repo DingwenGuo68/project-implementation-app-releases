@@ -1,0 +1,36 @@
+.percent-editor {
+  display: grid;
+  gap: 12px;
+  margin-block: 16px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.percent-areas {
+  display: grid;
+  gap: 10px;
+}
+.percent-area {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(96px, 34%) auto;
+  align-items: end;
+  gap: 8px;
+}
+.percent-editor-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.percent-editor-actions > span { margin-inline-end: auto; }
+.percent-editor > button { justify-self: start; }
+.percent-current-areas dt { overflow-wrap: anywhere; }
+.percent-history { margin-block: 12px; }
+.percent-history ul { list-style: none; padding: 0; margin-block: 8px; }
+.percent-history li { padding: 6px 0; border-top: 1px solid var(--border); }
+.percent-history li span { margin-inline-start: 8px; }
+.percent-history li small { display: block; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .percent-area { grid-template-columns: minmax(0, 1fr) minmax(96px, 40%); }
+  .percent-area > button { grid-column: 2; justify-self: end; }
+}
