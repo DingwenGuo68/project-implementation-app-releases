@@ -1,0 +1,370 @@
+2530	Affected devices
+2531	Past device links only
+2532	{0} units · {1}{2}
+2533	Active blocker
+2534	Past device links
+2535	working days
+2536	Blocked
+2537	Reported at
+2538	Found at
+2539	· owner
+2540	Adjust or clear the filters
+2541	Issue list pages
+2542	Add as the project needs; original record content is kept
+2543	Risk item
+2544	Request name
+2545	Original no. {0}
+2546	Status to check
+2547	Back to the original device record
+2548	Back to the original task
+2549	Back to the test case
+2550	Source:
+2551	row · original no.
+2552	· original status
+2553	· original severity
+2554	Record handling
+2555	Record closure
+2556	Record resolution
+2557	Edit issue details
+2558	Time of occurrence
+2559	Response deadline
+2560	· overdue
+2561	Source execution
+2562	Source execution · round
+2563	 ·
+2564	View this round's request, response and site observations
+2565	Affected phases
+2566	Release
+2567	＋ Add impact or blocker
+2568	Next step when the issue was recorded
+2569	Expected release:
+2570	Handling, confirmation and ticket number
+2571	Link the fix versions and verification records related to this issue as needed.
+2572	Linked records & wrong link corrections
+2573	Use a correction when the wrong item was chosen or the impact was misjudged; when the work is actually done, release the blocker or review it. Handle device links in the device list above.
+2574	After the issue is resolved, linked blockers still need a release basis.
+2575	Record release basis
+2576	Link affected phase
+2577	Enter the actual release basis
+2578	The actual release date cannot be in the future
+2579	Choose an issue first
+2580	Choose a valid affected phase
+2581	For progress impact, choose a specific task
+2582	An identical active link already exists
+2583	Release linked blocker
+2584	Create issue link
+2585	Actual release date
+2586	Source issue
+2587	The source issue no longer exists
+2588	Choose the source issue
+2589	Record the issue first, then create the link.
+2590	Relation type
+2591	Record impact only, progress unchanged
+2592	Choose the affected task or milestone
+2593	Cancelled
+2594	Milestone ·
+2595	Actual release basis
+2596	Impact note
+2597	Confirm release
+2598	No planned date
+2599	Planned date to check
+2600	plan impact
+2601	Stop further work
+2602	(in effect)
+2603	This work needs re-checking
+2604	· planned finish
+2605	After the issue is saved, this item stops counting toward completed progress; the original records are kept.
+2606	Choose a specific task to set a review.
+2607	Saved links and impacts can be handled in the issue details.
+2608	Project Gantt · linked tasks
+2609	Search planned tasks
+2610	Search task name, WBS number or owner
+2611	Selected only (
+2612	The issue is closed or voided; impacts in effect can be handled in the issue details.
+2613	After ticking a task, set a blocker or review on its row; both can be chosen.
+2614	Project tasks and planned timeline
+2615	Task structure
+2616	Collapse
+2617	Expand
+2618	No matching tasks; try another name, number or owner.
+2619	No tasks selected yet. Turn off "Selected only" to browse the plan.
+2620	This project has no tasks to link.
+2621	Confirm selection
+2622	Open project Gantt
+2623	and
+2624	Choose tasks and impact from the project plan
+2625	Not linked
+2626	The linked item does not exist; choose again
+2627	Choose an enabled master plan phase
+2628	Create it under a master plan work package, so the completion counts of existing tasks do not change
+2629	This item already has execution records; define the breakdown in the plan first — its completion counts cannot be replaced directly
+2630	This phase already has a task with the same name; link the existing task
+2631	Enter the service or device name
+2632	The device does not exist
+2633	Set up the site Wi-Fi first, or choose separate settings
+2634	This item already has the same network or access settings; edit the original record. Different IPs or network purposes can be added separately
+2635	Upgrade history exists; maintain the current version through upgrade results
+2636	Enter the new task name, or cancel creating it
+2637	Configurations can only link active deployment leaf tasks
+2638	Choose P1/P2/P3
+2639	The original execution round does not exist or is not a failed result
+2640	The linked task does not exist
+2641	The affected device does not exist
+2642	The device is not in this task's scope
+2643	Closed issues cannot add blockers or review requirements; cancel this impact selection or save the issue while it is still open
+2644	Blocked tasks must be chosen among the linked tasks
+2645	Progress impact must be chosen among the linked tasks
+2646	Issue {0}: {1} → {2}
+2647	For progress impact, use "Confirm progress can resume" — it cannot be released directly
+2648	This relation is already released or does not exist
+2649	Enter a valid release date and basis, not before the relation's effective date
+2650	Enter the location or assignment name
+2651	Parking spot link
+2652	Charging point link
+2653	Work group
+2654	Business service area
+2655	Choose a specific device or project scope as the assignment target
+2656	Choose an existing device
+2657	Mobile devices cannot be registered as fixed installations
+2658	Fixed installations need a location number
+2659	This device already has an installation location; edit the original assignment
+2660	The assigned quantity must be positive, with a unit
+2661	With a specific device the quantity is 1; for batch installations choose a project scope and enter the quantity
+2662	The release record does not exist; choose again
+2663	Enter the release name and package number or link
+2664	A release can be linked to issues or requests
+2665	The source issue or request no longer exists
+2666	Choose at least one upgrade target
+2667	Enter the target version, reason for the upgrade and who performed it
+2668	Enter a valid upgrade date, not in the future
+2669	Choose the actual deployment environment for this batch
+2670	Invalid upgrade target type
+2671	The upgrade target does not exist
+2672	Device network endpoints are not software upgrade targets; choose a device from the register
+2673	Resolves issue
+2674	The upgrade record does not exist
+2675	The result is already recorded; add a new upgrade or rollback record to keep the history
+2676	Enter a valid actual date and who performed it
+2677	The actual upgrade date cannot be before the upgrade date recorded for this batch
+2678	The upgrade target does not exist, so the result cannot be recorded
+2679	The target's version has changed; check again and create a new upgrade record
+2680	Enter the version after the upgrade or rollback
+2681	A failure cannot change the current version to an unconfirmed new version
+2682	Upgrade verification
+2683	Choose a verification task or test case
+2684	Choose a valid non-deployment verification task or test case
+2685	For quantity tasks choose specific test cases, to avoid counting twice
+2686	Disabled test cases cannot be linked
+2687	Verification target
+2688	Awaiting this verification
+2689	The verification target is no longer valid
+2690	Enter who performed it and a valid execution date
+2691	Choose the verification result
+2692	Choose an environment upgrade target linked to the current task or test case
+2693	The verification environment does not match the upgrade target; choose again
+2694	First record a successful upgrade or the actual rollback, then verify that version
+2695	The test case is disabled
+2696	Choose the system upgrade target and environment actually verified
+2697	First record the linked target's actual upgrade result, then run the post-upgrade verification
+2698	For quantity verification, choose specific test cases
+2699	The execution date cannot be before the task's actual start
+2700	This task is complete; reopen it explicitly in the master plan before recording a failed retest, keeping the original completion
+2701	The prototype hit an error
+2702	Restore demo data and reopen
+2703	Project setup
+2704	Duplicate IP, used by: {0}
+2705	{0} on another subnet uses this IP; check that the networks are isolated
+2706	and {0} more
+2707	{0} need an IP recorded by us; add the IP before confirming network setup
+2708	Network device
+2709	Network settings need IP, mask and gateway; NIC name, MAC, VLAN and wireless details as needed
+2710	Enter a valid IP address
+2711	Enter a valid contiguous subnet mask; for IPv6 enter a prefix length from 0 to 128
+2712	Enter a valid gateway address
+2713	MAC addresses look like 00:11:22:33:44:55
+2714	IP address
+2715	IP address
+2716	Paste two columns: device number and IP
+2717	Both device number and IP are required
+2718	Duplicate device numbers in the pasted list
+2719	Device number not found
+2720	Several devices in the register share this number; check the device
+2721	This device needs no IP per its network policy
+2722	The device is in the register; link it to the current task first
+2723	Duplicate IP with {0}
+2724	Several subnet ranges overlap; choose one
+2725	No matching subnet; choose one or check the full IP
+2726	Enter a full IPv4 address or the last part of an IP in this subnet
+2727	The IP address must be between {0} and {1}
+2728	The device IP cannot be the same as the gateway
+2729	Enter a subnet name
+2730	A subnet with this name already exists; use another name
+2731	Enter valid start IP, end IP and gateway addresses
+2732	Enter a valid contiguous IPv4 subnet mask
+2733	The start IP cannot be greater than the end IP
+2734	The IP range and gateway must be usable host addresses in the same subnet
+2735	The address range must include at least one IP usable for devices
+2736	The new subnet conflicts with the recorded {0} · {1}; adjust that record first
+2737	Choose an available subnet, or enter the address separately
+2738	Needs checking · configuration incomplete
+2739	Needs checking · invalid address or subnet
+2740	Needs checking · {0}
+2741	Network settings filled in
+2742	Subnet name
+2743	e.g. Robot network
+2744	End IP
+2745	Update subnet
+2746	Add subnet
+2747	Shared subnets
+2748	First set the address range, mask and gateway. When registering a device, choose the subnet and just enter its IP or last part.
+2749	Address range
+2750	Used by
+2751	Edit subnet
+2752	Edit shared subnet
+2753	Add shared subnet
+2754	Records using this subnet show the updated mask and gateway; registered device IPs keep their values.
+2755	Save subnet
+2756	Project phases: plan vs. actual
+2757	Project phases · plan vs. actual
+2758	· purple is planned time, teal is actual execution (striped while still running), the red line is the current business day
+2759	Today
+2760	Phases behind or overdue
+2761	:
+2762	No phases behind or overdue
+2763	Due {0} / done {1}
+2764	{0} days overdue
+2765	{0} behind
+2766	, planned {0} to {1}
+2767	, not scheduled
+2768	, done by {0}
+2769	, in progress
+2770	, actual from {0}{1}
+2771	, no actual work started yet
+2772	Planned time comes from the phase dates in the master plan; actual time from the first actual start and last finish of its leaf tasks. Unfinished actual bars run up to the current business day.
+2773	, actual is {0} behind plan
+2774	Cumulative planned vs. completed tasks; as of {0}{1}
+2775	Behind
+2776	tasks
+2777	Overview
+2778	In progress
+2779	Phase 1
+2780	Project business day
+2781	· demo
+2782	Record progress
+2783	Daily report preview
+2784	Needs attention
+2785	due tasks to complete
+2786	Activity
+2787	Linked documents
+2788	Time
+2789	Local demo activity
+2790	By
+2791	Document name
+2792	Submission status
+2793	Active executable leaf tasks · parents not counted twice
+2794	Tasks to follow up
+2795	All tasks
+2796	due
+2797	No tasks due or in progress
+2798	Progress & plan
+2799	Completed tasks to date
+2800	Compare with
+2801	Current plan
+2802	Original baseline
+2803	Actually completed
+2804	Behind plan
+2805	owns ·
+2806	View issue list
+2807	Next milestone
+2808	Active blockers remain and need coordination to release
+2809	Check readiness conditions by scope
+2810	View predecessor tasks
+2811	No milestones pending
+2812	Choose a task to record
+2813	Search tasks
+2814	Number, task, area or owner
+2815	No matching tasks to record
+2816	Clear the search, or check the tasks in Plan & Gantt
+2817	Overall percentage
+2818	Percentage by area
+2819	{0}/{1} areas at 100%
+2820	Percentage to record
+2821	Choose a task that can record progress and is not yet confirmed complete
+2822	Progress has been updated; reopen the form and check
+2823	Keep this task's percentage recording method
+2824	Invalid project business day
+2825	The record date cannot be before the actual start date
+2826	Choose an active project member
+2827	Keep the recorded areas; you can correct names and percentages
+2828	Percentages and areas unchanged
+2829	Percentage history (
+2830	Record percentage progress:
+2831	Percentage recording method
+2832	First add members under Project & Team
+2833	Overall progress (%)
+2834	Enter the cumulative progress up to this record.
+2835	Name your own areas and enter each area's cumulative progress. Each area can be confirmed complete at 100%.
+2836	Area name {0}
+2837	e.g. Zone A, east aisle
+2838	Area progress (%) {0}
+2839	Remove unsaved area {0}
+2840	Add area
+2841	Record date
+2842	Cancel
+2843	Save percentage
+2844	Planned tasks must be a list
+2845	Task ID missing or duplicated
+2846	Parent not found
+2847	Tasks must have a valid planned finish date
+2848	Planned dates are invalid or reversed
+2849	The parent of an active task must be enabled
+2850	Circular parent/child tasks
+2851	Aisle / optional
+2852	RCS Software Deployment
+2853	RCS-2000 Software Deployment
+2854	iWMS Software Deployment
+2855	WMS Software Deployment
+2856	"{0}" has its own execution records or quantity target; keep the original task and check the summary level manually
+2857	Category task dates fall outside the planned window of "{0}"; check the schedule first
+2858	Software Installation
+2859	"{0}" has duplicate source category "{1}"; check and fix manually
+2860	Category "{0}" was removed; restore it or check its parent manually first
+2861	"{0}" has an empty category or task name; complete the names first
+2862	"{0}" already has a "{1}" item from a different source; check manually to avoid merging PM's custom work
+2863	By active leaves
+2864	Category grouping plan.hierarchy.v1; category {0}; execution records stay on the original task_id
+2865	Original name before regrouping: {0}
+2866	The plan category structure is confirmed and maintained by the PM
+2867	"{0}" has an invalid {1} date; check it first
+2868	"{0}" has a {1} date {2} after the task deadline {3}; adjust the schedule or keep the task deadline
+2869	Active test case plans
+2870	This plan entry has been removed or cancelled; choose again
+2871	Plan dates were updated; drag the current bar or milestone again
+2872	Choose a valid planned milestone date
+2873	The current plan dates need no adjustment
+2874	Standard phases plus curated deployment tasks; the PM removes and adds items for the project.
+2875	Standard phases only
+2876	Keeps the standard phases and work packages; the PM adds the specific tasks.
+2877	Blank plan
+2878	Import your own plan, or create phases and tasks from scratch.
+2879	Choose a valid way to set up the plan
+2880	Enter valid project planned start and finish dates
+2881	The project planned finish cannot be before the start
+2882	Duplicate reference plan IDs; check the template
+2883	Circular parent/child in the reference plan
+2884	Reference plan parent missing:
+2885	Reference plan {0}; reference item {1}
+2886	Newly suggested item; remove or adjust it for the project
+2887	Original source name: {0}
+2888	Original sheet 01 - Project plan
+2889	Initial dates use the project-wide window; owners, scope, quantities and item dates are maintained by the PM
+2890	Milestones
+2891	List
+2892	Gantt
+2893	Hard constraint
+2894	Deployment records are created by the project manager
+2895	First enable the Hardware Deployment module in Settings
+2896	Adjust phases and tasks for this project and compare plan with actual execution.
+2897	Choose a device group and a step template to create a full per-device task chain at once
+2898	Create task chain by device group
+2899	Prepare hardware deployment records in bulk from existing planned tasks

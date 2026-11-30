@@ -1,0 +1,370 @@
+3266	This item already has execution records or links; use "Split into summary phase" to keep the original task
+3267	An executed task cannot become a summary phase directly; keep the original task, create a new phase and move it under it
+3268	Split a directly executed phase into a summary phase first, then add sub-items
+3269	A task cannot be a parent; choose a work item
+3270	The parent already has execution records; keep the original task and create another work item
+3271	This task progresses through specific test cases and cannot switch to manual quantities or another completion basis
+3272	The test target is summed automatically from active test cases; adjust it in the test cases
+3273	The test completion date is summed automatically from test case results; check it in the test case execution records
+3274	The item does not exist
+3275	Restore removed or cancelled items before changing their order
+3276	Parent WBS
+3277	Keep the Task name, Parent WBS, Planned start, Planned finish and Owner columns
+3278	Parent not found:
+3279	; import the parent item first
+3280	Item type
+3281	Sub-items must be a work package or task
+3282	No items to import
+3283	Restore the parent first
+3284	This project already has a plan; keep the existing records and maintain it by adding or importing
+3285	Enter the project name
+3286	Model (robot nameplate model)
+3287	MAC address
+3288	Material code
+3289	Software identifier
+3290	Current running version
+3291	Notes
+3292	Factory embedded version
+3293	The list has no data rows
+3294	Map at least one of vehicle no., device no. or SN
+3295	Row {0} is missing a device identity
+3296	Row {0}: mobile or fixed must be "移动设备" (mobile) or "固定设备" (fixed)
+3297	Row {0}'s identity points to several existing devices; check the vehicle no., number and SN
+3298	Rows {0} and {1} have the same device identity
+3299	Row {0}'s device type is disabled; check the list or re-enable it
+3300	Several rows map to the same existing device; merge them in the list
+3301	No change
+3302	No devices to import
+3303	The device register or upgrade records changed; check, preview again and then confirm
+3304	Devices with upgrade records:
+3305	maintain them through the upgrade process; this batch was not imported
+3306	Includes updates to existing devices; tick "allow updates" explicitly
+3307	Includes overwriting existing factory embedded versions; confirm the correction separately — this batch was not imported
+3308	Project roles
+3309	Deployment configuration types
+3310	Risk levels
+3311	Medium
+3312	Low
+3313	Risk modules
+3314	Request categories
+3315	Request urgency
+3316	Risk tracking status
+3317	Mitigated
+3318	Request status
+3319	To review
+3320	Document format
+3321	Delivery package
+3322	Test case categories
+3323	Internal interface
+3324	System business
+3325	Material types
+3326	Material units
+3327	pcs
+3328	Shipping methods
+3329	Sea freight
+3330	Air freight
+3331	Road freight
+3332	Document categories
+3333	Training audience
+3334	Site roles
+3335	Issue responsible parties
+3336	Suggested task names
+3337	Deployment prep recommendations
+3338	This option is used by system rules or no longer exists
+3339	Enter a name of 1 to 80 characters
+3340	An option with this name already exists
+3341	This unit already has material quantities. Add a new unit and disable the old one if needed
+3342	Unknown option action
+3343	Choose a valid date and time, to the minute
+3344	This time does not exist in the project time zone {0}; choose a valid time
+3345	Project setup is maintained by the PM
+3346	Reorder modules
+3347	Modules & entry points for this project
+3348	Choose or create modules per project; modules do not create devices, plans or completion records automatically.
+3349	Add module
+3350	Module name
+3351	Capability
+3352	General tasks & items
+3353	Settings
+3354	Modules in use:
+3355	Removed modules (restorable, business records kept)
+3356	Restore module
+3357	Local project space
+3358	New project name
+3359	Switch saved project
+3360	Current:
+3361	New project (can be created from a cloud document)
+3362	Set up module
+3363	Modules are set up by the PM
+3364	Save module settings
+3365	Reused capability
+3366	General tasks & items (custom module)
+3367	Save module
+3368	Remove the "{0}" entry?
+3369	Business data, execution records, issues and archived reports are kept; the module can be restored in Settings.
+3370	Remove module entry
+3371	Remove entry
+3372	Organize tasks and work items for this project, using shared business records.
+3373	Choose work content
+3374	Linked scope
+3375	Device groups / construction scopes
+3376	Item type
+3377	Maintain master plan
+3378	Hardware deployment & device list
+3379	Set up work content for "{0}"
+3380	Reference existing project phases or tasks
+3381	Reference existing device groups or construction scopes
+3382	Module work content is set up by the PM
+3383	Set module work content
+3384	Manage
+3385	Add
+3386	Rename
+3387	Disable
+3388	Enable
+3389	Done:
+3390	This unit already has quantity records; add a new unit, then disable the old one.
+3391	After saving, business records currently using this name are renamed too.
+3392	The new name is used for records created from now on.
+3393	Project options
+3394	Maintain the choices offered in each module's drop-down lists. Disabled options stay on existing records; new entries only show enabled options.
+3395	Option type
+3396	enabled
+3397	· {0} disabled
+3398	Rename "
+3399	" to
+3400	Records using this option
+3401	Disabled
+3402	System default
+3403	Re-enable
+3404	Project Manager, Implementation Engineer and Project Director are also used for prototype permissions and cannot be renamed or disabled.
+3405	Where are the other modules' settings?
+3406	Overview and Daily Report pull tasks, issues and execution records from the modules. The daily report can take manual additions.
+3407	Plan & Gantt → Manage plan structure adjusts phases, tasks and how they are executed. Owners come from the member list.
+3408	Hardware Deployment maintains devices, construction areas, network settings and work record fields; deployment prep recommendations are maintained in the option types above.
+3409	Settings maintains module activation, working days, business time zone and progress basis. Test results, completion confirmations and blocker status are updated by the related business actions.
+3410	Cloud document
+3411	No cloud document
+3412	Switch project
+3413	Switch to
+3414	No other saved projects on this computer
+3415	New or manage projects
+3416	Select all in list (
+3417	Select all in current filter (
+3418	Clear current filter
+3419	Filtering does not clear selected items
+3420	Search {0}
+3421	Search name or number
+3422	No matches
+3423	New task name
+3424	New task's parent phase
+3425	Choose a master plan item
+3426	New task owner
+3427	New task planned start
+3428	New task planned finish
+3429	Verification or work content
+3430	Plan impact after saving
+3431	tasks;
+3432	stop further work,
+3433	completion conditions under review.
+3434	Currently completed tasks: {0} → {1}.
+3435	The number of completed tasks does not change.
+3436	Original execution records, device quantities and archived reports are kept.
+3437	Change devices or add in bulk
+3438	· selected
+3439	Linked tasks & plan impact
+3440	Linked project scope
+3441	Which tasks this configuration serves
+3442	Eng. Li
+3443	No suitable task — create one in the master plan
+3444	Static configurations can stay unlinked for now. Existing links are kept; choosing a task does not copy it or add completion.
+3445	To verify · deployment failed
+3446	To verify · actual version to check
+3447	To verify · deployment result not recorded
+3448	To verify · original verification item no longer available
+3449	To verify · no verification item linked
+3450	Verification failed
+3451	To verify · verification blocked
+3452	To confirm · passed recorded
+3453	To verify
+3454	To verify · production deployment not recorded
+3455	Link or create release
+3456	No linked releases
+3457	Linked releases
+3458	New release
+3459	Linked existing release
+3460	Release created
+3461	Release source
+3462	Link existing release
+3463	Existing release
+3464	Choose a release
+3465	Release name
+3466	Package number or link
+3467	Create release
+3468	Clear rules, and clear limits of the demo environment.
+3469	Working calendar & issue deadlines
+3470	Monday to Friday by default. If the day of occurrence is a working day it counts as day 1; issues past the threshold are marked overdue.
+3471	Project time zone
+3472	Response deadline / working days
+3473	The response deadline must be a positive whole number
+3474	Update counting rules
+3475	Save rules
+3476	Calendar exceptions
+3477	Working day?
+3478	Yes
+3479	Reason
+3480	Enter the date and the reason for the exception
+3481	Save working calendar exception
+3482	Add / update exception
+3483	Non-working day
+3484	Demo options
+3485	Current demo role
+3486	Save status simulation
+3487	Simulate conflict
+3488	Simulate failure
+3489	Switch to the Director for a read-only demo. On failure or conflict the form draft is kept; this is not an online concurrency test.
+3490	Plan comparison baseline
+3491	The original baseline is shown; later reschedules do not overwrite it.
+3492	Set the current plan as the comparison baseline
+3493	Demo data
+3494	project-demo-data.json
+3495	Export local demo data
+3496	Restore original demo
+3497	Restore original demo data?
+3498	Create a new comparison baseline?
+3499	A fresh demo project will be created and opened. The current project and its records are kept; switch back via "Settings → Switch saved project".
+3500	The current plan dates become the new comparison baseline. The prototype keeps only one baseline; archived report figures do not change.
+3501	Create comparison baseline
+3502	This project is not connected to a cloud document
+3503	Cloud document connected
+3504	Cloud document link set · not synced yet
+3505	Enter the site Wi-Fi SSID
+3506	Site Wi-Fi ·
+3507	To set up
+3508	Set up site Wi-Fi
+3509	Save site Wi-Fi
+3510	Site SSID
+3511	Wi-Fi password credential entry
+3512	Enter a controlled password vault entry or a shared credential link.
+3513	Every device using the site Wi-Fi reads this setting. Older device records matching the site SSID and credential entry use it automatically.
+3514	RCS-2000 Deployment
+3515	WMS Software Deployment (iWMS)
+3516	iWMS Deployment
+3517	{0} already has a "{1}" item; check its parent in edit mode before fixing, to avoid merging PM's custom work
+3518	"{0}" has its own execution records or quantity target; check that item first — a summary level cannot be inserted directly
+3519	Task dates of "{0}" fall outside the planned window of "{1}"; check the schedule first
+3520	The software deployment structure is confirmed and maintained by the PM
+3521	Software deployment grouping software.plan.v1; {0}; only groups original reference tasks; execution records stay on the original task_id
+3522	Project not set up
+3523	This project was updated in another window; the latest records have been loaded
+3524	Saved
+3525	This is the Director's read-only demo; switch roles in Settings
+3526	Demo: the record was updated by another member. Your draft is kept; turn off the simulation and check again.
+3527	Demo: saving failed; your draft is kept in the form.
+3528	This project was updated in another window; the latest records have been loaded. Your draft is kept; check it and save again.
+3529	Local storage is unavailable or full, so nothing was saved. Export a project data backup in Settings.
+3530	· saved, to submit to cloud document
+3531	· saved on this computer only
+3532	; local storage is about {0}% full — export a backup and remove projects you no longer need
+3533	{0} (demo {1})
+3534	The demo project could not be created; the current project still works. Check the browser's storage space.
+3535	Switched to a new demo project; switch back to the original in Settings
+3536	Projects are created by the PM
+3537	Turn off the save failure or conflict simulation before creating a project
+3538	Project created; reading project information from the cloud document
+3539	Project created with the reference plan; the original project's records are kept
+3540	Blank project created; the original project's records are kept
+3541	The project's local data is missing or from an incompatible version
+3542	Mobile robots
+3543	Software upgrade
+3544	Fixed equipment (workstations, chargers, peripherals)
+3545	Installation & wiring
+3546	Choose a valid start date
+3547	Untitled step
+3548	Enter a duration of 1–60 working days for "{0}"
+3549	Choose a hardware group that has devices
+3550	Choose a valid parent work item (phase or work package)
+3551	Keep at least one step
+3552	Duplicate step names; change them
+3553	Choose an active project member as owner
+3554	Task chain order (a guide; the site can still adjust it in practice)
+3555	By time
+3556	First import devices into the hardware register and assign them to hardware groups (deployment scopes).
+3557	A device group × several steps creates per-device tasks in one go
+3558	Create task chain: {0}
+3559	; planned dates of {0} were pushed back
+3560	Created {0} tasks, each with {1} devices{2}
+3561	Parent work item
+3562	The created tasks go under this item
+3563	Start date
+3564	Steps are scheduled back to back on working days
+3565	Step template
+3566	Task chain steps
+3567	Step name
+3568	Duration (working days)
+3569	Work record
+3570	Step {0} name
+3571	Will be named:
+3572	Step {0} duration
+3573	Step {0} work record
+3574	Delete
+3575	Add step
+3576	Will create
+3577	tasks, each recorded per device
+3578	units,
+3579	entries in total; steps are recorded in order (a guide only; site adjustments are not blocked).
+3580	The plan exceeds the parent's deadline and will be pushed back: {0}.
+3581	Create
+3582	tasks
+3583	Testing
+3584	Overdue
+3585	On track
+3586	Task progress: plan vs. actual
+3587	Task progress · plan vs. actual
+3588	· bars show cumulative completion (darker is today's increase), the line marks what should be done by today; the furthest behind come first
+3589	No started
+3590	quantity tasks yet.
+3591	Due {0}
+3592	{0} {1}: {2} / {3} {4} to date, {5} today, {6}
+3593	Unassigned
+3594	Due ({0})
+3595	· due
+3596	Collapse
+3597	Show all {0}
+3598	Due: tasks with daily plans sum their daily plans; others are prorated linearly over the working days between planned start and finish. Behind means the completion ratio is more than
+3599	percentage points below what is due; overdue means past the planned finish and not complete.
+3600	{0} / {1} {2} confirmed
+3601	View all devices
+3602	{0} blockers
+3603	Choose a valid case-by-case test task in this project
+3604	This task is already confirmed complete; check the plan before adding target test cases
+3605	This test case category is disabled
+3606	Enter the test case category
+3607	Choose a valid test case planned date
+3608	Test case content
+3609	Enter at least one test case
+3610	This task already has a test case with this name
+3611	Duplicate content in this batch
+3612	The test case owner is disabled; choose again
+3613	Enter the test case name and category
+3614	This test case category is disabled; choose again
+3615	Enter the action for each step, or remove the step
+3616	The test case planned date must be valid and not after its task's deadline
+3617	Choose a valid parent phase in this project
+3618	First add at least one specific test case
+3619	Choose an active project member as the task owner
+3620	The original case-by-case test task does not exist or is disabled
+3621	Test cases cannot move to another task
+3622	Keep at least one active test case
+3623	Task progress is under review; handle the linked issues before changing the completion scope
+3624	Test case scope changed and the task was reopened; original completion date {0}
+3625	Choose a valid test task and test case
+3626	First complete this test case's steps, expected result and interface URL / request body
+3627	The actual execution date must be valid and not in the future
+3628	This retest date cannot be before the previous round's execution date
+3629	Task progress is under review; complete the progress review from the linked issue first
+3630	This retest date cannot be before the last completion confirmation
+3631	Reconfirm with this round's actual test result
+3632	The task was reopened after the retest; original completion date {0}
+3633	These test cases already exist; preview again
+3634	Test cases added in bulk · {0}
+3635	Add test cases in bulk

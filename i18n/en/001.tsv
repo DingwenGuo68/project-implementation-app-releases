@@ -1,0 +1,350 @@
+350	To configure
+351	Add {0} system configurations
+352	Add selected
+353	Cloud document bridge error
+354	Bridge script not detected
+355	Bridge script is not responding
+356	Direct cloud document read/write
+357	The cloud document was updated by someone else (cloud version {0}, local base {1}). Update from the cloud document before submitting.
+358	Paste the cloud document file link
+359	The link format is wrong. Copy the full link from the cloud document's address bar.
+360	Use a cloud document link from docs.hikvision.com
+361	This is a link to a folder or another page. Open the Excel file and copy the address bar link.
+362	File sync
+363	This needs the cloud document platform's API (JS-SDK authorization or server API). The request has been submitted and we are waiting for the platform's reply.
+364	Direct cloud document read/write is not available yet
+365	00 Guide
+366	The cloud document was changed by someone else. Update from the cloud document before submitting.
+367	The cloud editor has not responded for a long time (it may be saving, or someone else is editing). Only part of the data was written. Wait a moment, then click "Submit to cloud document" again — it continues where it stopped and does not write anything twice.
+368	The cloud document is missing sheet {0}. Use the cloud-workbook.v1 template.
+369	{0} is missing columns: {1}
+370	Not yet synced with this cloud document. First read it with "Use cloud document", or write it with "Write current project to cloud document".
+371	{0}_cloud document.xlsx
+372	Changed
+373	Examples
+374	The cloud document already has project data
+375	Review changes in the cloud document
+376	Both this project and the cloud document have data. Choose which one to keep.
+377	{0} · compared record by record with the current project
+378	The cloud document belongs to another project (different project ID) and cannot replace the current one.
+379	The cloud document matches the current project; nothing to update.
+380	differences. After updating, the current project follows the cloud document.
+381	Some records will be deleted. You can export a backup of the current project first.
+382	Export a backup of the current project first
+383	Keep this project, overwrite the cloud document
+384	Done by the project manager
+385	Update this project from the cloud document
+386	Mark as synced
+387	The cloud document has changed since the last sync, so nothing was written. Click "Update from cloud document" to review the other changes, then submit.
+388	{0} failed: {1}
+389	Connect cloud document (empty template)
+390	The cloud document is still an empty template. Fill in the project in the App, then click "Submit to cloud document" to write it there.
+391	The cloud document matches this project; connected and synced.
+392	Load project from cloud document
+393	Loaded project "{0}" from the cloud document. From now on, edit in the App and submit.
+394	Export failed:
+395	Write current project to cloud document
+396	Written to the cloud document and verified ({0} sheets, {1} rows)
+397	Submitted to the cloud document
+398	Import from cloud document Excel ({0})
+399	Updated from the cloud document: {0} changes
+400	Marked as synced with the cloud document
+401	Save cloud document link
+402	Disconnect cloud document
+403	Overwrite the cloud document with this project?
+404	Existing data below row 4 on every sheet of the cloud document will be replaced by this project's data (headers stay). Other people's content in the cloud document will be overwritten. Only use this when the App is definitely the source of truth.
+405	Overwrite cloud document
+406	Project information: {0}
+407	Changed {0}: {1}
+408	Added {0}
+409	Deleted {0}
+410	99 Long text chunks
+411	SYS settings
+412	Sibling order
+413	Template group
+414	Source file
+415	Source location
+416	Receiver ID
+417	Notes (old field)
+418	31 Project modules
+419	Module ID
+420	Enabled
+421	Order
+422	Linked task IDs
+423	Linked scope IDs
+424	32 Subnets
+425	Subnet ID
+426	Start IP
+427	End IP
+428	33 Releases
+429	Release ID
+430	Release date
+431	34 Issue updates
+432	Update ID
+433	Issue ID
+434	Recorded by ID
+435	Recorded by
+436	Action owner ID
+437	Status after update
+438	35 Comparison baseline
+439	Task ID
+440	Baseline start
+441	Baseline finish
+442	36 Extension fields
+443	Field key
+444	Field name
+445	Applies to
+446	Value type
+447	Required
+448	Definition version
+449	Work type
+450	37 Activity
+451	Activity ID
+452	Time
+453	Content
+454	38 Archived daily reports
+455	Report ID
+456	Business date
+457	Revision
+458	Archive note
+459	Snapshot size
+460	Metrics snapshot
+461	Confirmed complete that day
+462	Task name snapshot
+463	Daily plan comparison
+464	Next steps
+465	Issue snapshot
+466	Other fields (JSON)
+467	Automatic: remaining fields, do not edit by hand
+468	Date YYYY-MM-DD
+469	Optional:
+470	New in v0.4.69
+471	Collection {0} has no sheet; define it in cloud-workbook.mjs first
+472	Setting key
+473	Value
+474	Reference
+475	Total chunks
+476	Sheet/record ID/field
+477	Long text over the cell limit, joined in order
+478	Incomplete long-text chunks:
+479	Workbook structure version mismatch: expected {0}, found {1}
+480	Missing sheets:
+481	Headers
+482	Row 1: display name; row 2: field key (the App finds columns by it — do not change); row 3: notes; data starts on row 4.
+483	Primary key
+484	Each sheet identifies records by its ID column. Do not use row numbers, names or WBS as the key, and do not repeat IDs.
+485	The last column of each sheet stores fields without their own column; do not edit it by hand.
+486	Long text
+487	Content over the cell limit is split into "99 Long text chunks"; the original cell holds @chunk:reference.
+488	Dates are text in YYYY-MM-DD; keep the text format when typing them.
+489	Project Delivery App cloud data source
+490	Structure version
+491	Generated at
+492	Collection
+493	Records
+494	Set up a cloud document link for this project
+495	Connect cloud document
+496	Submit to cloud document
+497	Submitting…
+498	Reading…
+499	Cloud document not synced
+500	Cloud: {0} to submit
+501	Cloud document synced
+502	Submitted by the project manager
+503	The cloud editor needs to be open (editable)
+504	Write the pending changes to the cloud document
+505	Submit
+506	Cloud document sync
+507	Cloud document ·
+508	Last synced {0}
+509	Not synced yet
+510	To submit:
+511	changes
+512	(plus {0} activity entries)
+513	Editor:
+514	Checking
+515	Bridge script not installed
+516	Open, editable
+517	Open, read-only
+518	Not open
+519	Submit to cloud document{0}
+520	Update from cloud document
+521	Open cloud editor
+522	Cloud document settings
+523	Choose the .xlsx file downloaded from the cloud document
+524	Could not read the file:
+525	Cloud document connection
+526	Current project:
+527	. Each project connects to its own cloud document Excel (structure
+528	); switching projects at top left switches the link too.
+529	Change link
+530	Disconnect
+531	Cloud document file link
+532	Connect and read
+533	Open this project's Excel in the cloud documents, copy the link from the browser address bar and paste it here. After connecting, the project is read automatically: if the cloud document has content it is loaded; if it is an empty template, fill in the App and submit.
+534	The link is set up by the project manager.
+535	Cloud read/write: built into the desktop app
+536	Bridge script:
+537	Installed {0}
+538	Not detected
+539	Checking…
+540	Cloud editor:
+541	To submit
+542	Install the bridge script first:
+543	① Install the Tampermonkey browser extension; ② install
+544	userscripts/项目实施云文档桥接.user.js
+545	; ③ in the extension's "Details", turn on "Allow access to file URLs"; ④ reload this page. The script runs only in your own browser, with your own cloud document permissions.
+546	Reading and writing need the cloud document window to stay open (sign in there the first time).
+547	Reading and writing need the cloud editor to stay open.
+548	Reading project information from the cloud document…
+549	Opening the cloud editor; the project is read automatically once it is open…
+550	The cloud document is read-only: you can read it. Submitting changes needs edit permission on the file, opened with "Edit online".
+551	Submitting (about 20–40 seconds)…
+552	Read cloud document
+553	Reading the cloud document…
+554	Write to cloud document
+555	Writing; large projects can take a few minutes…
+556	Read cloud document again
+557	Pending changes (
+558	Written, but the read-back found
+559	sheets that differ from local data, so it was not marked as synced. "Update from cloud document" to review, then submit again.
+560	Fallback: file sync (when the cloud document cannot be read or written directly)
+561	Export Excel and upload it to the cloud documents; after editing there, download it and import it here to review.
+562	Export cloud document Excel
+563	Import cloud document Excel
+564	Choose cloud document Excel file
+565	PM Zhang
+566	Eng.
+567	Dir.
+568	Untitled task
+569	Net completed that day
+570	All related
+571	Open
+572	In progress
+573	Awaiting closure
+574	Occurred
+575	Reported
+576	Found
+577	Resolved
+578	No status
+579	Time of occurrence or deadline to check
+580	Untitled issue
+581	No severity
+582	No matching group
+583	Issues in this report
+584	Follow up first
+585	Daily plan set
+586	Continue
+587	Starting soon
+588	Daily target missed
+589	Due today, not confirmed complete
+590	Overdue, not confirmed complete
+591	Completion conditions under review
+592	Work recorded today; task continues
+593	Started; continue
+594	Planned to start within 7 days
+595	Check later daily plan quantities or units
+596	Completion date to check
+597	Past task (type not recorded)
+598	Uncategorized task
+599	Next work · {0}
+600	Planned complete by that day
+601	No number
+602	Rectification set {0} has an invalid task, number or name
+603	Rectification set {0} has different names; check the setup
+604	Task {0} belongs to more than one rectification set
+605	Rectification task {0} is missing or no longer an executable task; the selection is kept for review
+606	Invalid rectification setup
+607	Enter the rectification set number and name
+608	Rectification set numbers must be unique
+609	Choose a valid rectification task
+610	Choose at least one task for each rectification set, or remove the set
+611	A task can belong to only one rectification set
+612	Rectification sets can only include executable leaf tasks
+613	Daily report rectification sets
+614	Archived
+615	Confirm the blocker is cleared and record the release date and evidence separately
+616	Once the issue is closed or voided, the engineer or project manager records the review date and evidence to confirm progress can resume
+617	Task not found
+618	The original selection is no longer an executable task; check the set's setup
+619	Execution record and task use different units
+620	Invalid execution quantity
+621	Invalid daily report business date
+622	Daily report snapshot date differs from the business date
+623	There are active blockers
+624	Invalid archive date for the daily plan comparison
+625	All task types
+626	Execution record and task use different quantity units
+627	Invalid execution quantity; check the original record
+628	Task no longer exists
+629	The original task no longer exists; check the original record
+630	The original task is no longer a quantity task; check the original daily plan
+631	The same task has several daily plans that day; check the original records
+632	Invalid daily plan quantity or unit; check the original record
+633	Not yet due
+634	No daily plan
+635	No target
+636	Task verification
+637	Version {0}
+638	Execution confirmed
+639	{0} · {1} execution records{2}
+640	{0} · {1} · work record updated
+641	{0} issue updates
+642	Deployment checks
+643	Integration testing
+644	Deployment
+645	Issues
+646	Verification
+647	Today's records
+648	What was done today
+649	Manual entries without a date
+650	Automatically pulls the selected business day's deployment work, issue activity and verification results.
+651	Open the record and add the date; it will then be included in that day's report.
+652	View today's daily plan
+653	Add manual entry
+654	tasks
+655	None today
+656	Record
+657	Manual entries
+658	No manual entries
+659	Written by
+660	Additional record
+661	What happened
+662	Next steps
+663	Needs coordination
+664	Tasks confirmed complete today ·
+665	No whole task was confirmed complete today.
+666	Counted by each whole task's actual finish date. Per-unit work, progress and verification results are under today's work.
+667	Daily summary
+668	Deployment & coordination records
+669	Daily plan
+670	Project Director
+671	· current project business day
+672	daily-plan_{0}.json
+673	Export daily plan
+674	daily-report_{0}.json
+675	Export
+676	Daily report
+677	daily-report_{0}_archive.json
+678	Export archived report
+679	Archive today's report
+680	Archive records
+681	This is a standalone synthetic demo showing
+682	progress, rectification and blockers; it does not reflect the customer's actual progress. Switch back to the full plan and attachment issues from the project selector at top left.
+683	Archived business day
+684	Preview business day
+685	Archived · revision {0}
+686	Current figures preview
+687	View
+688	Current business day preview
+689	· archive revision
+690
+691	Date
+692	Archive revision
+693	No.
+694	Confirmed complete today
+695	regular tasks (old basis)
+696	Overdue issues
+697	Archive / revision note
+698	Summary length (characters)
+699	Each revision keeps the previous figures; later rescheduling or closing issues does not change them.

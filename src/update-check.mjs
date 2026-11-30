@@ -43,17 +43,23 @@ const readJson = key => { try { return JSON.parse(storage()?.getItem(key) || 'nu
 const writeJson = (key, value) => { try { storage()?.setItem(key, JSON.stringify(value)); } catch { /* private mode */ } };
 
 // Returns the latest release when it is newer than this App (and not skipped), else null.
-export async function checkForUpdate({ force = false, current = APP_VERSION, fetcher = globalThis.fetch, now = Date.now() } = {}) {
+// `startup`: ask GitHub every time the App opens. The request carries the last ETag, and GitHub
+// answers "not modified" (304) without counting it against the hourly limit, so a release
+// published a minute ago is still found on the next start.
+export async function checkForUpdate({ force = false, startup = false, current = APP_VERSION, fetcher = globalThis.fetch, now = Date.now() } = {}) {
   let cached = readJson(CACHE_KEY);
   const maxAge = (cached?.release && !cached.release.installer ? NO_INSTALLER_MINUTES : CACHE_MINUTES) * 60000;
-  if (force || !cached || now - cached.at > maxAge) {
+  if (force || startup || !cached || now - cached.at > maxAge) {
     try {
-      const res = await fetcher(LATEST_API, { headers: { Accept: 'application/vnd.github+json' } });
-      if (res.status === 404) cached = { at: now, release: null }; // no release published yet
-      else if (!res.ok) return null;
-      else cached = { at: now, release: releaseInfo(await res.json()) };
+      const headers = { Accept: 'application/vnd.github+json' };
+      if (cached?.etag && !force) headers['If-None-Match'] = cached.etag;
+      const res = await fetcher(LATEST_API, { headers });
+      if (res.status === 304 && cached) cached = { ...cached, at: now };
+      else if (res.status === 404) cached = { at: now, release: null }; // no release published yet
+      else if (!res.ok) { if (!cached) return null; } // offline / limited: keep the last answer
+      else cached = { at: now, etag: res.headers?.get?.('ETag') || null, release: releaseInfo(await res.json()) };
       writeJson(CACHE_KEY, cached);
-    } catch { return null; }
+    } catch { if (!cached) return null; }
   }
   const release = cached.release;
   if (!release || compareVersions(release.version, current) <= 0) return null;

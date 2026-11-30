@@ -1,0 +1,370 @@
+1050	Adjust plan
+1051	Set plan
+1052	Record execution
+1053	View master plan
+1054	No daily plan or execution records for this day yet; choose a task below to plan it.
+1055	Choose a quantity task
+1056	Choose a task
+1057	Set / adjust plan
+1058	First set the target, unit and schedule of quantity tasks in the master plan.
+1059	How to use the daily plan
+1060	Prepare quantity tasks in the master plan and check the target total, unit, owner and schedule.
+1061	Choose today or tomorrow, click "Set plan" and enter how much of the task is planned for that day.
+1062	Click "Record execution" to record what actually happened on the deployment or testing page and confirm the quantity done. The execution date defaults to the project business day.
+1063	Come back here to compare plan and net completion, then check the day's work records under "Daily summary" and archive them.
+1064	Regular and percentage tasks are maintained in the master plan. Manually entered "Next steps" are saved as text; enter a daily plan here when quantities need scheduling.
+1065	Daily plans can be added and adjusted; past dates show what is currently recorded. Archived reports keep the figures from archive time. Quantity daily plans spread the workload across days; the master plan schedule is adjusted separately in the master plan.
+1066	Completed today
+1067	Project phases
+1068	Testing progress
+1069	Device deployment
+1070	Task progress
+1071	Project phases · cumulative plan vs. actual
+1072	Testing progress · total target vs. cumulative completion
+1073	Device deployment · total target vs. cumulative completion
+1074	Test failures & production release verification
+1075	Recently failed test cases
+1076	Production verification failed
+1077	Awaiting production verification
+1078	Releases & verification
+1079	View releases & verification
+1080	This revision did not record production verification figures.
+1081	Production verification counts each release target's current batch; regular test case completion is counted separately.
+1082	Due by that day
+1083	Planned total
+1084	Valid completion to date
+1085	Confirmed to date
+1086	Cumulative progress at archive time
+1087	Cumulative progress up to the current business day
+1088	, counted in leaf tasks
+1089	, compared in each task's own unit
+1090	None at archive time
+1091	Not saved in this archive
+1092	None yet
+1093	Testing tasks
+1094	progress.
+1095	Tasks to date
+1096	Total target vs. confirmed to date
+1097	· total
+1098	Cumulative progress unit
+1099	Cumulative progress bar chart; scroll sideways if needed
+1100	{0}, in {1}. {2}
+1101	Completed to date
+1102	Compared by valid leaf tasks to date; a quantity task counts as one; tasks under review do not count as validly complete.
+1103	Total target and confirmed quantity use the same unit; switch to "Completed today" for the day's increase.
+1104	Cumulative progress pages
+1105	groups · this unit has
+1106	Swipe the chart sideways to see this group
+1107	Progress chart view
+1108	Rectification sets updated
+1109	Set up rectification sets
+1110	Choose existing tasks and group them; the daily report summarizes each set's progress and blockers.
+1111	The original setup has
+1112	items to check.
+1113	Rectification sets
+1114	Add set
+1115	Choose rectification set
+1116	Untitled set {0}
+1117	Set name
+1118	e.g. Rack position check fixes
+1119	Remove this set
+1120	Search existing tasks
+1121	Enter a task name, WBS or owner
+1122	Only this set's selections
+1123	Selected in this set
+1124	· showing
+1125	executable tasks
+1126	These previously selected tasks are no longer executable or no longer exist; check and remove them:
+1127	Remove this selection
+1128	Current set
+1129	Task selection for {0}
+1130	Untitled set
+1131	· assigned to "{0}"
+1132	The master plan has no executable tasks yet. Add concrete tasks to the plan first.
+1133	No tasks selected in this set under the current filter.
+1134	No matching tasks; change the search.
+1135	Each task belongs to one rectification set. To move a task, deselect it from its current set first, then add it to the new one.
+1136	No rectification sets yet. Click "Add set" and choose tasks; saving now clears the grouping.
+1137	sets · selected
+1138	Save rectification scope
+1139	Issues involved
+1140	Verification records
+1141	Archived work record index
+1142	Work record index
+1143	Archived work records
+1144	Click a category to see its sources
+1145	This archive did not save full category counts; known figures are kept.
+1146	Contract
+1147	Design & Solution
+1148	Development
+1149	Manufacturing
+1150	Shipping
+1151	Site Readiness
+1152	Installation & Commissioning
+1153	System Integration
+1154	Go-Live
+1155	Acceptance
+1156	Eng. Wang
+1157	Eng. Chen
+1158	Contract Signing
+1159	Scope Confirmation
+1160	Hardware Design Sign-off
+1161	API Requirements Sign-off
+1162	Design Freeze & Technical Agreement
+1163	System Development
+1164	Internal System Testing
+1165	Robot & Project Material Production
+1166	Rack & Fence Production
+1167	First Shipment & Customs Clearance
+1168	Second Shipment & Customs Clearance
+1169	Safety Material Air Freight
+1170	Rack Delivery
+1171	Fence Delivery
+1172	Floor Survey
+1173	Floor Readiness Report
+1174	Floor Remediation
+1175	Network Installation
+1176	Electrical Works
+1177	Floor Code Installation
+1178	Rack Installation
+1179	Safety Hardware Installation
+1180	STU Rail Installation
+1181	STU Installation
+1182	Robot Deployment
+1183	Software Deployment
+1184	Mapping & Navigation
+1185	Simulation Testing
+1186	UAT & API Testing
+1187	Mechanical Throughput Testing
+1188	Safety System Commissioning
+1189	Workstation PLC Readiness
+1190	End-to-End Testing & Ramp-up
+1191	Inbound Go-Live
+1192	Outbound Go-Live
+1193	Throughput Ramp-up
+1194	Preliminary Acceptance
+1195	Final Acceptance
+1196	Carried out per the project scope, keeping planned and actual completion records.
+1197	Unboxing Inspection
+1198	Network & Communication Check
+1199	Parameter Tuning
+1200	SLAM Map Capture
+1201	Localization & Route Verification
+1202	Inbound Interface Testing
+1203	Inbound/Outbound Scenario Testing
+1204	Check IP, roaming and communication stability against the per-vehicle network sheet.
+1205	Execution tasks broken down from the actual project scope.
+1206	Project delivery team
+1207	Project delivery
+1208	Inbound task dispatch
+1209	Status callback & idempotency
+1210	Task cancellation & error recovery
+1211	Network drop & reconnect
+1212	External interface
+1213	AGV-007 communication fault
+1214	AGV-007 briefly drops off while roaming between APs; the network check cannot be completed.
+1215	Second material batch late
+1216	Materials
+1217	Logistics for the second batch of charging stations are delayed, affecting the installation plan.
+1218	Duplicate interface callbacks
+1219	Inbound callbacks produce duplicate transactions; the idempotency approach needs checking.
+1220	Rack labels missing
+1221	Site
+1222	Some racks on site have no labels.
+1223	Check AP roaming parameters and retest
+1224	Ask the responsible party to confirm a fix date
+1225	Communication check cannot be completed
+1226	Affects the integration testing start conditions
+1227	The communication issue may affect inbound go-live for all vehicles
+1228	Demo Warehouse Project
+1229	Demo Customer
+1230	Europe · Warehouse park
+1231	Phase 1: robots, systems and external interface integration.
+1232	Phase 1 robots
+1233	Floor codes
+1234	Batch 1
+1235	Inbound operations
+1236	Business scope
+1237	Inbound dispatch and upstream interface
+1238	Ready for integration testing
+1239	Devices, software and interfaces needed for phase 1 are ready
+1240	Inbound go-live
+1241	Mobile device
+1242	Demo version 1.0
+1243	Contract materials
+1244	Q1P robot
+1245	Charging station
+1246	Standard
+1247	Batch 2
+1248	Site configuration
+1249	Workstation positioning
+1250	Inbound station
+1251	Fixed equipment location
+1252	Shared project documents
+1253	Shared folder chosen by the user; the prototype does not read its contents
+1254	File
+1255	Network configuration deliverable
+1256	network-configuration.xlsx
+1257	Network stability risk before go-live
+1258	High
+1259	Site network
+1260	Cross-AP communication not yet stable
+1261	Finish the phase 1 roaming retest first
+1262	Being tracked
+1263	The planned task no longer exists; choose again.
+1264	This is already a hardware deployment task; maintain it from the task settings.
+1265	Actual execution, daily plans or recorded details already exist; keep the original records and maintain it separately.
+1266	Restore or enable this task in the plan first.
+1267	Choose a concrete task, or a work package that is not split further. Summary phases and original quantity tasks are maintained in the plan.
+1268	First check the task's parent phase in the plan.
+1269	The original owner is not among the project members; check it in the plan first.
+1270	Change an existing owner in the plan.
+1271	The original owner's name matches more than one project member; check it in the plan first.
+1272	The original plan has no owner; choose an active project member.
+1273	Choose per device, by quantity, by percentage or whole-task confirmation.
+1274	Link an enabled hardware or construction scope, or leave the scope empty.
+1275	Construction scopes are tracked by quantity, percentage or as a whole task, not per device.
+1276	Choose at least one registered device.
+1277	The selected devices must belong to this hardware group; check the device scope.
+1278	The selected device does not exist; choose from the current register.
+1279	Choose a valid work record type.
+1280	Choose the planned tasks to set up.
+1281	The original task no longer exists
+1282	A planned task can only be set up once; remove the duplicate selection.
+1283	Check the plan's parent/child dates first; bulk setup can only keep the original schedule.
+1284	Only active concrete deployment tasks can be confirmed complete; summary phases are calculated from their sub-tasks.
+1285	{0} more blockers must be released separately.
+1286	{0} completion conditions are still under review; the original quantities are kept. Once the related issues are closed, the engineer reviews them. {1}
+1287	{0} blockers: the task cannot be confirmed complete yet. The site can keep recording actual quantities; recorded quantities are kept.
+1288	The task is already confirmed complete; the original records are kept, no need to record again.
+1289	This task is confirmed by its overall completion condition; maintain progress in the task details.
+1290	{0} units still need an IP recorded by us. Record the IPs first, then confirm network setup.
+1291	{0} / {1} {2} recorded; record the remaining quantity first.
+1292	The quantity target is reached; the task still needs to be confirmed complete. Once confirmed, it rolls up into the project plan.
+1293	Handle linked issues
+1294	{0} more links are ready for review and can be checked one by one.
+1295	Issue status and blocker release are maintained separately.
+1296	First look at the issues causing the blocker or review. {0}{1}
+1297	Review working conditions
+1298	{0} more blockers need their release evidence recorded separately; a review does not release them automatically.
+1299	The related issues are closed or voided; the engineer reviews each item, and the original completion records are kept. {0}
+1300	Check and release blockers
+1301	The related issues are closed or voided, but the blocker is still active. Check the actual conditions and record the release evidence separately.
+1302	View execution records
+1303	Record and view progress
+1304	Task progress
+1305	Hardware deployment tasks
+1306	Link the plan and work items first, then record actual execution; when an issue comes up, choose its effect on progress separately.
+1307	The project manager links planned tasks, chooses items and sets targets
+1308	Add / link deployment task
+1309	How does this work with "Plan & Gantt" and "Issues & Risks"?
+1310	The project manager sets up tasks:
+1311	In "Plan & Gantt → Create deployment records" you can pick several existing tasks at once, or link them here one by one. All pages share the same planned task.
+1312	Engineers update progress:
+1313	Click "Record execution" to confirm per device, report new quantities or record a percentage; once the target is reached, confirm the task complete. Network, parameter and quality records are entered via "Fill in work records"; filling them in does not complete the task.
+1314	When an issue comes up:
+1315	Click "Record issue" and choose one or more devices. A plain link is for tracking only; "Stop further work" creates a blocker; "Needs re-checking" pauses the current completion count and keeps the original records. After the issue is closed, the engineer reviews and restores progress; standalone blockers are released separately according to site conditions.
+1316	Showing the
+1317	deployment tasks just created. Open a task to record actual results.
+1318	View all deployment tasks
+1319	Per-device matrix
+1320	Deployment scope
+1321	All scopes
+1322	Deployment task / work item
+1323	Case-by-case
+1324	Linked register devices · ungrouped
+1325	No scope linked
+1326	Master plan phase
+1327	See the same task in Plan & Gantt
+1328	Find in Gantt →
+1329	Recorded / target
+1330	Whole task · completion confirmation
+1331	Owner / planned finish
+1332	Not scheduled
+1333	Task status / issue impact
+1334	Linked issues
+1335	Actions
+1336	Record issue
+1337	View progress
+1338	Record execution
+1339	View missing IPs
+1340	Add IPs
+1341	Execution records
+1342	View execution history
+1343	Fill in work records
+1344	Adjust the task's items, target, owner and planned dates
+1345	Task settings
+1346	Labeling, inspections and similar tasks are optional and added by people; rack construction is tracked by actual quantity without device numbers. Entering an IP alone does not confirm network setup; tick "Also confirm network setup as complete" in "Bulk-fill IPs" to confirm per device.
+1347	Set up deployment work
+1348	Choose an existing task from the plan, or create a new deployment task
+1349	Choose existing task
+1350	Search existing tasks
+1351	Task name, phase or device scope
+1352	No devices linked yet
+1353	Adjust work scope →
+1354	Use existing task →
+1355	No matching tasks
+1356	Try another search, or create a new task below.
+1357	Existing tasks keep their master plan phase and completion records
+1358	New task
+1359	Vehicle no.
+1360	Confirm per registered device
+1361	Report by quantity · no per-unit detail
+1362	Task already confirmed · see status
+1363	Quantity reached · task not yet confirmed
+1364	{0} ready for review
+1365	Handle and close the related issues first
+1366	View issues and recovery ·
+1367	devices linked
+1368	Device type
+1369	All device types
+1370	Type not entered
+1371	Search device matrix
+1372	Search vehicle no. or device no.
+1373	No matching devices
+1374	No per-device deployment work yet
+1375	Change the device type or search and try again.
+1376	Choose an existing task or create one, then tick the devices to work on.
+1377	Model
+1378	Opens this task at this device; completion is not recorded here directly
+1379	Not done
+1380	View / record →
+1381	Not in this task's scope
+1382	25 per page · page
+1383
+1384	Manual quantity
+1385	units
+1386	Implementation Engineer
+1387	None
+1388	Adjust task items and target
+1389	Link deployment work items
+1390	New hardware deployment task
+1391	Maintain the planned task, items, target and dates; enter actual quantities via "Record execution"
+1392	Work scope and plan are maintained by the project manager
+1393	Save deployment work scope
+1394	This phase already has "
+1395	deployment record, {0} / {1} {2} done
+1396	task
+1397	. Choose the original record to continue, to avoid counting twice.
+1398	Open existing
+1399	deployment record
+1400	Default work record type (optional)
+1401	Only sets the default type when opening work records; other records are not restricted and nothing is confirmed automatically.
+1402	Task name
+1403	Choose a recommended task or enter a custom name
+1404	Plan phase
+1405	· executed directly
+1406	Parent work package
+1407	Choose an existing work package from the master plan
+1408	Deployment task
+1409	Phase
+1410	Hardware group / construction scope (optional)
+1411	No scope; choose devices or enter the task quantity directly
+1412	Plan {0} {1}
+1413	Imported device groups
+1414	Link an existing scope when deliveries arrive in batches or work is split by area; a task can also be saved without one.
+1415	Hardware type (optional)
+1416	Choose one of the project's types or enter a custom one
+1417	Used to group tasks; no hardware group needed, and it does not decide the device type or network requirements.
+1418	Recording method
+1419	For work that must be traced to device numbers (unboxing, network setup…), choose per-device confirmation and tick devices from the register.

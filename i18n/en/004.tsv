@@ -1,0 +1,370 @@
+1420	Confirm per device
+1421	Report by quantity (by area if needed)
+1422	Whole-task confirmation
+1423	Owner
+1424	Unit
+1425	units / sets / groups
+1426	Planned start
+1427	Planned finish
+1428	Task content and completion criteria
+1429	You can note robot parameters to check, construction quality requirements or other specific work; projects do not have to use the same tasks.
+1430	Planned total quantity
+1431	Fixed area (optional)
+1432	e.g. Zone A; only records this task's work area, no scope is created
+1433	Project scope:
+1434	No planned quantity
+1435	· {0} devices registered
+1436	This task only covers the selected
+1437	. Devices not selected do not count toward this work item's target and are not shown as done.
+1438	Linked register devices:
+1439	Filter devices to link
+1440	Device no., model or batch
+1441	Select devices in the current filter
+1442	Showing
+1443	units; selected in total
+1444	units. Changing the type or search keeps the selected devices.
+1445	First register the actual devices in the hardware register; no hardware groups or construction scopes are required.
+1446	No devices match the current filter; change the device type or search. Selected devices are kept.
+1447	The original task already has completion records, so keep whole-task confirmation. It cannot switch to quantity or per-device counting, and device completions are not created in bulk.
+1448	Existing device links are kept; adding devices raises the target and reopens completed work items. Once execution is recorded, the recording method cannot be switched directly.
+1449	Editing an existing task; saving does not create another plan entry with the same name.
+1450	Save task settings
+1451	Actual execution
+1452	Select
+1453	We need to record an IP; add it first
+1454	No IP · recorded by us
+1455	Record per registered device
+1456	Report by quantity
+1457	Confirmed per device / linked devices
+1458	Recorded quantity / target (no per-unit detail)
+1459	View this task's execution details
+1460	Still to record
+1461	Next:
+1462	Plan phase:
+1463	{0} {1} · executed directly
+1464	· shares this task with the plan.
+1465	Record progress
+1466	Daily schedule
+1467	Execution history
+1468	Issues & recovery{0}
+1469	Network, parameter and quality records are kept separately and do not mean the task is complete
+1470	How much to complete each day
+1471	Set daily plan
+1472	Daily plan
+1473	Planned quantity
+1474	Saving the same day again updates that day's plan; dates must stay within the work item, and the total cannot exceed the target.
+1475	Current device:
+1476	View all devices in this task
+1477	Filter deployment devices
+1478	Search vehicle no., device no., SN or model
+1479	Status
+1480	All devices
+1481	To record (
+1482	units)
+1483	Network record
+1484	All network statuses
+1485	Missing network settings
+1486	Needs checking
+1487	Settings filled, awaiting site confirmation
+1488	No IP needed per policy
+1489	Assign addresses from the shared subnet to devices without an IP, and select all devices that can be confirmed
+1490	Assign device IPs by subnet
+1491	Assigned IPs to {0} units by subnet;
+1492	All devices already have an IP;
+1493	{0}{1} confirmable devices selected; click "Record selected devices as done" to confirm
+1494	Assign IPs by subnet and select all
+1495	Select confirmable ones in the filter
+1496	Clear selection
+1497	Record by pasting vehicle numbers
+1498	Paste the vehicle no. / device no. / SN completed this time (separated by commas, spaces or new lines)
+1499	e.g. 24116, 24117 24118
+1500	{0} units can be recorded
+1501	{0} units already done ({1})
+1502	{0} units missing an IP ({1}); add the IP first
+1503	{0} units not in this task ({1})
+1504	Not found in the register: {0}
+1505	Select and record as done
+1506	Record issue for {0} units
+1507	{0} units not in this task ({1}); not included
+1508	Record an issue for these devices
+1509	No devices left to record.
+1510	The list is empty
+1511	Switch the status or change the search.
+1512	Network settings
+1513	Batch
+1514	Completion status
+1515	Actual completion / done by
+1516	Record per device
+1517	No devices match the filter
+1518	Progress by quantity
+1519	Report the quantity completed this time; each area is summed separately — do not enter cumulative totals.
+1520	Record quantity completed this time
+1521	Execution history date
+1522	actual execution
+1523	Show all dates
+1524	Device / quantity
+1525	Type
+1526	Done by
+1527	Note
+1528	Correction
+1529	Quantity confirmation
+1530	Completion confirmation
+1531	Revert this record
+1532	View devices missing an IP
+1533	· {0} units outside the filter
+1534	Remove devices outside the filter
+1535	Record an issue for the selected devices
+1536	Record selected devices as done
+1537	Some selected devices still need an IP.
+1538	Back to daily report
+1539	Items, target and planned dates are maintained by the project manager
+1540	Adjust items and target
+1541	View task Gantt
+1542	Confirm deployment work item complete
+1543	Confirm task complete
+1544	There are
+1545	blockers; release them before the whole task can be completed.
+1546	Deployment daily plan
+1547	· target
+1548	Save deployment daily plan
+1549	Quantity planned for the day
+1550	Save daily plan
+1551	Revert a wrong completion record
+1552	Record deployment completion
+1553	Keep the original record and add a correction with a reason; reopens completed work items
+1554	{0} devices selected
+1555	Only enter the quantity completed this time
+1556	Correct deployment execution record
+1557	Record deployment quantity
+1558	Devices recorded this time
+1559	Devices recorded this time (
+1560	of which
+1561	units are outside the current filter.
+1562	Outside the filter
+1563	Actual date
+1564	Corrected by
+1565	Choose an active project member
+1566	Quantity completed this time (
+1567	Reason for correction
+1568	Completion note (optional)
+1569	Confirm reverting this record
+1570	Save completion record
+1571	Device not registered
+1572	Revert confirmation
+1573	Check completion
+1574	Continue recording {0} {1}
+1575	Choose a valid device deployment work item
+1576	Summary phases cannot record device completions
+1577	Enter a valid business date
+1578	The actual date cannot be after the current project business day
+1579	Deployment details are missing a valid device link
+1580	A work item cannot link the same device twice
+1581	Cumulative completion cannot exceed this work item's target
+1582	The original task no longer exists; choose an existing task again
+1583	Choose a concrete task; summary phases cannot be overwritten
+1584	Choose an applicable, non-cancelled task; integration testing cannot become device deployment
+1585	Choose a valid parent work package
+1586	Enter a task name
+1587	This item already has execution records; define the breakdown in the master plan first — it cannot be turned into a summary phase directly
+1588	Link an enabled hardware or construction scope, or leave the scope empty
+1589	Construction scopes are tracked by quantity or as a whole task, not per device
+1590	Construction tasks do not involve device network setup; choose content such as inspection and quality records
+1591	Percentage progress or a completion confirmation already exists; keep the original recording method
+1592	Quantity records or device details already exist; it cannot switch to whole-task confirmation
+1593	Execution has been recorded; the work scope cannot be changed directly
+1594	This phase already has a task with the same name; choose the existing task to maintain it
+1595	Choose an owner
+1596	This hardware type is disabled
+1597	Execution has been recorded; the counting method, device scope or unit cannot be changed directly
+1598	AGVs cannot have a fixed installation area; choose by device or deployment batch
+1599	This phase already has a task with the same name or a work item with the same scope; choose the existing task to maintain it
+1600	The original task has completion records, so keep whole-task confirmation; it cannot switch to quantity or per-device counting, and device completions are not copied automatically
+1601	Choose at least one device
+1602	Keep the existing device links; reducing the scope needs the history checked separately
+1603	The selected device does not exist; choose from the actual register
+1604	Per-device details exist; it cannot switch to quantity reporting directly
+1605	The per-device unit must match the device scope
+1606	Enter a whole-number target and a unit
+1607	Overall status before conversion: {0}; original actual completion: {1}. Per-device completions are not inferred after relinking.
+1608	Choose an active project member as the person who did the work
+1609	Choose the devices to confirm
+1610	The device details do not belong to this task
+1611	The selected device is already done; do not confirm it twice
+1612	The quantity this time must be a positive whole number
+1613	This quantity exceeds what is left; check the planned scope first
+1614	The original record does not exist
+1615	Enter the reason for the correction and choose who did it
+1616	The original record has been fully reverted
+1617	The quantity has not reached the target yet
+1618	The work item's completion date cannot be before its last execution record
+1619	Choose a scope and enter a number prefix, start number and a quantity from 1 to 500
+1620	Duplicate device numbers: {0}
+1621	Fixed equipment
+1622	Daily plans must be within the work item's planned dates
+1623	Daily plan quantities must be non-negative whole numbers
+1624	The daily plan total cannot exceed the work item's target; adjust the original plan first
+1625	Zone A racks
+1626	Racks
+1627	Project-specific
+1628	sets
+1629	Zone A
+1630	Zone B racks
+1631	Zone B
+1632	Rack Assembly
+1633	Unboxing and network setup are recorded per registered device; the target count comes from the ticked devices.
+1634	Only enter the quantity completed this time. Choose per-device confirmation when individual devices must be traceable.
+1635	Fill in the actual result, then confirm the whole task complete.
+1636	Enter the cumulative percentage for the whole job and confirm manually at 100%.
+1637	The site can name its own areas with cumulative percentages; confirm each area manually at 100%.
+1638	Choose planned tasks
+1639	Set recording method
+1640	Review the list to record
+1641	Inspection & quality records
+1642	to
+1643	Owner for tasks without one
+1644	Only applies to tasks in the original plan that have no owner yet.
+1645	Choose a project member
+1646	{0} items prefilled from the plan's linked scopes or reference tasks; check each one.
+1647	Creating deployment records is done by the project manager
+1648	All selected tasks are already set up or not applicable; nothing to create.
+1649	Deployment checklist created
+1650	Create deployment records
+1651	Build the site checklist from this project's existing planned tasks
+1652	Steps to create records
+1653	Choose the tasks to hand over to the site team
+1654	You can pick several existing tasks. The checklist uses each task's phase, dates and owner. Tasks already set up or with execution records are kept as they are.
+1655	Search planned tasks
+1656	Search task name, number or owner
+1657	Main phase
+1658	All main phases
+1659	Show tasks that cannot be created
+1660	Select tasks in the current filter
+1661	Clear selection
+1662	Existing planned task
+1663	Executed directly
+1664	No owner
+1665	No tasks to choose
+1666	Change the search or main phase; turn on "Show tasks that cannot be created" to see why.
+1667	Set the recording method for
+1668	tasks
+1669	Set the same devices and recording method only once. Adjust other tasks individually below.
+1670	Prefilled from the plan
+1671	Shared recording settings
+1672	Shared settings
+1673	Selected tasks
+1674	Adjust individually {0} {1}
+1675	Restore shared settings
+1676	Adjust individually
+1677	Additional record type (optional)
+1678	Suggested from the reference task; adjust for the project.
+1679	Additional record type {0} {1}
+1680	(please check)
+1681	No additional record needed
+1682	Will update
+1683	original planned tasks and create
+1684	per-device entries to record
+1685	, plus {0} recorded by quantity or as a whole
+1686	. Actual quantities, results and completion dates are recorded separately by the site team.
+1687	settings need changes; adjust them, then confirm.
+1688	items already have settings or records and will be kept as they are.
+1689	Can create
+1690	Keep original record
+1691	Needs adjusting
+1692	· target {0} {1}
+1693	No group or construction scope linked
+1694	Check devices (
+1695	Deployment checklist created
+1696	original planned tasks are now linked to hardware deployment
+1697	, including {0} per-device entries to record
+1698	The site team fills in actual results under "Hardware Deployment → Deployment tasks", then confirms completion.
+1699	The checklist is saved to this project
+1700	{0} tasks selected
+1701	Back to plan
+1702	Back
+1703	Preview checklist
+1704	Confirm and create
+1705	View tasks to record
+1706	Discard this batch draft?
+1707	The tasks, devices and recording settings in this batch have not been saved.
+1708	Discard draft
+1709	No scope
+1710	Recording method
+1711	Search actual devices
+1712	All types
+1713	Uncategorized
+1714	actual devices
+1715	Clear devices
+1716	Actual devices
+1717	Number
+1718	No actual devices in this scope yet
+1719	Change the search or device type.
+1720	Import or add devices in the hardware register first, or choose another scope or recording method.
+1721	Select devices by pasting numbers
+1722	Paste number list
+1723	Paste a column of device numbers, vehicle numbers or SNs from Excel.
+1724	Check device numbers
+1725	Matched
+1726	units · can add now
+1727	Not found
+1728	Out of scope
+1729	Ambiguous number ·
+1730	Duplicate
+1731	Add matched
+1732	device-import-template.xlsx
+1733	Robot number
+1734	Device model
+1735	Vehicle model
+1736	SN
+1737	Serial number
+1738	MAC address
+1739	Mobile or fixed
+1740	Mobile or fixed equipment
+1741	Embedded version
+1742	Instructions (not a device list, cannot be imported)
+1743	Unclosed quotes in the pasted content
+1744	Unregistered device
+1745	Vehicle {0}
+1746	Number {0}
+1747	Group members
+1748	Other device numbers
+1749	Source row
+1750	Type / model not entered
+1751	Same as existing value
+1752	View field differences (
+1753	)
+1754	Field differences for {0}
+1755	Field
+1756	Old value
+1757	Imported value
+1758	Protected by upgrade records
+1759	Correction to confirm
+1760	Blank
+1761	Show
+1762	Update
+1763	Protected versions found; adjust the list and preview again.
+1764	No changes; nothing to import.
+1765	First tick "Allow updating matched devices".
+1766	Confirm the factory embedded version correction separately.
+1767	The prototype accepts lists up to 20 MB at a time; split the file
+1768	Could not read: {0}
+1769	Device list imported: {0} added, {1} updated
+1770	Add a single device manually
+1771	Import this project's device list
+1772	Upload or paste the list, review additions and updates, then confirm the import.
+1773	Device list file (XLSX / CSV)
+1774	Upload an existing list, or download the template and fill in the "Device list" sheet. Each device needs at least a vehicle no., device no. or SN.
+1775	Template download started. Fill in the "Device list" sheet, then upload it.
+1776	Paste Excel cells or CSV text
+1777	Paste list (with header row)
+1778	Cells copied from Excel or CSV content are supported.
+1779	Device no.,Device type,Device model,SN
+1780	Pasted device list
+1781	Read pasted content
+1782	Reading the list on this computer…
+1783	· header row
+1784
+1785	This is the instructions sheet; open the settings below and choose the device list sheet.
+1786	No vehicle no., device no. or SN matched yet; adjust in the settings below.
+1787	Standard template fields matched; you can check and preview directly.
+1788	{0} fields matched; check and preview, or open the settings below to review.
+1789	Adjust sheet, header row and field mapping

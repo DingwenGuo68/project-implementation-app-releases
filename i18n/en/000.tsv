@@ -1,0 +1,350 @@
+0	{0}: must be a number
+1	Unknown condition
+2	Unknown table
+3	{0}.{1}: required
+4	: must be a whole number
+5	: invalid date
+6	: not a valid project option
+7	Invalid working-day date
+8	Timestamps must include a time zone
+9	The threshold must be a positive number of working days
+10	Invalid percentage record
+11	Enter overall progress as a percentage from 0 to 100
+12	Add at least one area
+13	Each area needs a valid name
+14	Area names must be unique
+15	Enter a percentage from 0 to 100 for each area
+16	Duplicate internal number for a top-level phase
+17	The ten top-level phases must be kept
+18	A phase that is executed directly cannot have sub-items. Split it into a summary phase first
+19	Invalid type or number for a top-level item; only phases can have no parent
+20	Parent not found, or wrong phase level
+21	Sub-item belongs to a different phase than its parent
+22	Percentage progress applies to execution tasks only
+23	Choose how progress is measured for this task
+24	Tasks must have a planned finish date
+25	Planned start is after planned finish
+26	Sub-task ends after its parent's deadline
+27	Sub-task starts before its parent's plan
+28	Invalid dependency settings
+29	Dependencies need complete dates
+30	The predecessor is not finished, or the working-day gap is too short
+31	Referenced milestone is missing
+32	Task ends after the milestone deadline
+33	Duplicate execution record ID
+34	The target quantity must be greater than 0
+35	Invalid quantity precision
+36	The planned target has more decimals than allowed
+37	Quantity source is missing
+38	In case-by-case mode the total must equal the number of active test cases
+39	Cumulative completion cannot be negative
+40	Duplicate test case ID
+41	Test cases can only belong to case-by-case test tasks
+42	Test case is planned after its task's deadline
+43	Duplicate execution / daily plan ID
+44	New execution refers to an inactive task
+45	Summary tasks cannot report execution
+46	Invalid execution date
+47	Daily plan quantities only apply to quantity tasks
+48	Duplicate daily plan for the same task and date
+49	Daily plan quantity
+50	Daily plan cannot be negative
+51	A daily plan cannot also record actual execution
+52	Choose who carried out the work
+53	Unsupported execution record type
+54	Execution record type is missing
+55	Test case does not match the task or mode
+56	Case-by-case tasks cannot take a manually entered quantity
+57	Completing a test case needs a passed execution record for that case
+58	Invalid scope or result for the release verification
+59	Release verification target does not match the task or test case
+60	Percentage progress does not match the execution task
+61	Invalid verification mode or result for the task
+62	Manual quantity mode does not match
+63	Confirmed quantity
+64	Confirmed quantity must be positive
+65	Round must be a positive whole number
+66	Duplicate round for the same test case
+67	Correction refers to a different task or test case
+68	A reason for the correction is required
+69	A correction cannot be dated before the original business date
+70	Corrected quantity
+71	A correction can only reduce the original confirmed quantity
+72	Correction exceeds the original confirmed quantity
+73	Already reverted, or not a completion confirmation
+74	Units do not match
+75	Too many decimal places in the quantity
+76	The test case has more than one active completion
+77	Below or above target: add an explanation before marking complete
+78	Completed task is missing its actual finish date
+79	A task that is not complete cannot keep a finish date
+80	Actual start is after actual finish
+81	Issue description and time of occurrence are required
+82	Reporter is required
+83	Invalid time of occurrence
+84	Invalid resolution time
+85	An unresolved or reopened issue cannot keep a closing date
+86	Invalid closing time
+87	An issue that is not closed cannot have a closing time
+88	Linked item not found
+89	An item cannot be linked to itself
+90	This link already exists
+91	Dependencies only support finish-to-start between tasks with a whole-day gap
+92	Invalid blocker direction
+93	Releasing a blocker needs a date and a reason
+94	An active blocker cannot keep release details
+95	Circular task dependency
+96	: cannot be negative
+97	Member name and role are required
+98	Scope name and type are required
+99	Device scopes need a type, model and unit
+100	Scope quantity
+101	Scope quantity must be positive
+102	Non-device scopes cannot have device fields
+103	Devices need at least a vehicle no., device no. or SN
+104	Mobile devices have no fixed installation location
+105	Usable quantity cannot exceed the quantity received
+106	Received items need the actual delivery date
+107	Invalid port
+108	Mechanical test assignments must name a workstation, STU or device
+109	Enter at least one material quantity
+110	Headcount must be a whole number
+111	Individual attendance can only be 0 or 1
+112	The daily report needs work done or a coordination item
+113	Departure cannot be before arrival
+114	Invalid sign-in response
+115	Platform ID precision or type cannot be trusted
+116	This platform account is already linked
+117	Invalid extension definition
+118	Extension field does not apply to this device model
+119	Extension field does not apply to this scope
+120	Extension field is required
+121	Cached context is missing
+122	Daily report time zone or cut-off time is missing
+123	Daily report basis is incomplete
+124	Daily report metrics are incomplete
+125	Daily report metrics must be non-negative whole numbers
+126	Invalid phase grouping in the daily report
+127	Duplicate or invalid phase grouping
+128	The daily report cannot include detail records
+129	Invalid phase metrics
+130	The daily report cannot include individual items
+131	Daily report snapshot is too long
+132	A revision needs an explanation and a verified source
+133	Invalid revised metrics or increments
+134	Overview
+135	Project & Team
+136	Plan & Gantt
+137	Hardware Deployment
+138	Materials & Deliveries
+139	Deployment & Testing
+140	Issues & Risks
+141	Documents & Handover
+142	Daily Report
+143	Hide navigation
+144	Project Delivery
+145	Current project
+146	Settings
+147	Local role demo
+148	Show navigation
+149	Projects
+150	Search tasks, issues or devices in this project
+151	Search tasks, issues, device numbers or IPs…
+152	No matching tasks, issues or devices
+153	Saved
+154	Demo data · saved on this computer
+155	Project data · saved on this computer only
+156	Switch to Chinese
+157	中文
+158	Back to today's report
+159	Local project · not connected to a cloud document
+160	Set up modules for the actual project, import the device list, then build the plan and link the work.
+161	Set up project modules
+162	Choose the capabilities you need, or add a custom module
+163	Project Manager
+164	Import device list
+165	Check actual device identities; devices are not generated from quantities
+166	Build the project plan
+167	Add phases yourself, or choose the standard template
+168	Several endpoints share this subnet; choose one per device
+169	Other settings already exist; check each device
+170	Outside the IPv4 range
+171	First set up this site's subnet under "Shared subnets"
+172	Subnet "{0}" does not have enough free addresses; {1} units still unassigned
+173	Recorded after bulk IP entry: {0} devices in this task have an IP; {1} were already done
+174	Choose a valid subnet
+175	Fix the IP problems marked in the table first
+176	No IP changes to save
+177	Drafts cannot be saved or cleared on this computer. Copy the list and try again.
+178	No
+179	Bulk-fill IPs
+180	First set the subnet and assignable IP range for these devices.
+181	Subnet
+182	Start IP
+183	Enter the full address or just the last part.
+184	Enter the full address.
+185	· Gateway
+186	· Mask
+187	Hide paste
+188	Paste IP list
+189	Fill empty cells down
+190	Sorted by device number. Drag the handle on the right of a filled IP down, or fill the empty cells from a start IP; existing addresses are kept.
+191	IP per device
+192	Device no.
+193	IP address
+194	Check
+195	Fill down
+196	Drag to fill down
+197	To save
+198	Recorded
+199	To fill
+200	First link the devices that need network details in the task settings.
+201	items
+202	· {0} units need fixing
+203	· {0} units on another subnet
+204	Go to first problem
+205	Also confirm network setup as complete:
+206	Confirm each of the {0} units that have an IP but are not yet confirmed
+207	{0} devices in this task already have an IP; {1} were already done; recording {2} more
+208	Done by
+209	Select
+210	Completion date
+211	You have unsaved entries. Keep a draft to continue later; discarding clears this task's draft on this computer.
+212	Keep editing
+213	Discard changes
+214	Keep draft
+215	Back to IP table
+216	Back
+217	Save device IPs
+218	Confirm network setup complete
+219	and
+220	Save IPs and confirm network setup
+221	Confirm network setup complete ({0} units)
+222	Save IP settings
+223	Excel IP list
+224	Device no. and IP
+225	Copy these two columns from Excel and paste them here; the header row can stay.
+226	Device no.	IP\nQ1P-DEMO-001	192.0.2.18
+227	Check pasted list
+228	Suggest subnet from IP
+229	Total
+230	rows ·
+231	rows need fixing
+232	· {0} rows with notes
+233	Show problem rows only
+234	Apply to IP table
+235	Apply {0} items
+236	No changes
+237	Pasted list check
+238	Row
+239	Current IP
+240	Pasted IP
+241	Suggested subnet
+242	Go to row {0}
+243	Subnet for row {0}
+244	Same address
+245	To update
+246	To record
+247	No problem rows
+248	No data rows to check
+249	Clear scope, documented collaboration.
+250	Project details
+251	Members & contacts
+252	Add member or contact
+253	Project scope
+254	Add project scope
+255	Site staffing
+256	Plan staff arrivals and departures
+257	Plan work by hardware item and track quantity, quality and issues.
+258	Deployment tasks
+259	Hardware register
+260	Hardware network details
+261	Locations & assignments
+262	Upgrade records
+263	System deployment prep
+264	Servers, network, system installation and base configuration, using the same plan and configuration records.
+265	Systems & network
+266	Track material batches and catch delivery gaps early.
+267	Contract & extra materials
+268	Add material
+269	Delivery batches
+270	Record a delivery batch
+271	Files stay in the shared space; delivery progress is gathered here.
+272	Documents & shared folders
+273	Deliverables
+274	Customer training
+275	Device network
+276	Customer deliverables
+277	Folder
+278	Vehicle no. / Device no.
+279	Robot
+280	Nameplate model
+281	Vehicle / device model (optional)
+282	Entered separately
+283	Subnet mask
+284	Gateway
+285	Linked tasks
+286	Static settings · not linked yet
+287	Wireless network
+288	Shared on site
+289	Network details
+290	Network & record requirements
+291	Linked devices
+292	System / service
+293	Purpose
+294	Location or assignment name
+295	Area
+296	Location no.
+297	Linked item
+298	Not specified
+299	Quantity assigned
+300	Installation / assignment status
+301	Shared location
+302	Open
+303	Link to set up
+304	Add recommended settings
+305	Add document
+306	Add device
+307	Add record
+308	Hardware type
+309	All hardware
+310	Types & deployment scope
+311	Edit project details
+312	Project team
+313	Put fixed equipment in a defined location
+314	The PM sets scope and assignments; the site team maintains locations and installation status. Record the area, location number and quantity of racks, workstations, chargers and fixed peripherals. Deployment tasks track work progress; the device register holds identity and versions.
+315	Mobile robots can be linked to parking spots, charging points, work groups or service areas. These links are not fixed installation locations and do not limit where AGVs run. Older mechanical test assignments are kept.
+316	records
+317	By task:
+318	· Device: {0}
+319	Clear configuration scope
+320	Filter this list
+321	Search device no., SN, IP or configuration name…
+322	Search this list…
+323	The template download could not start: {0}
+324	Download Excel template
+325	Record device network
+326	Custom configuration
+327	Shared folders & file links
+328	A project can have several shared locations; folders do not count as submitted documents.
+329	Project information documents
+330	Set up shared location
+331	Choose the system configurations this project needs
+332	20 recommended items from the original workbook (servers, databases, RCS, Redis…) — pick the ones in your deployment scope.
+333	Choose recommended items
+334	Project scope is maintained in "Hardware Deployment → Types & deployment scope": set hardware types, planned quantities and network requirements, and choose devices. This view is read-only; click a row to edit it there.
+335	Edit project scope
+336	Platform accounts are linked automatically from the cloud document's userInfo; this prototype is not connected to a sign-in service.
+337	Mobile devices are grouped by deployment batch; fixed devices can have an installation location.
+338	Receiving only records the delivery. Record unpacking checks, network setup and commissioning in the deployment tasks.
+339	One record per access endpoint. A recommended name does not mean it has been deployed.
+340	Only the link and basic details are recorded. Put the file in a shared folder people can access first.
+341	Enter the project name and customer
+342	Project planned dates are reversed
+343	Update project details
+344	Cancel
+345	Save
+346	Recommended items are maintained in Settings; tick them, then fill in the actual parameters
+347	Selected
+348	To check
+349	Instances

@@ -1,0 +1,93 @@
+4766	rcs-nginx Configuration
+4769	rcms Configuration
+4772	rams Configuration
+4775	pipelinedb Configuration
+4778	datameta Configuration
+4781	datameta-nginx Configuration
+4784	License Activation
+4787	Extension Service Deployment
+4790	OS Configuration Check
+4795	Cluster Package Unpack & Install
+4798	IP Configuration
+4801	Disk Allocation
+4804	Component Account & Password Setup
+4807	Core Service Package Upload
+4812	RCS Product Package Upload
+4837	iWMS Product Package Upload
+4839	wms Component Configuration & Installation
+4846	Map and topology build; parameters stay in the task details and are not all counted as tasks
+4847	Base Element Configuration
+4850	Business Element Configuration
+4853	Point Attribute Configuration
+4856	Line Attributes
+4859	SLAM Point Drawing
+4862	Warehouse Route Layout
+4865	Aisle Route Design
+4868	Queue Position Layout
+4871	Rack Rotation Points
+4874	Workstation Orientation
+4877	Map Validation
+4880	Storage Zone Configuration
+4883	Map Creation
+4886	RCS Capability Set
+4889	Application Registration
+4892	AMR Configuration
+4895	Storage Rack Configuration
+4898	Task Triggers
+4901	Task Flow Import & Editing
+4904	Message Notifications
+4907	Linked Points
+4910	Paths
+4915	Charging Strategy
+4918	AMR Fleet Level Management
+4921	Height Control
+4924	Only choose when the project uses that robot model / business feature; parameter examples are not general requirements
+4925	Restricted Zones
+4928	Conveyor Detection
+4931	Efficiency Optimization
+4934	Derived Tasks
+4937	Multi-Station
+4940	Sequenced Outbound
+4943	Tote Detection
+4946	Direction Control
+4949	Forward Docking
+4952	Weighing
+4955	Occupied-Slot Detection & Slot Switching on Drop-off
+4958	Time Windows
+4961	Fixed Slots
+4964	Multi-Floor
+4969	Data Sync Permissions
+4972	Business Data Notifications
+4977	CMS Master Data Sync
+4980	Unified Operations Platform
+4985	Document Types
+4988	Data Dictionary
+4993	Multi-language Maintenance
+4996	Warehouse
+5001	Owner
+5004	Storage Zone
+5007	Aisle Configuration (optional)
+5009	Container Types
+5012	Material Management
+5015	Strategy Configuration
+5018	Put Wall Configuration
+5021	Multi-Station Buffered Outbound
+5024	Large/Small Robot Configuration
+5027	DataView Base Configuration
+5030	ClientView Base Configuration
+5033	DataFlow Configuration
+5036	Latent Goods-to-Person Configuration
+5039	CTU Picking Rack Configuration
+5042	CTU Conveyor Configuration
+5045	Forklift Configuration
+5048	CTU Handover Configuration
+5051	Common CMS Parameters
+5054	TRP CTU Large/Small Robot Configuration
+5057	STRP STU Large/Small Robot Configuration
+5060	Internal interface testing: define the specific test items, total and daily plan
+5061	Original master plan and requirements confirmed by the user
+5062	Confirmed by the user: the specific test content, quantity and daily plan are defined by the PM and implementation engineers from the materials
+5063	Only provides a management entry point; does not stand in for finished XMind integration branches
+5064	Specific test cases and quantities not filled in yet; no test is assumed to pass
+5065	Upstream interface joint testing: define both parties' scope, total and daily plan
+5066	UAT testing: define test items and the completion plan from the project materials

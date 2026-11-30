@@ -1,0 +1,370 @@
+3636	Test case list
+3637	Paste a column of test content from Excel; each row becomes one item. Steps and expected results can be added in the test case details.
+3638	Category for this batch
+3639	e.g. Inbound interface
+3640	Planned date (optional)
+3641	Test case preview
+3642	Will add
+3643	, skip
+3644	. After saving, this task has
+3645	active test cases. New items have not been executed; complete their steps and expected results.
+3646	Test content
+3647	Handling
+3648	Confirm adding
+3649	test cases
+3650	Deployment prep
+3651	Failed
+3652	The target is reached or confirmed complete; view the execution records or correct the original quantity.
+3653	Create specific test cases to generate a test task, then record actual results and completion item by item.
+3654	Add test task
+3655	Deploy and test in the test environment first; hardware batches that are ready then join production integration. Configuration records can link existing tasks and do not create planned tasks automatically.
+3656	The original test task cannot take records
+3657	This task was removed, disabled or is not an integration quantity task. Check the original plan, or choose another test task explicitly.
+3658	Choose a test task
+3659	Choose another test task
+3660	No test tasks yet
+3661	Maintain deployment prep first, or the PM adds this project's test tasks.
+3662	Can be broken down into internal interfaces, external interfaces, peripheral equipment or system business.
+3663	· can start batch by batch when ready
+3664	Maintain test plan
+3665	Active test cases
+3666	Target total /
+3667	Test cases executed
+3668	Confirmed to date /
+3669	Passed and complete
+3670	Past confirmed completions
+3671	Not confirmed /
+3672	Failed or blocked test cases
+3673	Today's daily plan /
+3674	Schedule daily quantities
+3675	Execution & retest records
+3676	Test cases
+3677	Manual quantity confirmation
+3678	Add test case
+3679	Add test cases in bulk
+3680	Test case execution
+3681	Complete test
+3682	Showing records referenced by the daily report
+3683	View all execution records
+3684	Record type
+3685	Environment
+3686	Test case / quantity
+3687	Result
+3688	Round
+3689	Process & messages
+3690	System interface
+3691	Record issue
+3692	Test case list
+3693	Search test cases
+3694	Test case name, original issue number, owner or source sheet
+3695	Test case status
+3696	All test cases
+3697	Not run / to retest
+3698	Steps or expected result to complete
+3699	Last result passed
+3700	Last result failed
+3701	Last result blocked
+3702	matching test cases ·
+3703	with steps or expected results to complete.
+3704	Passing counts as complete; failed and blocked runs keep their execution records.
+3705	Past confirmation records keep their original basis; new executions are confirmed by their actual results.
+3706	· original no. {0}
+3707	Steps / expected result to complete
+3708	Owner / plan
+3709	Date to schedule
+3710	Actual test result
+3711	Passed
+3712	Test case changed, retest needed
+3713	Not run
+3714	Passed, complete
+3715	Previously confirmed
+3716	Release verification
+3717	Complete test case
+3718	Retest
+3719	20 per page · page
+3720	This task keeps its past manual quantity records. For new tests, create specific test cases via "Add test task" above.
+3721	Existing quantity records stay in the execution records.
+3722	Record completed quantity
+3723	Quantity correction
+3724	Correct confirmed quantity
+3725	Edit daily plan
+3726	Complete test and record result
+3727	Confirm executed
+3728	Test passed, confirm complete
+3729	Save this round's result
+3730	Test result saved; {0}
+3731	Save test daily plan
+3732	Actual execution date
+3733	Original date {0}. Changing it moves this plan.
+3734	Quantity completed this time
+3735	Quantity to deduct
+3736	Target {0} {1} · confirmed {2} {3} · remaining {4} {5}
+3737	Choose a test case
+3738	First register active members under Project & Team, then save execution records.
+3739	This test case's steps, expected result or interface details are incomplete; complete them in the test case details before testing.
+3740	Interface test cases should run in the test environment first; change it if needed.
+3741	Test result
+3742	Choose the actual result
+3743	Original confirmation record
+3744	Last result:
+3745	This saves an execution confirmation. Test results and linked issues remain visible in the test case.
+3746	Save this round's result
+3747	Save record
+3748	Interface call
+3749	Test task scheduling is maintained by the project manager
+3750	Update test task plan
+3751	Test task created from {0} test cases
+3752	Maintain test task plan
+3753	Create test cases and generate the test task
+3754	The task quantity is summed automatically from active test cases; completion status updates from actual test results.
+3755	Define specific test cases first; the task is created on saving. When executing, record each result and complete it.
+3756	Test task name
+3757	Parent phase
+3758	Choose the parent phase
+3759	Task owner
+3760	{0} (original record)
+3761	(original record)
+3762	Task description
+3763	Specific test cases
+3764	· quantity summed automatically
+3765	Test case
+3766	Test case name
+3767	Test case category
+3768	Test case owner
+3769	Same as task owner
+3770	Remove this test case
+3771	Add another test case
+3772	Enter the URL, request body and expected result for interface steps here; when executing, record the actual response step by step.
+3773	Currently
+3774	active test cases. Add or maintain specific test content in the test case list.
+3775	Save plan
+3776	Create test task ({0} test cases)
+3777	Test case details
+3778	Add a specific test case
+3779	Update test case
+3780	Add test case
+3781	· Excel row
+3782	This test case's steps, expected result or interface details are incomplete. You can save it as incomplete and test once it is complete.
+3783	Planned test date
+3784	Active?
+3785	Additional notes
+3786	Save test case
+3787	Each test case needs steps and an expected result
+3788	Enter the steps and expected result
+3789	Enter the interface URL / address
+3790	"No request body" and a request body cannot both be filled in
+3791	Enter the request body, or mark that there is none
+3792	Enter this round's actual interface address
+3793	"No request body" and this round's request body cannot both be filled in
+3794	"No response received" and this round's response body cannot both be filled in
+3795	Enter this round's request body, or mark that there is none
+3796	Enter this round's response body, or mark that no response was received
+3797	Record what was observed on site when no response was received
+3798	The HTTP status code must be 100–599; leave empty if not recorded
+3799	Systems or roles involved
+3800	Steps
+3801	Test case URL / menu
+3802	Method
+3803	Fields used
+3804	Request body / test data
+3805	Expected result
+3806	Expected response body
+3807	This round's actual URL
+3808	This round's method
+3809	This round's request body
+3810	Status code
+3811	This round's result / response body
+3812	This round's actual result or site observations
+3813	Manual operation
+3814	Test steps & interfaces
+3815	Step
+3816	Step type
+3817	URL / interface address
+3818	Menu or location
+3819	https://example.com/api/orders or /api/orders
+3820	e.g. Task management → Inbound tasks
+3821	Request body
+3822	Test data
+3823	Paste the request body: JSON, XML or other text
+3824	Enter the test data used in this step
+3825	This step has no request body
+3826	Optional: expected response content or key fields
+3827	Systems & fields involved (optional)
+3828	Remove this step
+3829	Add test step
+3830	This round's execution details
+3831	Record this round's actual request and response. A retest can reuse the address and request, but the response must be filled in again; manual operations can record just what was observed.
+3832	Retest reference
+3833	Test case template
+3834	View test case template and expected result
+3835	View reference round evidence
+3836	Reuse that round's address and request
+3837	Use the template address and request
+3838	(empty fields only)
+3839	Optional HTTP status code, e.g. 200, 400, 500.
+3840	No request body this round
+3841	Paste this round's actual response; for an empty body, write "empty response body" and record the status code.
+3842	No response received this round
+3843	Record what actually happened, such as a timeout or connection failure
+3844	Record differences from the expected result or site observations
+3845	Test case template: no request body
+3846	No steps or messages kept for this round.
+3847	This round's actual interface address was not recorded
+3848	step records
+3849	round
+3850	More
+3851	No records yet
+3852	Items appear here once content for this project is added.
+3853	Update now
+3854	Download installer {0}
+3855	Open release page
+3856	Downloading {0}% ({1} / {2})
+3857	Download complete, installing; the App will close and reopen by itself…
+3858	Update failed: {0}
+3859	New version available
+3860	Current
+3861	· released {0}
+3862	Retry
+3863	Later
+3864	Skip this version
+3865	After downloading, close the App and double-click the installer to install over it; project data is kept.
+3866	Updating {0}%
+3867	Installing…
+3868	New version {0}
+3869	New version
+3870	Choose {0}, to the minute
+3871	{0} cannot be in the future
+3872	Choose a valid hardware or system upgrade type
+3873	For system upgrades, choose the test or production environment
+3874	Hardware upgrades have no environment; record hardware upgrades separately
+3875	For system upgrades, choose a system target
+3876	For hardware upgrades, choose a device target
+3877	No targets in this batch are waiting for a result
+3878	{0}: choose a valid result
+3879	Record the actual result of at least one target
+3880	Updated successfully
+3881	Upgrade failed
+3882	Past result to check
+3883	Succeeded
+3884	Rolled back
+3885	· original record has date only
+3886	Latest
+3887	No.
+3888	Department
+3889	Upgrade target
+3890	Upgrade package / patch
+3891	Changes
+3892	Package owner
+3893	Upgrade & patch records
+3894	Systems are recorded separately for the test and production environments; hardware records actual upgrade results per device.
+3895	upgrade-records.json
+3896	Export upgrade records
+3897	Upgrade target type
+3898	Hardware upgrade
+3899	System upgrade
+3900	Past records to check
+3901	Test environment · latest result / time
+3902	Test environment
+3903	Production · latest result / time
+3904	records
+3905	Includes records with the environment to check
+3906	Result / actual time
+3907	Current actual version
+3908	Several versions; open to view
+3909	The same system, package and target version are shown together, with each environment's latest record; click to see all attempts and verification history.
+3910	Hardware upgrades in the same batch are shown as one row; open it to record results per batch and see per-device records. Each device still keeps its own upgrade record.
+3911	Information missing from old records shows as "to check"; failures do not count as successful updates.
+3912	Release records
+3913	Release package
+3914	Back to release list
+3915	Issue ·
+3916	Request ·
+3917	Deployment batch
+3918	{0} targets to verify
+3919	Targets to verify
+3920	Actual version {0}
+3921	Actual version to record
+3922	View deployment
+3923	Record after linking
+3924	Record retest
+3925	Record verification
+3926	No targets to verify
+3927	No deployment targets recorded yet
+3928	Recorded at
+3929	Deployment result / actual time
+3930	Actual version
+3931	Last run
+3932	No verification linked
+3933	Verification issues
+3934	{0} / {1} confirmed passed
+3935	No deployment recorded yet
+3936	{0} batches · {1} deployment records · {2} pending · {3} failed or rolled back
+3937	Device software
+3938	Resolves: {0}
+3939	Embedded program
+3940	Ungrouped devices
+3941	{0} · {1} · current {2}
+3942	Unnamed system
+3943	Current {0}
+3944	Add {0} deployment batch
+3945	Define the scope first, then record actual results target by target
+3946	Create upgrade batch
+3947	Upgrade type
+3948	Service component
+3949	Target version
+3950	e.g. RCS, WMS, hardware
+3951	No. (optional)
+3952	Leave empty to number automatically
+3953	Upgrade environment
+3954	Choose an environment
+3955	Project time zone {0}
+3956	Package / patch owner
+3957	Person who released the package; can differ from who installs it
+3958	This project has no active members; maintain members under Project & Team first.
+3959	Reason for upgrade
+3960	Choose by device group
+3961	Select all
+3962	Paste vehicle no. / device no. / SN to choose upgrade targets
+3963	e.g. 12705, 12706 24305
+3964	; not found in the register: {0}
+3965	{0} units selected{1}
+3966	Choose by number
+3967	Linked issues (optional)
+3968	targets
+3969	Upgrade records & verification
+3970	Past targets to check
+3971	Old record
+3972	Upgrade details
+3973	Edit this record
+3974	Actual upgrade time
+3975	Original record note
+3976	All records for this system and package (
+3977	Each attempt is kept separately. Choose a record to see its details at the time; old records without an environment are still here.
+3978	Environment
+3979	Environment to check
+3980	Result / time
+3981	Result note
+3982	Results per target in this batch
+3983	Record results in bulk (
+3984	pending)
+3985	Before upgrade
+3986	Target
+3987	Record result
+3988	View shared release
+3989	Verification progress for this target
+3990	Link or create verification
+3991	After recording this target's successful upgrade or actual rollback version, the verification result can be submitted.
+3992	Verification task / test case
+3993	Master plan
+3994	Result & completion
+3995	Environment verification history for this target
+3996	Version verified
+3997	Task / test case
+3998	Past verification items
+3999	Execution confirmation
+4000	Confirmed
+4001	Upgrade results, verification results, issue status and blocker status are saved separately. Only a manually recorded success or actual rollback version updates the target's current version.
+4002	Edit upgrade record details
+4003	Update upgrade record details
+4004	The package number is maintained by the shared release.
+4005	Result, version, environment and actual time keep the original record. Create a new upgrade record for a new upgrade or rollback.

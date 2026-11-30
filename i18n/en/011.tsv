@@ -1,0 +1,380 @@
+4006	Save record details
+4007	Record upgrade results in bulk
+4008	No targets in this batch are waiting for a result.
+4009	{0} · target {1} · {2} pending
+4010	; {0} left pending
+4011	Recorded: {0} succeeded, {1} failed, {2} rolled back{3}
+4012	Targets not marked are recorded as "succeeded", with the version written as the actual version below. Only mark targets that failed, rolled back or were not run this time.
+4013	Actual version after upgrade
+4014	Defaults to the target version; change it after checking on site.
+4015	Result note (all targets)
+4016	Paste the vehicle no. / device no. / SN of exceptions
+4017	Exception result
+4018	; not found in this batch: {0}
+4019	Marked {0} as "{1}"{2}
+4020	Mark
+4021	· failed
+4022	· rolled back
+4023	· not run this time
+4024	{0} result
+4025	Keep
+4026	Original version
+4027	Not run this time
+4028	Leave pending
+4029	{0} actual version
+4030	Version after rollback
+4031	{0} note
+4032	results
+4033	Record upgrade results
+4034	Original version {0}
+4035	Record a single target's upgrade result
+4036	Actual result
+4037	Target {0}; fill in after checking on site.
+4038	Saving updates
+4039	actual deployment result. On success or rollback, that environment's actual version is updated too.
+4040	Save result
+4041	Existing task
+4042	Existing test case
+4043	Choose the verification scope per target, reusing the same task or test case
+4044	Choose the upgrade targets to verify
+4045	New planned tasks are maintained by the PM
+4046	Create upgrade verification link
+4047	Which upgrade targets to verify
+4048	Verification source
+4049	Choose verification
+4050	Save link and record
+4051	Save verification link
+4052	Record upgrade verification result
+4053	Verification result
+4054	Execution date
+4055	Verification note
+4056	Confirm this environment verification is done
+4057	Confirm this verification work is complete
+4058	This confirmation only records verification for this upgrade target and environment. Closing issues, releasing blockers and completing the plan are confirmed in their own places.
+4059	Closing issues and releasing blockers still need separate confirmation. Retests keep using the same task or test case.
+4060	Save verification result
+4061	Choose a valid task
+4062	The work record does not exist; choose again
+4063	Choose a work record category
+4064	Enter the parameter or check item name
+4065	Enter the actual parameter value or check result
+4066	Choose a valid data type
+4067	Enter a valid number
+4068	Enter dates as a valid YYYY-MM-DD
+4069	Yes/no fields take "是" (yes) or "否" (no)
+4070	Links must start with http:// or https://
+4071	The device does not exist; choose again
+4072	The original work record does not exist; other extension fields cannot be overwritten
+4073	"Parameter configuration" is disabled; choose inspection & quality records or a custom work record
+4074	Adjusted the work record's linked devices; parameters, quality and task execution records are kept
+4075	Record the actual result first, then confirm the whole task complete.
+4076	Choose a valid whole-task deployment task.
+4077	The task is complete; view the original recorded result.
+4078	Enter the actual result.
+4079	Record for
+4080	Record for the whole task, or choose specific devices.
+4081	Whole task / construction work
+4082	Parameter configuration
+4083	Parameter name
+4084	Check item name
+4085	Record name
+4086	e.g. max speed, obstacle distance
+4087	e.g. rack verticality, label quality
+4088	Enter the name of the actual work information
+4089	Data type
+4090	Text
+4091	Number
+4092	Yes/no
+4093	Link
+4094	Unit (optional)
+4095	e.g. m/s, mm
+4096	Actual configured value
+4097	Actual result / content
+4098	Enter the check result, e.g. passed, to fix, and actual measurements
+4099	Enter the actual data
+4100	Note (optional)
+4101	This record is shared by several tasks; after saving, every entry point shows the same data.
+4102	Save work record
+4103	Link existing record
+4104	Project staff define the actual parameters or check items; recording data does not confirm task completion automatically.
+4105	Work records to link
+4106	Whole task
+4107	Link work record
+4108	Save record link
+4109	All device and task records
+4110	Check item / record name
+4111	View / edit
+4112	01 Project information
+4113	Project number
+4114	Customer
+4115	Site location
+4116	Default working week
+4117	Monday to Friday
+4118	Monday to Saturday
+4119	Monday to Sunday
+4120	PS number
+4121	Customer address
+4122	P1 overdue threshold (working days)
+4123	P2 overdue threshold (working days)
+4124	P3 overdue threshold (working days)
+4125	Project progress method
+4126	By task count against dates
+4127	Equal weight per level
+4128	Level weights
+4129	Project lead
+4130	PM member ID
+4131	Comparison baseline ID
+4132	Data structure version
+4133	File purpose
+4134	Blank template
+4135	Demo
+4136	Live project
+4137	Project ID
+4138	Record updated at
+4139	Updated by ID
+4140	Record version
+4141	Task library version
+4142	Project setup status
+4143	Not set up
+4144	Setting up
+4145	Set up
+4146	Linked cloud file ID
+4147	Project set up at
+4148	Setup request ID
+4149	Current plan version
+4150	Working calendar version
+4151	Last save operation ID
+4152	Site Wi-Fi SSID
+4153	Site Wi-Fi credential entry
+4154	02 Members & contacts
+4155	Name
+4156	Customer contact
+4157	Supplier contact
+4158	Presales / solutions
+4159	Company
+4160	Email
+4161	Phone
+4162	Department / team
+4163	Job title (optional)
+4164	Other contact details (optional)
+4165	Active
+4166	Platform account (detected automatically)
+4167	Member ID
+4168	Account platform
+4169	Platform user ID (detected automatically)
+4170	Account linked at
+4171	03 Project scope
+4172	Scope type
+4173	Unit
+4174	Navigation method
+4175	Applicable operations (optional)
+4176	Deployment batch name
+4177	Scope ID
+4178	04 Device register
+4179	Charger
+4180	Workstation
+4181	Conveyor
+4182	Robot nameplate models are checked by actual category; other device models are optional and share the original field instead of a duplicate one.
+4183	Fixed installation location (optional)
+4184	Deployment batch (optional)
+4185	Delivery date
+4186	Main scope ID
+4187	Source delivery ID
+4188	Device ID
+4189	Network & record requirement for this device (optional)
+4190	05 Plan & tasks
+4191	WBS number
+4192	Parent task
+4193	Applicability
+4194	Template, not enabled
+4195	Execution status
+4196	Task quantity source
+4197	Quantity decimals
+4198	Forecast finish
+4199	Task details
+4200	Category
+4201	Linked sheet output
+4202	Responsible organization
+4203	Counting role
+4204	Summary only
+4205	Not counted
+4206	Task template number
+4207	Max headcount
+4208	Construction type (optional)
+4209	Sibling weight
+4210	Test completion basis
+4211	Confirmed by a person
+4212	Plan level
+4213	Calendar days
+4214	Working days
+4215	Parent task ID
+4216	Owner ID
+4217	Main phase number
+4218	Sibling display order
+4219	Test completion rule
+4220	Custom work record
+4221	Task work area (optional)
+4222	Task hardware type (optional)
+4223	06 Daily plan & execution
+4224	Quantity record type
+4225	Execution record type
+4226	Undecided
+4227	Test round
+4228	Completion or adjustment note
+4229	Done by ID
+4230	Corrected record ID
+4231	Test case ID
+4232	Linked issue ID
+4233	Record ID
+4234	Upgrade verification scope
+4235	Test case definition version this round
+4236	Test round ID behind the completion
+4237	This round's step snapshot and actual messages
+4238	Progress method
+4239	Percentage progress snapshot
+4240	Verification completion confirmation
+4241	07 Issue list
+4242	Fault name
+4243	Mechanical
+4244	Platform
+4245	Configuration
+4246	Planning library
+4247	Allocation library
+4248	Embedded / camera
+4249	Actual closing time
+4250	Ticket number
+4251	Expected release date
+4252	Ticket resolution time
+4253	Filled in by
+4254	Reporter member ID
+4255	Responsible member ID
+4256	First recorded at
+4257	Filled in by member ID
+4258	Source row number
+4259	Original issue number
+4260	Original issue status
+4261	Original urgency
+4262	Resolution effect
+4263	Confirmed by
+4264	Impact description
+4265	08 Relations
+4266	Predecessor
+4267	Source type
+4268	Source name
+4269	Target type
+4270	Linked item name
+4271	Impact or relation note
+4272	Relation status
+4273	Effective date
+4274	Release date
+4275	Note
+4276	Dependency type
+4277	Dependency gap (working days)
+4278	Source ID
+4279	Target ID
+4280	Link ID
+4281	Verification start event ID
+4282	Release method (optional)
+4283	09 Milestones
+4284	Milestone name
+4285	Forecast date
+4286	Actual achieved date
+4287	Milestone status
+4288	Agreed project conditions
+4289	Milestone ID
+4290	10 Contract & extra materials
+4291	Material source
+4292	Extra material
+4293	Material name
+4294	Material model
+4295	Module
+4296	Contract quantity
+4297	Quantity ordered
+4298	Extra quantity needed
+4299	Extra material progress
+4300	Contact
+4301	Expected departure date
+4302	Carried by
+4303	11 Delivery batches
+4304	Planned quantity in batch
+4305	Quantity received in batch
+4306	Usable quantity in batch
+4307	Expected arrival
+4308	Actual delivery time
+4309	Tracking number
+4310	Received by
+4311	Shipping method
+4312	Shipped at
+4313	Damage or notes
+4314	Material record ID
+4315	Delivery ID
+4316	12 Systems & network
+4317	Configuration record type
+4318	Service
+4319	Database
+4320	Free IP
+4321	Service or device name
+4322	Instance name
+4323	NIC or access endpoint
+4324	IP address
+4325	Gateway
+4326	Port
+4327	Access URL
+4328	Access account (optional)
+4329	Controlled credential entry
+4330	Connection & version notes
+4331	Access password (restricted)
+4332	Recommendation source key
+4333	Subnet reference
+4334	Wireless SSID (optional)
+4335	NIC MAC address
+4336	13 Site locations & assignments
+4337	Site record type
+4338	Construction location
+4339	Mechanical test assignment
+4340	Category
+4341	Sub-item
+4342	Installer
+4343	HIK owner
+4344	Deployment period note
+4345	Site progress note
+4346	Aisle
+4347	Column or work position
+4348	Original result text for this location
+4349	Area number
+4350	Assignment status
+4351	Installing
+4352	Installed
+4353	Assigned
+4354	Installation area (former rack area)
+4355	STU (second unit)
+4356	14 Upgrade records
+4357	Upgrade time
+4358	Type
+4359	Upgrade package / patch
+4360	Package / patch owner
+4361	Upgraded by
+4362	Linked device or system
+4363	System configuration ID
+4364	System upgrade environment
+4365	Upgrade recorded at
+4366	Upgrade batch ID
+4367	Version before upgrade
+4368	Upgrade result
+4369	Version attribute key
+4370	15 Test cases
+4371	Last test date
+4372	Last test result
+4373	Last tested by
+4374	Last execution record ID
+4375	Completion status
+4376	First confirmed complete on
+4377	Linked device ID
+4378	Test case definition version
+4379	UAT steps & interface definitions
+4380	Test case owner name
+4381	Source issue number
+4382	Linked source issue ID
+4383	16 Requests & improvements
+4384	Item type
+4385	New request

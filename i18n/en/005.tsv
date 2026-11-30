@@ -1,0 +1,370 @@
+1790	Sheet
+1791	Header row
+1792	Do not import this field
+1793	Empty header
+1794	If vehicle numbers need leading zeros, save them as text in the source list. Blank fields keep existing values. Importing only updates the hardware register.
+1795	Device list import preview
+1796	To confirm: add
+1797	units, update
+1798	units, unchanged
+1799	devices have running or embedded versions protected by upgrade records. Adjust the list or remove the mapping for those fields, then preview again; this batch will not be written.
+1800	The list matches the register; nothing to import.
+1801	Only the values to be written and the changes to check are shown. Blanks in the list keep the register's values.
+1802	Allow updating matched devices (keeps device IDs and execution records)
+1803	Factory embedded version correction
+1804	This batch will replace
+1805	devices' recorded factory embedded versions. Check the old and imported values above first; filling in blanks for the first time does not need this confirmation.
+1806	Confirm correcting existing factory embedded versions (
+1807	Check and preview
+1808	Confirm import
+1809	Find issues by device
+1810	Vehicle no., device no. or SN; you can also enter a model or batch
+1811	Clear device filter
+1812	Selected device: {0} · {1}
+1813	{0} devices matched
+1814	· under the current filter
+1815	issues
+1816	linked issues · this device only
+1817	Matched devices pages
+1818	No device found; check the vehicle no., device no. or SN.
+1819	Include released device links (past links)
+1820	Searches active device links by default, including resolved and closed issues; issue status is still filtered by "View".
+1821	Device list pages
+1822	{0}–{1} of {2}
+1823	0 records
+1824	Linked devices (optional)
+1825	Actual devices in this task
+1826	Project devices
+1827	Search "{0}"
+1828	{0} units added; check the selected list, then save.
+1829	Back to device search
+1830	Check selected ({0})
+1831	Add in bulk
+1832	Select all matched devices (
+1833	Find devices
+1834	Vehicle no., device no., SN, or search by model or batch
+1835	Filter by type, model, batch or scope
+1836	(filters set)
+1837	Vehicle / model
+1838	All models
+1839	Deployment batch
+1840	All batches
+1841	Device group
+1842	All groups
+1843	Linked task scope
+1844	All project devices
+1845	· matched
+1846	units. Filtering does not remove selected devices.
+1847	Search selected list
+1848	Check selected devices by vehicle no., number or SN
+1849	Full selected list,
+1850	; {0} units are saved links and must be released or corrected in the original record
+1851	Add in bulk by current filter
+1852	units, not yet selected
+1853	units.
+1854	Select matched
+1855	Confirm bulk selection
+1856	Will add
+1857	devices
+1858	. Selected devices are kept; the list is fixed and devices added later are not included automatically.
+1859	Cancel bulk selection
+1860	Confirm adding the listed devices
+1861	Paste specific device numbers
+1862	Device number list
+1863	Copy a column of vehicle numbers, device numbers or SNs from Excel; a header row is fine
+1864	Matched exactly against the actual devices of
+1865	this task
+1866	the project
+1867	; the search and filters above do not limit the number list.
+1868	Check numbers
+1869	units · not found
+1870	· ambiguous
+1871	· out of scope
+1872	· duplicate
+1873	Header row skipped. Duplicate numbers or several identities of the same device count once.
+1874	Numbers not found
+1875	Ambiguous identities; check and paste again
+1876	Numbers outside this task's scope
+1877	Duplicate numbers skipped
+1878	Only clearly matched devices are added; numbers not found, ambiguous or out of scope are not.
+1879	Add matched
+1880	Selected devices
+1881	Device search results
+1882	Select {0}
+1883	The device is no longer in the current list; please check
+1884	· saved link
+1885	Existing selections in other scopes
+1886	No matching selected devices.
+1887	No matching devices; try the full vehicle no., device no. or SN.
+1888	Removable selections cleared; saved links are kept.
+1889	Clear removable selections
+1890	{0} units selected; open "Check selected" to review page by page.
+1891	No devices selected. Issues not tied to a device can be filled in and saved directly.
+1892	· resolved/closed
+1893	Resolved
+1894	Closed
+1895	View all issues for this device
+1896	Impact not filled in
+1897	No linked issues
+1898	New issue
+1899	Issue recorded
+1900	Continue recording
+1901	View this issue
+1902	Link existing issue
+1903	Hardware
+1904	Link current device
+1905	The current task, plan phase and selected devices are filled in automatically.
+1906	The current planned task is filled in automatically; follow up in the issue list.
+1907	Choose an existing issue
+1908	Choose an issue
+1909	This issue stops further work on the current task
+1910	This work needs re-checking (not counted in current progress for now)
+1911	Back to new issue
+1912	Choose an existing issue
+1913	Voided
+1914	Closed issues cannot add blockers or review requirements
+1915	Link
+1916	Impact
+1917	Fill in issue
+1918	Save link
+1919	Linked work
+1920	The original task no longer exists; go back to the plan and check.
+1921	System software
+1922	Fill in network details
+1923	View record list
+1924	Fill in according to the actual network requirements
+1925	Link existing configuration
+1926	Add configuration endpoint
+1927	Rack construction has no network details. Existing configurations can still be viewed; task quantity and quality are recorded in the deployment tasks.
+1928	People decide on network setup and whether to record it. Choose specific devices first; devices the customer is responsible for without IP records do not count as missing data, and the requirement can be changed in the device details.
+1929	Configurations to link
+1930	Work content
+1931	Link work configuration
+1932	Save configuration link
+1933	View by device
+1934	All devices and systems
+1935	Device / system
+1936	NIC / access endpoint
+1937	NIC MAC
+1938	Fill-in status
+1939	Edit configuration
+1940	Per-device status
+1941	Device
+1942	Configuration
+1943	No network needed
+1944	Customer responsible · no record required
+1945	Requirement to be confirmed
+1946	{0} / {1} endpoints complete
+1947	Add network endpoint
+1948	A device can have several NICs or endpoints. An IP being filled in only means the configuration is recorded; the communication check still needs the engineer's confirmation.
+1949	Open shared configuration list
+1950	Hardware group
+1951	Ungrouped (optional)
+1952	Current software version
+1953	Not filled in
+1954	Current embedded version
+1955	Not checked
+1956	Main NIC MAC (register)
+1957	Network endpoints
+1958	Endpoint
+1959	Edit device details
+1960	View upgrade records
+1961	Linked items and handling
+1962	Impact:
+1963	Responsible party:
+1964	To be clarified
+1965	{0} devices affected · {1}{2}
+1966	No device specified
+1967	Single upgrade
+1968	When a device or service component is upgraded on its own, record the target, actual version and result.
+1969	Record single upgrade
+1970	Verification:
+1971	Confirmed complete
+1972	Not confirmed complete
+1973	Not linked yet
+1974	Shared folder
+1975	Shared file
+1976	Complete when passed
+1977	Due by today
+1978	Change the work items and target of hardware tasks in the task settings under Hardware Deployment
+1979	Execution has been recorded; the measurement method cannot be switched directly
+1980	Enter the task name
+1981	Actual start is after the finish date
+1982	Completed tasks need an actual finish date
+1983	The task has been removed or cancelled; history only
+1984	While progress is under review the original completion records are kept; confirm recovery from the issue details
+1985	Enter the nameplate model for robots
+1986	Choose a valid environment
+1987	{0} is invalid; choose a valid date and time
+1988	The time of occurrence cannot be after the current project business day
+1989	Resolution time
+1990	{0} cannot be after the current project business day
+1991	Enter a valid record date, no later than the current project business day
+1992	This material already has delivery quantities; the unit must match existing batches. Keep the original unit or correct it to match the history
+1993	The actual delivery date must be valid and not after the current business day; use the expected arrival for future dates.
+1994	This delivery batch already has quantities; the unit cannot be changed, nor linked to a material with a different unit. The original quantity and unit are kept
+1995	A project can have only one active project manager
+1996	Enter the milestone name and planned date
+1997	Enter a valid actual achieved date
+1998	Enter the document name
+1999	Document links must start with http:// or https://
+2000	Submitted
+2001	Received
+2002	Record the shared file link before submitting the document
+2003	Enter the test content
+2004	Maintain per-device details in Devices & Deployment
+2005	Choose a case-by-case test task
+2006	A test case cannot be planned after its task's planned finish date
+2007	Choose contract or extra materials
+2008	The original task no longer exists; choose the task again
+2009	The original daily plan no longer exists; close and reopen
+2010	The target date already has a daily plan; edit it or choose another date
+2011	The actual execution date cannot be in the future
+2012	The daily plan cannot be after the task's deadline
+2013	The task is already confirmed complete; check the original execution records first
+2014	Choose an active project member as the person who did the work
+2015	Single system upgrade
+2016	Single system verification must use a real system upgrade target in this project
+2017	First record that this environment's upgrade succeeded, or the actual rollback version
+2018	The verification environment or version does not match the upgrade record
+2019	The verification date cannot be before the linked upgrade date
+2020	The verification task or test case is not linked to this upgrade target
+2021	Choose the actual test result
+2022	Choose a valid execution environment
+2023	Complete this test case first:
+2024	The test case definition has changed; reopen it before executing
+2025	Only the latest passed round of this test case can be confirmed
+2026	This quantity exceeds the remaining target; at most {0} {1} can be recorded
+2027	The archive summary exceeds {0} characters; summarize by category
+2028	Unclosed quotes in CSV
+2029	First choose this project's parent phase
+2030	This is maintained by the PM; switch to the project manager demo role
+2031	Disabled; choose again
+2032	This fault category is disabled
+2033	Choose or enter a fault category
+2034	Enter the action for each test step, or remove empty steps
+2035	The hardware group is maintained by the PM
+2036	Construction scopes such as racks are not in the device register; maintain them in the deployment tasks
+2037	Defaults to the test task owner when not set separately.
+2038	Hardware groups (optional)
+2039	Used to categorize, filter and choose deployment scope; several groups allowed. It is not a fixed installation area and does not decide the task's plan phase.
+2040	No groups yet; save the device first, then the PM can create and assign groups.
+2041	Groups are adjusted by the PM.
+2042	Recorded in the project time zone {0}, to the minute.
+2043	Folder name
+2044	Attachment name
+2045	Shared folder link (paste the address bar link)
+2046	File link (shared location address)
+2047	{0} (optional)
+2048	The current version is maintained by upgrade results.
+2049	Fixed equipment installation
+2050	Reverted
+2051	Maintain it under Locations & assignments.
+2052	The category can be taken from the fault name, or chosen or typed yourself.
+2053	Choose or enter a fault category
+2054	Choose or enter this project's device type
+2055	IP address or last part
+2056	The project manager can add names in advance under "Settings → Project options".
+2057	Full address {0}
+2058	Shared prefix {0}. Enter the rest or the full address.
+2059	Enter a full address from {0} to {1}.
+2060	You can enter the original OA complaint number.
+2061	Enter access or Wi-Fi passwords through the controlled credential entry; normal lists and exports do not show passwords in plain text.
+2062	Fill in when received. Use the expected arrival for future dates.
+2063	Only fill in when NICs or access purposes need to be told apart; a device can have several IPs.
+2064	Fill in when using wireless; VLAN and SSID are separate settings — enter what is actually used on site.
+2065	Keep a single parent; phases and levels can be adjusted in the plan structure.
+2066	Choose or enter
+2067	Demo entry · related pages update after saving
+2068	This task progresses through specific test cases —
+2069	active test cases. Completed quantity and status update automatically with test results.
+2070	. After saving, this round's details can be reviewed from the issue details.
+2071	Address source
+2072	Enter IP, mask and gateway separately
+2073	The subnet is no longer available; choose again
+2074	Uses the mask {1} and gateway {2} of "{0}". Enter the device IP or its last part, then save.
+2075	Enter IP, mask and gateway. MAC, VLAN and wireless details as needed. Shared subnets can be set under "Hardware network details".
+2076	Wireless settings source
+2077	Wired or separate wireless networks can use separate settings as needed.
+2078	Use site Wi-Fi
+2079	(to set up)
+2080	Separate settings (incl. wired)
+2081	· password credential entry
+2082	Time of occurrence and discovery
+2083	Additional details and handling
+2084	Task links and progress impact (optional)
+2085	View and adjust linked tasks
+2086	Details
+2087	Other original fields
+2088	Data is saved in this browser only
+2089	Back to bulk import
+2090	To install
+2091	Deployment records
+2092	Servers
+2093	Individual attendance
+2094	Completion
+2095	Progress basis
+2096	Track
+2097	Data as of
+2098	Plan version
+2099	Exported at
+2100	Time range
+2101	Selected
+2102	Added levels
+2103	Standalone snapshot
+2104	Start not set
+2105	Print / save as PDF
+2106	Day
+2107	Week
+2108	Month
+2109	After changing dates, the Gantt bars update within the current timeline. Actual bars in progress run up to the data business day; an empty "actual finish" does not mean done.
+2110	The file is an export snapshot of the selected items. Changing dates in Excel is not written back to the App; dates outside the current timeline need a new export or a wider timeline.
+2111	Project plan snapshot
+2112	tasks
+2113	(incl. under review)
+2114	No active tasks
+2115	Completion date not confirmed
+2116	(untitled)
+2117	Paused
+2118	Delayed
+2119	Each cell
+2120	one day
+2121	one week
+2122	one month
+2123	marks the start day
+2124	The date columns are the full schedule
+2125	Choose "Save as PDF" in the print window; if colors do not show, turn on "Background graphics". Long task names may add pages.
+2126	Previewing the first {shown} items; the export includes all {total} items regardless of the preview length.
+2127	{selected} items + {context} parent levels
+2128	This file is a project plan snapshot; changes in the exported file are not written back to the App.
+2129	Data read as of App business day {asOf}; the export time is recorded separately and is not the same date.
+2130	Completion is a confirmed snapshot at export time and is not recalculated when plan dates are changed in the file.
+2131	The exported file does not apply the App's parent/child date links or dependency checks; make formal changes in the App and export again.
+2132	Summary progress counts confirmed completed tasks across all active tasks of the original project, not the exported subset, and never adds up different units.
+2133	Whole tasks in progress are not given an estimated percentage; quantity tasks use the confirmed quantity, and tasks under review are not counted as complete.
+2134	The {count} added parent levels only keep the name hierarchy, without dates, people or progress of unselected items.
+2135	Actual bars show recorded execution; in-progress actual bars run up to business day {asOf}, and the actual finish date stays empty.
+2136	{count} selected items are not fully within the time window; the items are kept and the Gantt bars only show the overlap.
+2137	Export language must be zh or en
+2138	m
+2139	{0} is not a valid date; check the project schedule first
+2140	Project plan data is not available
+2141	Plan item ID missing or duplicated
+2142	A plan item's parent does not exist
+2143	The plan has a parent/child loop
+2144	Use an explicit list of selected items
+2145	A selected item does not exist or is disabled; check the export scope again
+2146	The selected item does not exist or is disabled
+2147	Choose a daily, weekly or monthly timeline
+2148	The timeline allows at most 120 columns; narrow the time range or export by week or month
+2149	The confirmed quantity exceeds the active target; check the execution records first
+2150	Selected tasks
+2151	Completed quantity of "{0}" is not available: {1}
+2152	Export names must map item IDs to names
+2153	First choose the plan items to export
+2154	Planned start of "{0}"
+2155	Planned finish of "{0}"
+2156	"{0}" has no planned finish date; check the schedule first
+2157	Planned dates of "{0}" are reversed
+2158	Actual start of "{0}"
+2159	Actual finish of "{0}"

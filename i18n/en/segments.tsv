@@ -1,0 +1,53 @@
+机器人项目实施开始	Robot project kickoff
+软件安装调试	Software installation & commissioning
+RCS-2000安装部署	RCS-2000 installation & deployment
+RCS-2000部署	RCS-2000 Deployment
+iWMS 安装部署	iWMS installation & deployment
+iWMS部署	iWMS Deployment
+集群安装	Cluster installation
+核心服务安装	Core service installation
+产品包安装	Product package installation
+RCS产品包安装	RCS product package installation
+iWms产品包安装	iWMS product package installation
+服务器检查	Server check
+操作系统安装（客户）	OS installation (customer)
+软件系统基础功能配置	Basic software configuration
+系统初始化	System initialization
+基础业务配置	Base business configuration
+基础设施与设备安装	Infrastructure & equipment installation
+客户设施	Customer facilities
+设备到场安装	Equipment arrival & installation
+地图构建	Map build
+二维码地图构建	QR code map build
+硬件调试	Hardware commissioning
+机器人调试	Robot commissioning
+机器人开箱测试	Robot unboxing test
+机器人入网及配置	Robot network setup & configuration
+外设配置	Peripheral configuration
+安全系统	Safety system
+桌面工作站	Desktop workstation
+播种位	Put wall slot
+硬件压测	Hardware stress test
+通道	Aisle
+可选	optional
+区域	Area
+任务类型	Task Types
+产品包上传	Product Package Upload
+集群包上传（dre）	Cluster Package Upload (dre)
+核心包部署配置	Core Package Deployment Configuration
+rcs-nginx配置	rcs-nginx Configuration
+rcms配置	rcms Configuration
+rams配置	rams Configuration
+pipelinedb配置	pipelinedb Configuration
+datameta 配置	datameta Configuration
+datameta-nginx配置	datameta-nginx Configuration
+许可激活	License Activation
+扩展服务部署	Extension Service Deployment
+集群包解压安装	Cluster Package Unpack & Install
+ip 配置	IP Configuration
+磁盘分配	Disk Allocation
+组件账户密码配置	Component Account & Password Setup
+核心服务包上传	Core Service Package Upload
+wms组件配置安装	wms Component Configuration & Installation
+单体测试	Unit Test
+DataView	DataView

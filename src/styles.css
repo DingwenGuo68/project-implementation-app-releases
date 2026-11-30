@@ -2759,3 +2759,12 @@ td button.cell-link {
 .update-bar-track { height: 6px; border-radius: 999px; background: #e3ecf8; overflow: hidden; }
 .update-bar-track i { display: block; height: 100%; background: #2f6fc0; transition: width .2s; }
 .update-hint { margin: 0; font-size: 12px; color: var(--muted); }
+
+/* Interface language switch (top bar). */
+.lang-switch { border: 1px solid var(--border); background: #fff; color: var(--muted); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.lang-switch:hover { color: var(--ink); border-color: #cfd4dc; }
+
+/* App version under the role in the sidebar. */
+.user small.app-version { margin-top: 2px; font-size: 11px; color: #9aa3b2; }
+/* English names break between words, not inside them. */
+html[lang="en"] .project-switch span, html[lang="en"] .project-menu-item span { word-break: normal; overflow-wrap: anywhere; }

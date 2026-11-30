@@ -1,0 +1,350 @@
+700	Record date
+701	Back to today
+702	Date missing (
+703	Back to daily summary
+704	The details below are
+705	currently recorded entries; the summary saved at archive time can be expanded.
+706	Work records at archive time ·
+707	· revision
+708	This archived revision did not save the completed task details.
+709	references
+710	Archived day's work · deployment {0} {1} · issues {2} · verifications {3}
+711	This archived revision did not record the day's references
+712	. The above are read-only records saved at archive time.
+713	Progress vs. plan
+714	Completed that day and cumulative progress at archive time
+715	Switch between task progress (with delays), project phases and the day's completed work
+716	View work details
+717	Set daily plan
+718	Figures from the archive snapshot · plan version
+719	· calendar version
+720	Older archives did not save task names and scopes separately. Task numbers are shown where names are missing.
+721	Revise today's report
+722	{0} · {1} · saves the plan comparison, issue progress, rectification, blockers and next work
+723	Enter a note for this archive or revision
+724	The project business day has changed. Close and check the archive date again.
+725	Archived report figures
+726	Confirm archive
+727	Not recorded
+728	{0}
+729	Changes and impact today
+730	Date not recorded
+731	· whole project
+732	Archived figures
+733	Statistics
+734	, not filtered by the issue distribution scope.
+735	Issue changes today
+736	Opened and closed today
+737	Opened
+738	Closed
+739	Opened counts by reporting date; closed counts by closing date.
+740	Open issues and overdue split
+741	Unresolved at the time of counting
+742	Overdue
+743	Not overdue
+744	Unresolved excludes resolved, closed and voided issues; "not closed" in the distribution includes resolved but not yet closed.
+745	Affected phases
+746	Issues and blockers to follow up
+747	Some phases have no recorded blocker count; only recorded ones are shown below.
+748	Blocked leaf tasks directly linked; each task counts once.
+749	Past phase {0}
+750	Untitled phase
+751	Blocked
+752	Affected phases pages
+753	page · of
+754	phases
+755	Previous
+756	Next
+757	This revision recorded no affected phases.
+758	No directly linked blocked leaf tasks among the recorded phases
+759	No directly linked blocked leaf tasks
+760	Issue follow-up and distribution
+761	Issue progress and blockers
+762	First the blockers still open and who owns the next step, then the issue updates recorded today.
+763	See today's issue changes, unresolved issues and the impact on project phases.
+764	That business day
+765	Issue distribution at {0} archive time; details show the selected issues' current records.
+766	Summarizes open issues and issues with activity today; open details to follow up.
+767	issues
+768	View all details
+769	Issue chart view
+770	Blockers and today's progress
+771	Issue distribution
+772	This archive did not save an issue distribution; switch to view the saved changes and impact.
+773	Issue scope
+774	Distribution dimension
+775	Not closed
+776	Active today
+777	Owner to assign
+778	Issues by {0}
+779	distribution
+780	Share of the
+781	issues in the current scope; each issue counts once.
+782	View {0} details, {1} issues, {2} of total
+783
+784	View details: {0} · {1}, {2} issues
+785	View details
+786	Issue distribution pages
+787	groups
+788	No issues in the current scope.
+789	{0} {1}, view details
+790	Key figures today
+791	Today's target
+792	No daily target
+793	{0}% on target
+794	Counted after setting the "Daily plan"
+795	All daily targets
+796	Today's targets
+797	Missed
+798	Tasks that missed today's target
+799	Cumulative progress
+800	{0} due by today, {1} completed
+801	Complete
+802	% (of what is due by today)
+803	Due
+804	Due by today
+805	Completed
+806	Completed tasks
+807	Overdue
+808	Behind schedule
+809	Quantity tasks behind schedule
+810	unresolved
+811	Opened today
+812	Closed today
+813	Overdue
+814	Unresolved
+815	Unresolved issues
+816	Issues opened today
+817	Overdue unresolved issues
+818	Blockers
+819	tasks affected
+820	{0} blocked, {1} under review
+821	{0} blocking issues had no progress today
+822	All blocking issues had progress recorded today
+823	No blocked or under-review tasks among the recorded links
+824	Blocked tasks
+825	Under review
+826	Tasks with progress under review
+827	No progress today
+828	Blocking issues with no progress today
+829	{0} {1}
+830	Next work
+831	Upcoming work by task type; each task counts once.
+832	This revision did not archive the next work.
+833	No tasks to follow up, later daily plans or tasks starting in the next 7 days.
+834	Next work legend
+835	Next work by task type
+836	Task type
+837	Tasks
+838	{0}, {1} tasks; {2}
+839	View {0} plan
+840	View plan
+841	Next work task type pages
+842	page ·
+843	task types
+844	Previous task types
+845	Next task types
+846	"View plan" opens these tasks' current records.
+847	The above is the plan at {0} archive time. {1}
+848	"Follow up first" includes today's missed targets, overdue tasks and tasks under review; "Starting soon" shows the next 7 days.
+849	{0} previous page
+850	{0} next page
+851	This archive did not save a summary of this part.
+852	Statistics for this part are not available.
+853	{0}, {1}, view details
+854	Yesterday
+855	No archive yet, so no change from yesterday is shown.
+856	Compared with yesterday
+857	(revision
+858	archive)
+859	, cumulative figures changed as follows.
+860	. The plan or working calendar changed, so only the figures are listed, without changes.
+861	. Version information is incomplete, so only the figures are listed, without changes.
+862	Yesterday
+863	→ Today
+864	Today's summary
+865	{0} daily targets today: {1} met, {2} missed
+866	No daily targets to count today
+867	Today's records cover progress on {0} issues
+868	No issue progress recorded today
+869	{0} tasks are blocked or under review
+870	· at archive time
+871	· currently recorded
+872	Met / planned today
+873	{0} on target
+874	Counted after daily targets are recorded
+875	Issues progressed today
+876	Issues counted once per progress record today
+877	Rectification done / in scope
+878	Setup to check
+879	Not set up
+880	{0} original selections kept for review
+881	{0} rectification sets · tasks counted once
+882	Choose the rectification scope from the master plan
+883	Rectification scope
+884	Tasks affected by blockers
+885	{0}
+886	{0} blocked · {1} under review, overlaps counted once
+887	Tasks affected by blockers
+888	Shortfall and catch-up plan
+889	Tasks that missed today's target, with reasons and next steps in one place.
+890	Today's target shortfall
+891	View all
+892	and {0} more issues
+893	Linked blockers: {0}{1}
+894	Plan
+895	Actual (net)
+896	Short by
+897	Plan {0}, actual {1}
+898	No actual work recorded today.
+899	Complete {0} per later daily plans
+900	Later daily plan targets to check
+901	Reason for shortfall
+902	Next action
+903	To assign
+904	Action owner
+905	Follow-up date
+906	Planned date
+907	Later daily target
+908	To record:
+909	Issues linked to {0}
+910	linked issues
+911	All recorded daily targets were met.
+912	No shortfall to compare; check the actual records or daily targets.
+913	Shortfalls and plans keep their archived values; "View task" opens the current record.
+914	{0}, {1} {2}, view task
+915	Progress per item
+916	Each item against its own target
+917	Ratio not recorded
+918	Recorded ratio
+919	· above target
+920	Quantity to check
+921	Recorded quantity
+922	· under review
+923	, under review
+924	, bar shown up to 100%
+925	(bar shown up to 100%)
+926	Recorded
+927	Net correction today
+928	Net completed today
+929	No quantity recorded today
+930	· daily target {0}
+931	· no daily target
+932	Rectification progress
+933	As of
+934	: tasks due vs. tasks completed.
+935	Adjust rectification scope
+936	Choose rectification tasks
+937	The rectification setup has
+938	items to check:
+939	; check the rest in the rectification scope.
+940	No rectification sets were set up at archive time.
+941	No rectification sets yet. Choose existing executable tasks and group them into sets to see rectification progress and blockers here.
+942	The current rectification setup has no tasks to count; check the rectification scope.
+943	Planned to be complete
+944	Actually completed
+945	Same scale: 0–
+946	tasks ·
+947	{0} · planned to be complete
+948	{0} · actually completed
+949	{0} · blocked tasks
+950	{0} · tasks under review
+951	Rectification set · {0}
+952	Rectification set pages
+953	Completion is the share of each set's tasks. Blocked and under-review tasks are shown from linked records and may overlap.
+954	"View tasks" opens these tasks' current records.
+955	Update progress
+956	Start work
+957	Record resolution
+958	Record closure
+959	Record reopening
+960	Status not recorded
+961	Outcome
+962	No outcome recorded
+963	No next action recorded
+964	Not recorded
+965	Expected release
+966	Release condition
+967	No release condition recorded
+968	Basis
+969	No basis recorded
+970	Issue progress and blockers today
+971	Current blockers (not released)
+972	Active blockers and progress under review are listed every day until released, whenever they were recorded. Those with no progress today come first.
+973	{0} progress recorded
+974	{0} no progress recorded; needs follow-up
+975	Owner
+976	Affected tasks
+977	Link note:
+978	Impact details to add
+979	{0} · affected tasks
+980	Blocker
+981	Progress under review
+982	Current blockers pages
+983	No blocked or under-review tasks among the recorded links.
+984	Issue progress today
+985	Counts only actions recorded today (progress updates, status changes) to show whether anyone worked on issues today; 0 means nothing was recorded today.
+986	Progress recorded today
+987	By recorded actions and status changes
+988	Issues progressed today
+989	Progress today · {0}
+990	Progress today {0} {1}, view issue details
+991	Progress updates count by their date; status changes by the business day recorded. Each issue counts once per category and may appear in several.
+992	"Details" opens these issues' current records.
+993	Other issues progressed today
+994	View all progress
+995	· latest update {0}
+996	Status recorded:
+997	All issues progressed today are in the current blockers above.
+998	No issue progress recorded today.
+999	Not scheduled
+1000	Unknown
+1001	{0} {1}: plan {2}, actual {3}
+1002	Planned vs. actual completion
+1003	Planned vs. actual today
+1004	Daily targets vs. net actual by task type at archive time
+1005	Daily targets vs. net actual by task type
+1006	This archive did not save today's plan and actual details; the original summary figures are kept.
+1007	No quantity daily plans or actual work for this day. Set daily targets in "Daily plan", then record actuals from the task.
+1008	Choose task type
+1009	Unit
+1010	Choose unit
+1011	Not labeled
+1012	Unit:
+1013	· same unit, same scale
+1014	Planned vs. actual bar chart; scroll sideways if needed
+1015	{0}, plan vs. actual in {1}. {2}
+1016	To do
+1017	Task
+1018	Actual
+1019	To confirm
+1020	{0}% achieved
+1021	This past archive did not record task types; shown by original unit.
+1022	Tasks of the same type are compared in their own units.
+1023	Negative numbers are net reversals or corrections that day; tasks without a daily target keep their actuals.
+1024	Previous group
+1025	Next group
+1026	Swipe the chart sideways to see this group's tasks
+1027	{0} plan and net completion today
+1028	Today's plan
+1029	Net correction
+1030	Quantity
+1031	Testing & test cases
+1032	Completion details
+1033	Daily plan & execution
+1034	Today
+1035	Tomorrow
+1036	Task plan vs. actual
+1037	Each task in its own unit; net completion today includes reversals and corrections.
+1038	Today's plan achievement
+1039	Share of tasks that met their daily target
+1040	Countable daily targets
+1041	Met
+1042	Missed
+1043	Actuals without a daily target
+1044	The selected date is not yet due.
+1045	Based on executable tasks with valid data and a daily target above 0; past and to-check records are shown separately below.
+1046	No daily targets to count yet; see past and to-check records in the details below.
+1047	Past records
+1048	Past task records
+1049	Achievement today

@@ -18,13 +18,13 @@ export function UpdateNotice() {
 
   useEffect(() => {
     let live = true;
-    const run = () => checkForUpdate().then(found => {
+    const run = startup => checkForUpdate({ startup }).then(found => {
       if (!live) return;
       setRelease(found);
       if (found && shown.current !== found.version + !!found.installer) { shown.current = found.version + !!found.installer; setBanner(true); }
     });
-    const first = setTimeout(run, 2500);
-    const timer = setInterval(run, 3600000);
+    const first = setTimeout(() => run(true), 2500);
+    const timer = setInterval(() => run(false), 3600000);
     return () => { live = false; clearTimeout(first); clearInterval(timer); };
   }, []);
   useEffect(() => {

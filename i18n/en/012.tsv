@@ -1,0 +1,380 @@
+4386	Improvement suggestion
+4387	Request or item name
+4388	Request details and progress
+4389	Urgency
+4390	Raised at
+4391	R&D contact
+4392	New request?
+4393	Change request filed?
+4394	Final customer confirmation by email?
+4395	Package released?
+4396	Package released at
+4397	Customization order number
+4398	Tested (test environment)?
+4399	Tested (production)?
+4400	Customer feedback & improvement progress
+4401	Improved solution
+4402	Raised by
+4403	17 Risk register
+4404	Risk description
+4405	Response
+4406	Identified on
+4407	Resolved on
+4408	Handling status
+4409	Key follow-up?
+4410	18 Documents & attachments
+4411	Document record type
+4412	Attachment
+4413	File name
+4414	File or controlled viewing link
+4415	Provided by
+4416	Version date
+4417	Progress
+4418	Document available?
+4419	Translation requirement / translated name
+4420	Submission date
+4421	Receipt confirmation date
+4422	Attachment type
+4423	Attachment checksum
+4424	Content description
+4425	Link confirmation status
+4426	Original tick mark
+4427	19 Customer training
+4428	Training content
+4429	Trainer (HIK)
+4430	Participants
+4431	Training time
+4432	Sign-up sheet link
+4433	20 Staffing plan
+4434	Work content
+4435	Arrival date
+4436	Departure date
+4437	Total duration note
+4438	Original staff group
+4439	21 Daily staffing & attendance
+4440	Staff record type
+4441	Group headcount
+4442	Name or group
+4443	Staff category
+4444	Today's plan
+4445	Actual attendance
+4446	Tomorrow's plan
+4447	Staffing plan ID
+4448	Daily report snapshot ID
+4449	22 Weekly resource plan
+4450	Staffing need
+4451	Staff
+4452	23 Daily report snapshots
+4453	Report date
+4454	Report revision
+4455	Data cut-off time
+4456	Archive status
+4457	Generating
+4458	Voided
+4459	Regular tasks completed that day
+4460	Regular tasks completed early that day
+4461	Issues opened that day
+4462	Issues closed that day
+4463	Currently overdue unresolved
+4464	Affected tasks
+4465	Affected milestones
+4466	Revision reason
+4467	Baseline ID
+4468	Daily report figures snapshot JSON
+4469	Archive operation ID
+4470	Counting rules version
+4471	Previous report ID
+4472	24 Daily work & coordination
+4473	Report detail type
+4474	Deployment log
+4475	Work details
+4476	Coordination items
+4477	Daily deployment record
+4478	Deployment staff
+4479	Done today
+4480	Assessment
+4481	Next day's plan
+4482	25 Import history & traceability
+4483	Source sheet
+4484	Original record location
+4485	Current item type
+4486	Current item ID
+4487	Mapping status
+4488	Check note
+4489	Original fields and values JSON
+4490	26 Working calendar
+4491	Exception note
+4492	Calendar exception ID
+4493	27 Plan baselines
+4494	Baseline version ID
+4495	Created at
+4496	Item ID
+4497	Name snapshot
+4498	Parent snapshot
+4499	Start snapshot
+4500	Finish snapshot
+4501	Quantity snapshot
+4502	Planned item snapshot JSON
+4503	Baseline note
+4504	Baseline row ID
+4505	Baseline record type
+4506	Version summary
+4507	Item snapshot
+4508	Item segment
+4509	Baseline publish status
+4510	Building
+4511	Available
+4512	Save operation ID
+4513	28 Save & change log
+4514	Log record type
+4515	Save operation
+4516	Operation details
+4517	Field change
+4518	Start time
+4519	Save status
+4520	Conflict
+4521	Result unknown
+4522	Partly succeeded
+4523	Records involved
+4524	Request ID
+4525	Reviewed at
+4526	Recorded at
+4527	Business time
+4528	Event type
+4529	Create
+4530	Revert completion
+4531	Reopen
+4532	Reschedule
+4533	Archive
+4534	Configuration change
+4535	Import
+4536	Changed fields
+4537	New value
+4538	Operator ID
+4539	Log row ID
+4540	Event dedupe key
+4541	Operation payload JSON
+4542	Payload format version
+4543	Sequence within operation
+4544	29 Task parameters & extensions
+4545	Field value
+4546	Display name
+4547	Extension field ID
+4548	Work record type
+4549	30 Project data requirements
+4550	Information item
+4551	Requirement
+4552	Original sheet reviewer (reference)
+4553	Handled in the App by
+4554	Server 1
+4555	Server 2
+4556	Server 3
+4557	RCS login VIP
+4558	RAMS alarm management service
+4559	ROMS service external IP
+4560	RCS1 component external IP
+4561	Main database
+4562	Database login VIP
+4563	Postgres database
+4564	EMQX console
+4565	Operations portal
+4566	Business portal
+4567	Original project information workbook: 01 - Project plan
+4568	Curated XMind deployment task grouping (2026-09-24)
+4569	Integration categories and plan-defined tasks confirmed by the user
+4570	Full reference set that the PM trims per project; includes the new suggestions under 7.9, RCS/WMS software deployment, and the "category / task" grouping from original task titles. Slashes that are part of a name (light on/off, racks/fences) are kept; mind-map levels not expressed in the original titles are not added, and specific test cases from unfinished mind-map branches are not included.
+4571	Contract Signing
+4572	Scope Definition
+4573	00 - Stakeholder register (PM)
+4574	Hardware Design Review & Sign-off
+4575	API Detail & Functional Requirements Workshop
+4576	000 - Project information summary
+4577	Design Freeze & Technical Specification Sign-off
+4578	HIK Internal System Testing
+4579	AGV & Project Material Production (China)
+4580	Rack/Fence Production (Europe)
+4581	Shipping & Customs Clearance from China (Batch 1)
+4582	03 - Material delivery records
+4583	Shipping & Customs Clearance from China (Batch 2)
+4584	Safety Solution Material Air Freight
+4585	Rack Delivery (Europe)
+4586	Fence Delivery (Europe)
+4587	Floor Survey
+4588	Floor Readiness & Report
+4589	Network Installation
+4590	Electrical Installation
+4591	Floor Code Installation
+4592	02 - Deployment issue tracker
+4593	Safety Solution Hardware Installation
+4594	06 - Detailed hardware deployment records
+4595	07 - Upgrade records
+4596	Q1P Deployment
+4597	04 - Device IP summary
+4598	Mapping
+4599	UAT & API Testing
+4600	05 - New request log
+4601	Safety Solution Integration
+4602	All Workstation PLCs Ready
+4603	08 - Detailed system test plan
+4604	09 - Post-go-live issue log
+4605	Preliminary Acceptance
+4606	10 - As-built documents for the customer
+4607	Training
+4608	11 - Customer training records
+4609	Final Production Acceptance
+4610	Peripheral Installation & Unit Configuration
+4611	RCS-2000 Installation & Deployment
+4612	Robot project kickoff / Software installation & commissioning / RCS-2000 installation & deployment
+4613	iWMS Installation & Deployment
+4614	Robot project kickoff / Software installation & commissioning / iWMS installation & deployment
+4615	Service Configuration
+4616	XMind mind map saved 2026-09-24
+4617	Robot project kickoff / Software installation & commissioning / Basic software configuration / RCS / Platform base configuration / Service configuration
+4618	Platform Base Configuration
+4619	Robot project kickoff / Software installation & commissioning / Basic software configuration / RCS / Platform base configuration
+4620	General Configuration
+4621	Robot project kickoff / Software installation & commissioning / Basic software configuration / RCS / Base business configuration / General configuration
+4622	Tote Robot Standard Features Setup
+4623	Robot project kickoff / Software installation & commissioning / Basic software configuration / RCS / Base business configuration / Tote robot standard features
+4624	RCS Configuration
+4625	Robot project kickoff / Software installation & commissioning / Basic software configuration / iWMS+RCS / System initialization / RCS configuration
+4626	WMS Configuration
+4627	Robot project kickoff / Software installation & commissioning / Basic software configuration / iWMS+RCS / System initialization / WMS configuration
+4628	WMS Base Configuration
+4629	Robot project kickoff / Software installation & commissioning / Basic software configuration / iWMS+RCS / Base configuration / WMS base configuration
+4630	System Administration
+4631	Robot project kickoff / Software installation & commissioning / Basic software configuration / iWMS+RCS / Base configuration / WMS base configuration / System administration
+4632	Menu Management
+4633	Robot project kickoff / Software installation & commissioning / Basic software configuration / iWMS+RCS / Base configuration / WMS base configuration / System administration / Menu management
+4634	Base Configuration
+4635	Robot project kickoff / Software installation & commissioning / Basic software configuration / iWMS+RCS / Base configuration / WMS base configuration / Base configuration
+4636	Business Scenario Configuration
+4637	Robot project kickoff / Software installation & commissioning / Basic software configuration / iWMS+RCS / Business scenario configuration
+4638	Topology Map Build
+4639	Robot project kickoff / Software installation & commissioning / Basic software configuration / RCS / Topology map build
+4640	Map Editing
+4641	Robot project kickoff / Software installation & commissioning / Basic software configuration / RCS / Topology map build / Map editing
+4642	Map Configuration
+4643	Robot project kickoff / Software installation & commissioning / Basic software configuration / RCS / Platform base configuration / Map configuration
+4644	Power Supply
+4645	Robot project kickoff / Infrastructure & equipment installation / Customer facilities / Power supply
+4646	Site Power Works
+4647	PM selects per project scope; items not instantiated do not count toward project progress
+4648	Network Infrastructure
+4649	Robot project kickoff / Infrastructure & equipment installation / Customer facilities / Network infrastructure
+4650	Site Network Works
+4651	Site Clearance
+4652	Robot project kickoff / Infrastructure & equipment installation / Customer facilities / Site clearance
+4653	Site ready; linked to the 6.1 survey and 6.3 remediation
+4654	Rack Installation & Labeling
+4655	Robot project kickoff / Infrastructure & equipment installation / Equipment arrival & installation / Rack installation & labeling
+4656	Rack Installation & Labeling
+4657	Floor Marking
+4658	Robot project kickoff / Infrastructure & equipment installation / Equipment arrival & installation / Map build / QR code map / Floor marking
+4659	QR Floor Code Installation
+4660	For floor-code navigation; chosen separately from SLAM
+4661	Floor Code Placement
+4662	Robot project kickoff / Infrastructure & equipment installation / Equipment arrival & installation / Map build / QR code map / Floor code placement
+4663	L-SLAM Map Build
+4664	Robot project kickoff / Infrastructure & equipment installation / Equipment arrival & installation / Map build / L-SLAM map build
+4665	Enable SLAM mapping according to the actual navigation method
+4666	Only for SLAM navigation; floor-code robots are not required to scan maps
+4667	V-SLAM Map Build
+4668	Robot project kickoff / Infrastructure & equipment installation / Equipment arrival & installation / Map build / V-SLAM map build
+4669	Charger Installation
+4670	Robot project kickoff / Infrastructure & equipment installation / Equipment arrival & installation / Charger
+4671	The original 39 items did not cover this peripheral accurately; suggested as a new work package, still under main phase 7
+4672	Conveyor Installation
+4673	Robot project kickoff / Infrastructure & equipment installation / Equipment arrival & installation / Conveyor
+4674	Put Wall Installation
+4675	Put Wall
+4676	Robot project kickoff / Infrastructure & equipment installation / Equipment arrival & installation / Put wall
+4677	Manual Workstation Installation
+4678	Robot project kickoff / Infrastructure & equipment installation / Equipment arrival & installation / Manual workstation
+4679	Comb Workstation Installation
+4680	Comb Workstation
+4681	Robot project kickoff / Infrastructure & equipment installation / Equipment arrival & installation / Comb workstation
+4682	Safety Door System Installation
+4683	Safety Door System
+4684	Robot project kickoff / Infrastructure & equipment installation / Equipment arrival & installation / Safety door system
+4685	Safety Equipment Hardware Installation
+4686	Visual Inspection
+4687	Robot project kickoff / Hardware commissioning / Robot commissioning / Robot unboxing test / Visual inspection
+4688	Robot deployment; STU-specific work can go under 7.5 instead — each instance has one parent only
+4689	Instantiate by model / vehicle number / batch; 7.6 can be renamed, STU work goes under 7.5
+4690	Sensor Check
+4691	Robot project kickoff / Hardware commissioning / Robot commissioning / Robot unboxing test / Sensor check
+4692	Actuator Check
+4693	Robot project kickoff / Hardware commissioning / Robot commissioning / Robot unboxing test / Actuator check
+4694	Robot Network Onboarding
+4695	Robot project kickoff / Hardware commissioning / Robot commissioning / Robot network setup & configuration / Robot network onboarding
+4696	Robot Base Configuration Check
+4697	Robot project kickoff / Hardware commissioning / Robot commissioning / Robot network setup & configuration / Robot base configuration check
+4698	PLC Software Flashing
+4699	Robot project kickoff / Hardware commissioning / Peripheral configuration / Safety system / PLC software flashing
+4700	Hardware flashing, unit configuration and checks; passing system integration is recorded separately under 8.4
+4701	Light Curtain Firmware Flashing
+4702	Robot project kickoff / Hardware commissioning / Peripheral configuration / Safety system / Light curtain firmware flashing
+4703	Other Sensor Tuning
+4704	Robot project kickoff / Hardware commissioning / Peripheral configuration / Safety system / Other sensor tuning
+4705	Robot project kickoff / Hardware commissioning / Peripheral configuration / Safety system / Unit test
+4706	Conveyor Unit Configuration
+4707	Robot project kickoff / Hardware commissioning / Peripheral configuration / Conveyor
+4708	Peripheral unit configuration; joint testing goes under 8.5/8.6 — installed does not mean integrated
+4709	Comb Workstation Sensor Tuning
+4710	Sensor Tuning
+4711	Robot project kickoff / Hardware commissioning / Peripheral configuration / Comb workstation / Sensor tuning
+4712	Light Curtain Program Flashing
+4713	Robot project kickoff / Hardware commissioning / Peripheral configuration / Desktop workstation / Light curtain program flashing
+4714	Desktop Workstation Sensor Tuning
+4715	Robot project kickoff / Hardware commissioning / Peripheral configuration / Desktop workstation / Sensor tuning
+4716	Put Wall Slot IP Configuration
+4717	IP Configuration
+4718	Robot project kickoff / Hardware commissioning / Peripheral configuration / Put wall slot / IP configuration
+4719	Put Wall Slot Numbering
+4720	Robot project kickoff / Hardware commissioning / Peripheral configuration / Put wall slot / Slot numbering
+4721	Light On/Off Stress Test
+4722	Robot project kickoff / Hardware commissioning / Peripheral configuration / Put wall slot / Hardware stress test / Light on/off stress test
+4723	Charger Configuration
+4724	Robot project kickoff / Hardware commissioning / Peripheral configuration / Charger configuration
+4725	OS Version Check
+4726	Robot project kickoff / Software installation & commissioning / Server check / OS installation (customer) / OS version check
+4727	Software deployment, platform base configuration and business feature setup; not the same as completed system integration
+4728	Server Configuration Check
+4729	Robot project kickoff / Software installation & commissioning / Server check / OS installation (customer) / Server configuration check
+4730	Cluster Package Upload (dre)
+4731	RCS-2000 Deployment / Cluster Package Upload (dre)
+4732	Robot project kickoff / Software installation & commissioning / RCS-2000 installation & deployment / Cluster installation / Cluster package upload (dre)
+4733	Choose per deployment architecture and environment; a shared component is instantiated only once
+4734	Cluster Unpack & Install
+4735	RCS-2000 Deployment / Cluster Unpack & Install
+4736	Robot project kickoff / Software installation & commissioning / RCS-2000 installation & deployment / Cluster installation / Cluster unpack & install
+4737	RCS-2000 Deployment / IP Configuration
+4738	Robot project kickoff / Software installation & commissioning / RCS-2000 installation & deployment / Cluster installation / IP configuration
+4739	Account & Password Setup
+4740	RCS-2000 Deployment / Account & Password Setup
+4741	Robot project kickoff / Software installation & commissioning / RCS-2000 installation & deployment / Cluster installation / Account & password setup
+4742	Core Package Upload
+4743	RCS-2000 Deployment / Core Package Upload
+4744	Robot project kickoff / Software installation & commissioning / RCS-2000 installation & deployment / Core service installation / Core package upload
+4745	Core Package Deployment Configuration
+4746	RCS-2000 Deployment / Core Package Deployment Configuration
+4747	Robot project kickoff / Software installation & commissioning / RCS-2000 installation & deployment / Core service installation / Core package deployment configuration
+4748	Product Package Upload
+4749	RCS-2000 Deployment / Product Package Upload
+4750	Robot project kickoff / Software installation & commissioning / RCS-2000 installation & deployment / Product package installation / Product package upload
+4751	wcs1 Component Configuration
+4752	RCS-2000 Deployment / wcs1 Component Configuration
+4753	Robot project kickoff / Software installation & commissioning / RCS-2000 installation & deployment / Product package installation / wcs1 component configuration
+4754	wcs-nginx Configuration
+4755	RCS-2000 Deployment / wcs-nginx Configuration
+4756	Robot project kickoff / Software installation & commissioning / RCS-2000 installation & deployment / Product package installation / wcs-nginx configuration
+4757	rtas Configuration
+4758	RCS-2000 Deployment / rtas Configuration
+4759	Robot project kickoff / Software installation & commissioning / RCS-2000 installation & deployment / Product package installation / rtas configuration
+4760	roms Configuration
+4761	RCS-2000 Deployment / roms Configuration
+4762	Robot project kickoff / Software installation & commissioning / RCS-2000 installation & deployment / Product package installation / roms configuration
+4763	rcs1 Configuration
+4764	RCS-2000 Deployment / rcs1 Configuration
+4765	Robot project kickoff / Software installation & commissioning / RCS-2000 installation & deployment / Product package installation / rcs1 configuration

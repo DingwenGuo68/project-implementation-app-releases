@@ -34,3 +34,24 @@ test('release notes are shown as plain text', async () => {
   const { notesPreview } = await import('../src/update-check.mjs');
   assert.equal(notesPreview('## 项目实施App 0.4.72\r\n\r\n**安装：** 双击 `a.exe`\n- 修复'), '项目实施App 0.4.72\n安装： 双击 a.exe\n- 修复');
 });
+
+test('a check at startup asks GitHub even right after an earlier check, sending the ETag', async () => {
+  const store = new Map();
+  globalThis.window = { localStorage: { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, String(v)) } };
+  try {
+    const seen = [];
+    const respond = (status, body, etag) => async (url, { headers }) => {
+      seen.push(headers['If-None-Match'] || null);
+      return { status, ok: status < 300, headers: { get: () => etag }, json: async () => body };
+    };
+    // First check: 0.4.73 is the latest, nothing newer.
+    assert.equal(await checkForUpdate({ startup: true, current: '0.4.73', fetcher: respond(200, release('v0.4.73'), 'E1') }), null);
+    // Minutes later 0.4.74 is published; the next start sees it at once.
+    const found = await checkForUpdate({ startup: true, current: '0.4.73', fetcher: respond(200, release('v0.4.74'), 'E2') });
+    assert.equal(found.version, '0.4.74');
+    // Unchanged: GitHub answers 304 and the stored answer is reused.
+    const again = await checkForUpdate({ startup: true, current: '0.4.73', fetcher: respond(304, null, 'E2') });
+    assert.equal(again.version, '0.4.74');
+    assert.deepEqual(seen, [null, 'E1', 'E2']);
+  } finally { delete globalThis.window; }
+});

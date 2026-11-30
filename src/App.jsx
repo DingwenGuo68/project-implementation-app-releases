@@ -21,6 +21,8 @@ import { useApp } from "./store.jsx";
 import { ProjectSwitcher } from "./ProjectSwitcher.jsx";
 import { CloudBadge } from "./CloudBadge.jsx";
 import { UpdateNotice } from "./UpdateNotice.jsx";
+import { APP_VERSION } from "./cloud-workbook.mjs";
+import { currentLanguage, setLanguage } from "./i18n.mjs";
 import { Overview } from "./Overview.jsx";
 import { Plan } from "./Plan.jsx";
 import { CatalogPage } from "./CatalogPages.jsx";
@@ -140,6 +142,7 @@ export function App() {
                 {role}
               </strong>
               <small>本地角色演示</small>
+              <small className="app-version">版本 {APP_VERSION}</small>
             </div>
           </div>
         </div>
@@ -200,6 +203,7 @@ export function App() {
             {mode === "正常保存" ? data.workspace_kind==='demo'?"演示数据 · 本地保存":"项目数据 · 仅本地保存" : mode}
           </span>
           <UpdateNotice />
+          <button type="button" className="lang-switch" data-no-i18n title={currentLanguage() === "en" ? "切换到中文" : "Switch to English"} onClick={() => setLanguage(currentLanguage() === "en" ? "zh" : "en")}>{currentLanguage() === "en" ? "中文" : "EN"}</button>
           <CloudBadge />
           <span className="avatar small-avatar" title={role}>{ROLE_INITIAL[role] || role.slice(0, 1)}</span>
         </header>

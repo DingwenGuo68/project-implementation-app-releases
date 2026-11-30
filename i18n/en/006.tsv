@@ -1,0 +1,370 @@
+2160	Actual dates of "{0}" are reversed
+2161	Baseline start of "{0}"
+2162	Baseline finish of "{0}"
+2163	Baseline dates of "{0}" are reversed
+2164	Export start
+2165	Export end
+2166	Invalid export time range; the start must not be after the end
+2167	Completed {0} days late
+2168	Choose A3 or A4 paper
+2169	The Gantt chart has invalid dates; check the schedule first
+2170	First choose the items to export and a valid date range
+2171	The print range exceeds 120 pages; reduce items, shorten the time range or show by week/month
+2172	One week (marks the start day)
+2173	Each cell {0} · the date columns are the full schedule
+2174	Time on this page
+2175	Layout
+2176	Landscape · choose "Save as PDF" in the print window; if colors do not show, turn on "Background graphics". Long task names may add pages.
+2177	The browser blocked the print preview; allow pop-ups for this site and try again. Your selection is kept
+2178	Mon
+2179	Tue
+2180	Wed
+2181	Thu
+2182	Fri
+2183	Sat
+2184	Invalid Gantt time window
+2185	Invalid Gantt time scale
+2186	to {0}
+2187	Exported text exceeds Excel's cell length; shorten the title or task names
+2188	The export contains invalid dates
+2189	Excel export dates must be valid dates after 1900
+2190	The export timeline must have 1 to 120 columns; narrow the date range or use week/month
+2191	At most 5,000 items per export; export by phase in batches
+2192	Invalid Gantt style template
+2193	Invalid Gantt style index
+2194	Provide the export data business day
+2195	Invalid export timeline range
+2196	Export progress ratio must be between 0 and 1
+2197	&L{0}&RPage &P / &N
+2198	Project Gantt chart
+2199	Gantt legend
+2200	Customer Gantt preview; scroll sideways
+2201	, plus {0} parent levels
+2202	Excel download started: {0} items{1}. Your selection is kept.
+2203	Excel could not be generated; keep your selection and try again.
+2204	The print window could not open; allow pop-ups for this page and try again.
+2205	The print version opened in a new window; choose "Save as PDF" there to save it. Your selection is kept.
+2206	The print version could not open; keep your selection and try again.
+2207	Export customer Gantt
+2208	Choose the phases and progress to show, preview, then download or print.
+2209	Choose items to show
+2210	Ticked
+2211	A checkbox selects only that item; use "Select branch" to select the item and all its active sub-items. The current filter follows the main phase and owner conditions, regardless of collapsed rows or the Gantt window.
+2212	Select all project items
+2213	Phases only
+2214	Select current filter (
+2215	Clear
+2216	Search export items
+2217	Search WBS, phase name or owner
+2218	Export item view
+2219	All active items
+2220	Check ticked
+2221	Edit export display names (task names unchanged)
+2222	Set
+2223	display names
+2224	Clear display names
+2225	You can enter English or customer-facing names; blank keeps the original. Added parent names can also be entered under "All active items"; unselected items are not exported because of a rename.
+2226	Exportable project items
+2227	Export this item {0} {1}
+2228	Deselect branch
+2229	Select branch
+2230	Export display name
+2231	Export display name for {0} {1}
+2232	Optional display name
+2233	No matching ticked items.
+2234	No matching items; change the search and try again.
+2235	{0}–{1} of {2}
+2236	0 items
+2237	· search and paging keep the selection
+2238	Display & time range
+2239	Export title
+2240	Export language
+2241	Time scale
+2242	Automatic
+2243	By day
+2244	By week
+2245	By month
+2246	Time range start
+2247	Leave empty to use the selected content
+2248	Time range end
+2249	Items outside the range are still kept
+2250	PDF paper
+2251	A3 landscape (recommended)
+2252	A4 landscape
+2253	Keep parent levels (names only)
+2254	Show owner
+2255	Show status
+2256	Show progress
+2257	Show actual execution
+2258	Show original baseline
+2259	Excel keeps editable dates and the Gantt timeline; PDF is saved via the print window. The language option changes the export headers, statuses and notes; business names stay as they are or use the display names set here.
+2260	Export preview
+2261	items
+2262	+ {0} levels
+2263	First choose the items to show the customer
+2264	The preview is used for both Excel and print; the project's own plan and progress stay unchanged.
+2265	The export is a snapshot of the current data; changing dates in Excel is not written back to the App.
+2266	Print / save PDF
+2267	Generating…
+2268	Download Excel
+2269	After {0} · starts {1}
+2270	Before {0} · finishes {1}
+2271	Starts with {0} · {1}
+2272	Finishes with {0} · {1}
+2273	Confirm milestone reschedule
+2274	Confirm plan reschedule
+2275	Rescheduling is confirmed by the project manager
+2276	Plan dates changed: {0}
+2277	. These dates will be used for the schedule.
+2278	Use the freely dragged dates
+2279	Not set
+2280	Original date {0}
+2281	Saved dates must cover existing sub-items. Based on the current sub-item schedule, the effective dates are
+2282	You can adjust the dates again so they cover the existing sub-items.
+2283	Confirm reschedule
+2284	Manual workstation
+2285	Safety system
+2286	Rack construction
+2287	Peripheral equipment
+2288	On the network, recorded by us
+2289	Network handled by the customer; recording optional
+2290	Installation check
+2291	Unit test
+2292	Labeling
+2293	Assembly quality check
+2294	Joint commissioning
+2295	To classify
+2296	Device model (optional)
+2297	SN
+2298	Enter the device type
+2299	Devices need at least a vehicle no., device no. or SN
+2300	Duplicate {0}: {1}; check the existing devices and edit the original record if it already exists
+2301	Choose mobile or fixed equipment
+2302	Hardware groups must be existing device groups of this project; construction scopes are not in the device register
+2303	The PM changes the device's group; tasks, plans and completion records are kept
+2304	Mask
+2305	To add {0}
+2306	Network details filled in
+2307	Network details format to check
+2308	This type is disabled
+2309	Choose a device scope or construction scope
+2310	Enter the scope name and hardware type
+2311	Enter a whole-number planned quantity and unit; device groups can leave the quantity empty
+2312	Construction scopes need a quantity and unit
+2313	A scope with this name already exists; maintain the original record
+2314	Mobile robots have no fixed installation area; use deployment batches or business scopes
+2315	This scope already has registered devices and cannot become a construction scope directly
+2316	Tasks or devices refer to it; the item type, model or unit cannot be changed directly. Keep the original scope or create a new one
+2317	Choose a valid network requirement
+2318	Group members must be imported actual devices
+2319	The linked plan phase does not exist
+2320	The PM changed the group members; task targets and history are kept
+2321	The PM changed the group links; tasks and history are kept
+2322	Master plan link
+2323	Active
+2324	Hardware groups & construction scopes
+2325	The PM sets types, quantities and network requirements for this project; saving a scope does not create tasks automatically.
+2326	Hardware scope is maintained by the PM
+2327	Maintain hardware deployment scope
+2328	Scope name
+2329	e.g. Phase 1 robots, Zone A racks, customer conveyor
+2330	Hardware type (customizable)
+2331	Scope item
+2332	Device scope
+2333	Not applicable
+2334	Construction scope
+2335	AGV / workstation / conveyor / custom type
+2336	Default network & record requirement
+2337	Planned quantity (optional for device groups)
+2338	units / sets / pcs / groups
+2339	Area (optional for fixed items)
+2340	You can note the work boundary between us and the customer
+2341	Choose group members from the actual device list
+2342	Link project phase or task (optional)
+2343	Applicable
+2344	Construction scopes need no device numbers or network details; assembly, labeling and quality checks are added as tasks as needed.
+2345	Back to scope list
+2346	Save scope
+2347	Scope
+2348	Item
+2349	Construction item
+2350	Planned quantity
+2351	Network requirement
+2352	Registered devices
+2353	Construction quantity
+2354	Scopes are maintained by the PM
+2355	Remove the scope entry, keep business records
+2356	Remove
+2357	The PM decides how to classify peripheral equipment; if the customer is responsible and IPs are not recorded, empty network data does not show as incomplete. Targets of existing tasks do not change with the scope quantity here.
+2358	Removed scopes (restorable)
+2359	Restore hardware scope entry
+2360	Restore scope
+2361	Add hardware scope
+2362	Algorithm
+2363	Embedded
+2364	Software
+2365	Other
+2366	New project members are added by the project manager
+2367	Enter the name of the new {0}
+2368	Several members share the name {0}; choose from the list
+2369	A member with the same name as {0} is disabled; check the person in the list
+2370	Choose the same project role for the same new member
+2371	Choose a valid project role for the new {0}
+2372	Wrong link correction
+2373	The issue no longer exists
+2374	Enter this update
+2375	Enter a valid handling date, not in the future
+2376	Choose an active project member as the recorder
+2377	Enter a valid expected follow-up date
+2378	The next-step owner is no longer available; choose again
+2379	Evidence must be an http or https link
+2380	Only the first update of an open issue can move it to in progress; check the issue status again
+2381	Choose a valid issue link
+2382	Enter the reason for correcting the wrong link
+2383	The link's effective date is after the current business day; check it first
+2384	Choose an engineer or the project manager of this project
+2385	First correct this task's blockers and progress impact one by one, then remove the plain link
+2386	{0} corrected a wrong link: {1}
+2387	Tick each task that passed review
+2388	The original record only has a date; add hours and minutes above.
+2389	Past time record; choose again above.
+2390	Clear {0}
+2391	Clear
+2392	Check device links and history (
+2393	)
+2394	Find linked devices
+2395	Vehicle no., device no. or SN
+2396	Link status
+2397	All links
+2398	Released
+2399	No note
+2400	Release link
+2401	Correct wrong link
+2402	No device links match.
+2403	Device link history pages
+2404	Other contact
+2405	＋ New project member
+2406	(to add)
+2407	(history)
+2408	(disabled)
+2409	New {0}'s name
+2410	Enter a name
+2411	A member with the same name is disabled; check the person in the list.
+2412	Will use existing member {0} · {1}
+2413	Several members share this name; choose from the list above.
+2414	Project role of the new {0}
+2415	Added to project members when the issue is saved.
+2416	Confirm closing the issue
+2417	Confirm the issue is resolved
+2418	Release
+2419	The issue status has changed; check again
+2420	The issue handling content has changed; check again
+2421	Issue closed
+2422	Issue resolution recorded
+2423	Closing time
+2424	Actual resolution time
+2425	Root cause analysis
+2426	Temporary workaround
+2427	Permanent solution
+2428	(optional)
+2429	Handling history
+2430	Linked releases have production verification to check
+2431	Production environment
+2432	Linked blocked or under-review tasks need confirming separately.
+2433	Updates
+2434	No updates yet
+2435	· changed to {0}
+2436	Next step
+2437	View evidence
+2438	The draft on this computer cannot be saved or cleared; copy the update text and try again
+2439	Add update
+2440	Issue details
+2441	First update added; the issue is now in progress
+2442	Issue update added
+2443	Update saved; the old draft on this computer could not be cleared
+2444	This update
+2445	Also move the issue to in progress
+2446	Handling date
+2447	Recorded by
+2448	Choose an active member
+2449	Next action
+2450	Next-step owner
+2451	Choose if needed
+2452	Expected follow-up date
+2453	Evidence link
+2454	Unsubmitted updates can be kept on this computer
+2455	Add update
+2456	Fault description
+2457	Found by
+2458	Project stage
+2459	Responsible party
+2460	Blockers
+2461	Requests & changes
+2462	Issue list
+2463	All
+2464	Risk tracking
+2465	Keyword {0}
+2466	Environment not labeled
+2467	Active blockers
+2468	Under review
+2469	No blockers or reviews
+2470	Every issue has an owner; every blocker has a next step.
+2471	Record
+2472	Risks
+2473	Requests
+2474	Overdue unresolved
+2475	Issues with blockers
+2476	Blocked tasks & milestones
+2477	imported unresolved issues have no time of occurrence, so their overdue status needs checking; the original discovery time is kept separately.
+2478	Manage impact and release item by item
+2479	Create link
+2480	· active blockers
+2481	View all relations
+2482	Source of blocker or impact
+2483	Relation
+2484	Status
+2485	Release basis
+2486	Confirm progress can resume
+2487	Record release
+2488	Daily report issue filter
+2489	From
+2490	daily report ·
+2491	chart scope
+2492	issues · currently viewable
+2493	· after filtering
+2494	Filtered by the issue scope in the archive; details show current status and owner.
+2495	Filtered by the chart scope when clicked; you can add the conditions below.
+2496	issues are no longer in the current project.
+2497	Clear daily report filter
+2498	Quick issue filters
+2499	All in scope
+2500	All issues
+2501	Search issues
+2502	Fault name, description, root cause, action or ticket number
+2503	Issue status
+2504	All statuses
+2505	Impact status
+2506	All impacts
+2507	Severity
+2508	Environment
+2509	All environments
+2510	Fault category
+2511	All categories
+2512	All owners
+2513	Source sheet
+2514	All sources
+2515	Overdue filter on ·
+2516	Filtered
+2517	Clear overdue filter
+2518	Clear filters
+2519	More issue fields
+2520	({0} selected)
+2521	No overdue unresolved issues under the current filter
+2522	No matching issues
+2523	Adjust the issue status, impact status or other filters.
+2524	Fault name / category
+2525	· original no.
+2526	Not filled
+2527	Reported / found
+2528	Found {0}
+2529	Reported by

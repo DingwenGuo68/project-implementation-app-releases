@@ -1,0 +1,366 @@
+2900	Set up reference plan
+2901	More plan actions
+2902	Import plan
+2903	Export Gantt
+2904	Manage plan structure
+2905	Create phases, work packages or tasks
+2906	The project plan structure is maintained by the PM
+2907	Add phase / task
+2908	Board
+2909	Split "category / task" names into real levels
+2910	tasks can be split, adding
+2911	category items; original execution and issue records are kept.
+2912	Split categories and tasks
+2913	Check before splitting into category levels:
+2914	Daily report next-work filter
+2915	Date to check
+2916	· showing
+2917	The source filter information is incomplete; go back to the daily report and choose again.
+2918	Filtered by archived task numbers; below are these tasks' current plans and status.
+2919	Only tasks of the chart's selected type are shown; you can also filter by main phase and owner.
+2920	{0} tasks were removed, cancelled or no longer apply.
+2921	Current demo member: {0}
+2922	The current demo role does not match a single active member
+2923	Mine
+2924	Current demo member:
+2925	Level 1 phase
+2926	Level 2 phase
+2927	Task plan
+2928	Actual · in progress
+2929	Actual · completed
+2930	Beyond plan (delayed)
+2931	Actual · under review
+2932	Filter on ·
+2933	Clear metric filter
+2934	Plan list level display
+2935	Expand two levels
+2936	Expand all
+2937	No matching planned tasks
+2938	Adjust the owner or main phase, clear the daily report filter, or go back to the daily report and choose again.
+2939	Adjust the owner or main phase, or clear the metric filter.
+2940	Task name
+2941	Progress
+2942	Edit {0} {1}
+2943	Edit
+2944	Add a work package or task under this item
+2945	This item already has execution records; create another work item to keep the original completion records
+2946	Add sub-item {0} {1}
+2947	Add sub-item
+2948	Add task under {0} {1}
+2949	Add task
+2950	Split into summary phase
+2951	Remove {0} {1}
+2952	Not started
+2953	Project milestones
+2954	Add milestone
+2955	Planned
+2956	Forecast
+2957	Achieved
+2958	Conditions
+2959	Milestone predecessors
+2960	· predecessors (
+2961	View all milestones
+2962	No predecessors linked yet
+2963	This milestone's conditions are in the record above.
+2964	Phase
+2965	Predecessors
+2966	Linked blockers exist; follow up on the release conditions.
+2967	View issues & impact →
+2968	Add deployment task
+2969	{0} before the window
+2970	{0} after the window
+2971	· drag the bar to reschedule
+2972	Drag to change the planned start
+2973	Drag to change the planned finish
+2974	Planned to finish {0}, {1}
+2975	Add a task under this item
+2976	This item already has execution records; create another work item
+2977	Split {0} {1} into a summary phase
+2978	Split
+2979	{0}, {1}, planned finish {2}{3}
+2980	Level 3+ phases
+2981	{0} plan (calculated from sub-items)
+2982	Actual ·
+2983	(past the planned finish)
+2984	Baseline
+2985	Completed before this window
+2986	Planned before this window
+2987	{0} start
+2988	{0} deadline
+2989	By day
+2990	By quarter
+2991	By year
+2992	Fit all
+2993	← Previous week
+2994	Next week →
+2995	View settings
+2996	Levels shown
+2997	All levels
+2998	Top two levels
+2999	Time window
+3000	· {0} days
+3001	days
+3002	Timeline start date
+3003	Gantt timeline start date
+3004	Timeline zoom
+3005	− Zoom out
+3006	＋ Zoom in
+3007	Hide completed tasks
+3008	Show baseline
+3009	Snap to neighbors
+3010	Drag a bar's edge to snap to dates; hold Alt to drag freely
+3011	Hidden
+3012	completed tasks; parents stay visible to show the structure.
+3013	Show completed tasks
+3014	Some selected plans are outside the current time window
+3015	The selected plans are outside the current time window
+3016	. Jumping starts at their earliest date; you can still adjust the window manually.
+3017	Go to selected plans
+3018	No tasks to show under the current filter. Adjust the main phase, owner or completion filter.
+3019	The tasks shown have no valid planned dates. Open the task details to check the schedule.
+3020	{0} to {1}
+3021	{0}, milestone planned date {1}
+3022	Drag to change the milestone date
+3023	This task is
+3024	; history only. Original execution records and links are kept.
+3025	A project work item in the master plan.
+3026	Original status
+3027	Actual start
+3028	Original completion date
+3029	· current completion conditions under review
+3030	Measurement
+3031	Rolled up from sub-tasks
+3032	Confirmed by a person
+3033	Percentage progress
+3034	Devices done
+3035	View linked issues
+3036	Parents roll up from sub-tasks; do not report completed quantities twice.
+3037	Actual result
+3038	Save the site result first, then confirm the whole task complete.
+3039	Enter what was actually done, inspection findings or deliverables
+3040	Overall result recorded
+3041	Save actual result
+3042	Actual result saved
+3043	Record progress:
+3044	Actual start date
+3045	Save progress
+3046	Current progress by area
+3047	Reached 100%; check the site result, then confirm complete.
+3048	Find in Gantt
+3049	Edit plan & records
+3050	Record / link issue
+3051	Record actual start
+3052	First enable the {0} module
+3053	Record device deployment
+3054	Record test execution
+3055	Save 100% progress first
+3056	First check and release this task's blockers in the issue details, then confirm complete
+3057	Save the actual result first
+3058	Confirmed complete: {0}
+3059	Confirm completed today
+3060	Task name,Parent WBS,Planned start,Planned finish,Owner,Item type\nCustom work package,
+3061	,2026-09-29,2026-10-02,,Work package
+3062	Task name,Parent WBS,Planned start,Planned finish,Owner,Item type\nSite work,,2026-09-29,2026-10-02,,Phase\nRobot deployment,1,2026-09-29,2026-10-02,,Work package\nNetwork & communication check,1.1,2026-09-29,2026-10-02,,Task
+3063	CSV demo import · preview parents and dates first, then submit
+3064	Paste CSV or choose a file
+3065	Leave the parent WBS empty to add a phase; the optional "Item type" column can say work package or task, with parents listed before children. WBS is only used to map parents for this import; stable task IDs are used after saving. Plan import currently supports CSV; Excel plan mapping comes later.
+3066	New WBS
+3067	Project plan import is done by the PM
+3068	Import {0} tasks
+3069	Plan date change preview
+3070	These will be adjusted when saving
+3071	Plan item
+3072	Parent plan item
+3073	Start:
+3074	Finish:
+3075	Parent dates expand level by level to cover active sub-items. Actual completion records and the baseline stay unchanged; dependencies and milestone constraints must still pass validation.
+3076	Categories become parents and the specific work becomes sub-tasks; identical categories under the same parent share one group.
+3077	active tasks
+3078	, {0} removed or cancelled past tasks keep their status
+3079	Plan window:
+3080	Uses the existing category item and only adjusts task display names
+3081	Into existing category
+3082	New category item
+3083	Processes
+3084	tasks, adds
+3085	category items and renames
+3086	tasks. Original names stay in the task source note; task IDs, owners, dates, completion records and issue links are kept. Full business names such as "light on/off" stay as they are.
+3087	Category and task levels in the plan have been split
+3088	Confirm split
+3089	Plan setup method
+3090	(default)
+3091	phases
+3092	work packages
+3093	(incl. {0} new suggestions)
+3094	reference tasks
+3095	Project planned start
+3096	Project planned finish
+3097	Initial dates all use the project window above and are not scheduled item by item yet. The PM removes items that do not apply, assigns owners, and adjusts task dates and quantities.
+3098	View the phases and tasks to be added
+3099	Phases come from the original master plan; tasks come from the curated mind map and confirmed requirements. Every level can be added to, removed or adjusted; device lists and test cases are maintained per project.
+3100	· breakdown suggestions
+3101	{0} direct tasks
+3102	No further breakdown in the existing material; the PM can add tasks under this item.
+3103	New project
+3104	Project data lives in a cloud document from the template: paste the link and the project is read automatically.
+3105	After adopting the full reference plan, the PM adds and removes items for the actual project.
+3106	Cloud document project (reading)
+3107	Project source
+3108	Create from cloud document
+3109	Create manually
+3110	The project name, plan, devices and so on follow the cloud document. If it is still an empty template, fill in the App and submit to write it there. Needs the bridge script (built into the desktop app).
+3111	Project name
+3112	Enter the project name
+3113	Create and read cloud document
+3114	Create blank project
+3115	Create project with reference plan
+3116	Work package
+3117	Plan item updated
+3118	Plan item added
+3119	Item name
+3120	Level type
+3121	It has sub-items and should stay a work item.
+3122	Phase usage
+3123	It already has sub-items; progress rolls up from them.
+3124	Record progress, confirm completion and link issues in the item details.
+3125	After adding sub-items or tasks, progress rolls up from them.
+3126	Summary phase
+3127	Parent item
+3128	Content / completion criteria
+3129	Save item
+3130	Edit plan item
+3131	Add sub-item / task
+3132	Adjust name, parent and schedule; the same plan record is kept.
+3133	Phase
+3134	Split into summary phase:
+3135	New phase name
+3136	Split preview
+3137	New summary phase
+3138	Original task ·
+3139	Keeps the task ID
+3140	Actual start / finish
+3141	Keeps details and links
+3142	details ·
+3143	links
+3144	The original task keeps counting toward progress. After saving, other tasks can be added under the new phase.
+3145	Confirm split
+3146	Remove plan item
+3147	The whole branch below will be removed from the active plan, including sub-items not shown under the current filter.
+3148	and others
+3149	Original execution records, linked issues and archived reports are kept; removed tasks leave the current plan and new report statistics. The branch can be restored in "Manage plan structure".
+3150	Removed plan item and its sub-items: {0}
+3151	Confirm removal
+3152	Manage project plan structure
+3153	The full reference plan can be the starting point; phases, work packages and tasks can all be added, removed or adjusted.
+3154	Back to list
+3155	Hide setup options
+3156	View removed items
+3157	Adopt reference plan:
+3158	Phases & tasks
+3159	Phase skeleton
+3160	Set up this project's plan
+3161	Confirm and adopt
+3162	Full reference plan
+3163	Search phases or tasks
+3164	Name or WBS
+3165	Filter level
+3166	Order
+3167	Phase / task
+3168	Level
+3169	Edit / change parent
+3170	View history
+3171	Move plan item up
+3172	Up
+3173	Move plan item down
+3174	Down
+3175	Restore
+3176	Confirm plan scope change
+3177	" and all its sub-items?
+3178	Including sub-items removed separately before.
+3179	Execution, issues and archived reports are kept; the active plan scope will change.
+3180	Change active plan scope
+3181	Confirm
+3182	First save overall 100%, or make sure every recorded area reaches 100%
+3183	This task is under review: close the related issues first, then confirm progress can resume
+3184	This hardware task still has active blockers: check the actual conditions and record the release basis, then confirm complete after releasing them
+3185	Choose an issue that is not closed to create a progress impact
+3186	For progress impact choose a valid specific task; parents roll up from sub-items
+3187	This progress impact has already been recovered or does not exist
+3188	First close the related issues, then the engineer confirms recovery
+3189	Enter a valid recovery date and review basis, not before the issue's closing date
+3190	Choose an engineer or the project manager of this project to confirm recovery
+3191	{0} reviewed recovery: {1}; {2}
+3192	Review task completion conditions
+3193	Tick each task that passed the check
+3194	Complete review of {0} tasks
+3195	Reviewer, date and basis can be shared. Original execution records are kept; standalone blockers still need releasing separately.
+3196	Issue:
+3197	After this submission:
+3198	({0} progress impacts remain)
+3199	; {0} blockers not released yet
+3200	Other open issues:
+3201	Reviewer
+3202	Choose an engineer or the project manager
+3203	Review date
+3204	Review basis
+3205	Describe the check result, e.g. fault cleared, passed on-site retest.
+3206	Review later
+3207	Confirm selected
+3208	reviews passed
+3209	Issues & progress impact
+3210	Task completion review
+3211	Still
+3212	blockers not released
+3213	Even with completed quantities recorded, work may be blocked. Confirm the result in the related issue and release the blocker; closing the issue or passing a review does not release it automatically.
+3214	Issue status:
+3215	Record to check
+3216	· blocker status: not released
+3217	Next: confirm the site is ready to continue, then release this blocker in the issue details.
+3218	Next: handle the issue first; once work can continue, release this blocker in the issue details.
+3219	View issues & blockers
+3220	View and release blockers
+3221	Handle issue
+3222	The issue is closed or voided; still
+3223	task links to review
+3224	After the issue is closed, the engineer confirms whether working conditions are restored; there are still
+3225	active progress impacts.
+3226	{0} more blockers still need releasing separately after the review passes.
+3227	Review tasks one by one
+3228	While under review the task does not count toward current completed progress; the original completion date and device quantities are kept. Handle and close the related issues first, then the engineer reviews recovery; if blockers remain, continue with the blockers above.
+3229	· originally completed:
+3230	Not confirmed
+3231	Next: review working conditions
+3232	Next: handle and close the issue
+3233	This task still has
+3234	unhandled progress impacts and is still under review.
+3235	Wrong link corrected
+3236	Reviewed
+3237	Review this item
+3238	Wrong link corrected, history kept
+3239	Only use this when the wrong item was chosen or the impact was misjudged. If the actual problem has been handled, release the blocker or review the task. This only corrects the selected "
+3240	" relation; other links stay as they are.
+3241	Corrected by
+3242	Explain which item was wrong or why the impact was misjudged
+3243	Records the correction date, person, reason and original link; no execution or review completion is added.
+3244	Confirm wrong link correction
+3245	Review source:
+3246	Unassigned
+3247	New project
+3248	Enter the module name
+3249	Choose the module capability
+3250	An enabled module with this capability exists; edit it or restore it
+3251	A module with this name already exists
+3252	Keep the capability of existing modules; create a new module for other capabilities
+3253	The module does not exist
+3254	An enabled module with this capability exists
+3255	Choose a valid directly executed item
+3256	Handle the original progress records of completed or under-review tasks
+3257	The actual start date must be valid and not after the project business day
+3258	Choose a valid directly executed phase
+3259	Give the summary phase a name different from the original task
+3260	While progress is under review the original completion records are kept; review recovery first
+3261	Enter the item name
+3262	This item has sub-items and should stay a work item; tasks cannot contain sub-items
+3263	Choose a valid parent
+3264	It cannot move under itself or its own sub-items (would create a loop)
+3265	Choose the phase usage

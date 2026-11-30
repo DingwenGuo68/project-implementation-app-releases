@@ -4,6 +4,7 @@ import { Provider } from "./store.jsx";
 import { App } from "./App.jsx";
 import { CloudSyncProvider } from "./cloud-sync-context.jsx";
 import "./styles.css";
+import { startInterfaceTranslation } from "./i18n.mjs";
 class Boundary extends React.Component {
   constructor(p) {
     super(p);
@@ -31,6 +32,7 @@ class Boundary extends React.Component {
     );
   }
 }
+startInterfaceTranslation();
 createRoot(document.getElementById("root")).render(
   <Boundary>
     <Provider>
