@@ -108,9 +108,19 @@ export function changeSet(data, pending = pendingChanges(data), { full = false }
 }
 
 // Remembers the current content as what the cloud file holds.
-export function markSynced(data, { version = '', source = '', at = new Date().toISOString() } = {}) {
-  data[CLOUD_KEY] = { ...(data[CLOUD_KEY] || {}), base: { version, source, at, hashes: recordFingerprints(data) } };
+// `cloudProject` (the file as read back, before the App's load-time corrections) also stores the
+// cloud copy's own fingerprints, so a later merge can tell what someone else changed there.
+export function markSynced(data, { version = '', source = '', at = new Date().toISOString(), cloudProject = null } = {}) {
+  const base = { version, source, at, hashes: recordFingerprints(data) };
+  if (cloudProject) base.cloudHashes = cloudFingerprints(cloudProject);
+  data[CLOUD_KEY] = { ...(data[CLOUD_KEY] || {}), base };
   return data;
+}
+// Fingerprints of a project read from the cloud file (an empty project row counts as missing).
+export function cloudFingerprints(cloudProject) {
+  const cloud = { ...cloudProject };
+  if (!Object.values(cloud.project || {}).some(v => v !== null && v !== undefined && v !== '')) delete cloud.project;
+  return recordFingerprints(cloud);
 }
 
 export function saveCloudLink(data, text) {

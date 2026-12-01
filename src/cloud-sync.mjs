@@ -15,12 +15,13 @@ export function normalizeRecord(value) {
 const looseValue = v => (v === true || v === 'TRUE' || v === 'true' ? '1' : v === false || v === 'FALSE' || v === 'false' ? '0' : typeof v === 'number' ? String(v) : v);
 const loose = v => Array.isArray(v) ? v.map(loose) : v && typeof v === 'object'
   ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, loose(x)])) : looseValue(v);
-const same = (a, b) => JSON.stringify(loose(normalizeRecord(a))) === JSON.stringify(loose(normalizeRecord(b)));
+export const sameRecord = (a, b) => JSON.stringify(loose(normalizeRecord(a))) === JSON.stringify(loose(normalizeRecord(b)));
+const same = sameRecord;
 const IGNORED_PROJECT_FIELDS = ['updated_at'];
 // The operation log only grows: entries made here after the export are kept, not treated as deletions.
 const APPEND_ONLY = new Set(['journal']);
 
-function changedFields(a, b) {
+export function changedFields(a, b) {
   return [...new Set([...Object.keys(a || {}), ...Object.keys(b || {})])]
     .filter(k => !IGNORED_PROJECT_FIELDS.includes(k) && !same(a?.[k], b?.[k]));
 }

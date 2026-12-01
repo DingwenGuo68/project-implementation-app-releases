@@ -24,6 +24,8 @@ function connectorFor(app) {
   };
 }
 const syncFrom = (data, base) => { data.cloud = { ...(data.cloud || {}), base }; };
+const issueSheet = app => app.sheets.find(s => s.Name === '07问题清单');
+const issueCol = (app, key) => issueSheet(app).grid[1].indexOf(key);
 
 test('first connection: read the cloud file, apply it, then nothing is pending', async () => {
   const cloudData = demo();
@@ -113,13 +115,76 @@ test('after a submit that stopped half way, the next submit finishes it instead 
   assert.equal(pendingChanges(data).count, 0);
 });
 
-test('someone else\'s cloud edit to a record this project did not change still blocks the submit', async () => {
+test('someone else\'s edit to another record is merged in, and both changes end up in the cloud', async () => {
   const data = demo();
   const app = mockApplication(projectToWorkbook({ project: {} }));
   syncFrom(data, (await submitChanges(structuredClone(data), connectorFor(app), { full: true })).base);
-  app.sheets.find(s => s.Name === '07问题清单').grid[3][2] = '别人在云端改了一个问题';
+  issueSheet(app).grid[3][issueCol(app, 'title')] = '别人在云端改了一个问题';
   data.risks[0].response = '我改了第一条';
-  await assert.rejects(() => submitChanges(structuredClone(data), connectorFor(app)), e => e.conflict === true);
+  const out = await submitChanges(structuredClone(data), connectorFor(app));
+  assert.equal(out.mismatch, null);
+  assert.ok(out.merged && out.fromCloud >= 1);
+  const cloud = await readWorkbook(app);
+  assert.ok(cloud['07问题清单'].rows.some(r => r.includes('别人在云端改了一个问题')));
+  assert.ok(cloud['17风险台账'].rows.some(r => r.includes('我改了第一条')));
+  assert.ok(out.merged.issues.some(i => i.title === '别人在云端改了一个问题'));
+});
+
+// Two people with their own copy of the project: A plans in the Gantt, B records issues.
+test('one person editing the Gantt and another recording issues never lose each other\'s work', async () => {
+  const start = demo();
+  const app = mockApplication(projectToWorkbook({ project: {} }));
+  syncFrom(start, (await submitChanges(structuredClone(start), connectorFor(app), { full: true })).base);
+  const a = structuredClone(start), b = structuredClone(start);
+  const task = a.tasks.find(t => t.node_type === '实施动作' && t.planned_finish);
+  task.planned_finish = '2026-12-31';
+  b.issues.push({ ...structuredClone(b.issues[0]), issue_id: 'ISSUE-B-NEW', title: 'B 新记录的问题' });
+  const outA = await submitChanges(structuredClone(a), connectorFor(app));
+  assert.equal(outA.mismatch, null);
+  // B submits second: the cloud changed, A's task change is merged in, B's issue is written.
+  const outB = await submitChanges(structuredClone(b), connectorFor(app));
+  assert.equal(outB.mismatch, null);
+  assert.equal(outB.merged.tasks.find(t => t.task_id === task.task_id).planned_finish, '2026-12-31');
+  assert.ok(outB.merged.issues.some(i => i.issue_id === 'ISSUE-B-NEW'));
+  const { workbookToProject } = await import('../src/cloud-workbook.mjs');
+  const cloud = workbookToProject(await readWorkbook(app));
+  assert.equal(cloud.tasks.find(t => t.task_id === task.task_id).planned_finish, '2026-12-31');
+  assert.ok(cloud.issues.some(i => i.issue_id === 'ISSUE-B-NEW'));
+});
+
+test('the same record changed on both sides is a conflict until the operator chooses a version', async () => {
+  const start = demo();
+  const app = mockApplication(projectToWorkbook({ project: {} }));
+  syncFrom(start, (await submitChanges(structuredClone(start), connectorFor(app), { full: true })).base);
+  const a = structuredClone(start), b = structuredClone(start);
+  a.risks[0].response = 'A 的应对措施';
+  b.risks[0].response = 'B 的应对措施';
+  await submitChanges(structuredClone(a), connectorFor(app));
+  const error = await submitChanges(structuredClone(b), connectorFor(app)).catch(e => e);
+  assert.equal(error.conflicts?.length, 1);
+  assert.equal(error.conflicts[0].table, 'risks');
+  const out = await submitChanges(structuredClone(b), connectorFor(app), { choices: { [error.conflicts[0].key]: 'local' } });
+  assert.equal(out.mismatch, null);
+  assert.ok((await readWorkbook(app))['17风险台账'].rows.some(r => r.includes('B 的应对措施')));
+});
+
+test('update from the cloud merges other people\'s changes and keeps changes not submitted yet', async () => {
+  const { mergePulled } = await import('../src/cloud-live-sync.mjs');
+  const start = demo();
+  const app = mockApplication(projectToWorkbook({ project: {} }));
+  syncFrom(start, (await submitChanges(structuredClone(start), connectorFor(app), { full: true })).base);
+  const a = structuredClone(start), b = structuredClone(start);
+  a.risks[0].response = 'A 已提交';
+  await submitChanges(structuredClone(a), connectorFor(app));
+  b.issues.push({ ...structuredClone(b.issues[0]), issue_id: 'ISSUE-B-LOCAL', title: 'B 尚未提交' });
+  const preview = await pullPreview(b, connectorFor(app));
+  const result = mergePulled(b, preview);
+  assert.equal(result.conflicts.length, 0);
+  assert.equal(result.merged.risks[0].response, 'A 已提交');
+  assert.ok(result.merged.issues.some(i => i.issue_id === 'ISSUE-B-LOCAL'));
+  // Only B's own change is still pending.
+  const pending = pendingChanges(result.merged);
+  assert.deepEqual(pending.rows.filter(r => !r.log).map(r => [r.key, r.added.length + r.changed.length + r.removed.length]), [['issues', 1]]);
 });
 
 test('a sheet left empty by an interrupted submit is written again on the next submit', async () => {

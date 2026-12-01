@@ -8,3 +8,24 @@
 项目管理工具	Project Management Tool
 版本 {0}	Version {0}
 版本	Version
+有 {0} 条记录你和别人都修改了，请逐条选择保留哪一版	{0} records were changed both by you and by someone else; choose which version to keep for each
+同一条记录两边都改了	Same record changed on both sides
+{0} 条记录：你和别人都修改了，请逐条选择保留哪一版	{0} records changed both by you and by someone else; choose which version to keep for each
+其他记录已自动合并：别人的修改带入，你的修改保留。这里只列出两边改了同一条的记录。	All other records were merged automatically: other people's changes are brought in and yours are kept. Only records changed on both sides are listed here.
+全部用我的	Keep all mine
+全部用云文档的	Use all from the cloud
+· 你已删除	· deleted by you
+用我的	Keep mine
+用云文档的	Use cloud version
+按所选合并	Merge as selected
+云文档中有	The cloud document has
+处别人的修改，将合并进当前项目；你尚未提交的	changes by other people, which will be merged into this project; your
+处修改会保留，之后照常提交。	changes not yet submitted are kept, and you submit them as usual.
+有 {0} 条记录你和别人都修改了，合并时请逐条选择保留哪一版。	{0} records were changed both by you and by someone else; you will choose which version to keep for each when merging.
+合并云文档的修改	Merge cloud changes
+合并云文档中别人的修改	Merge other people's changes from the cloud document
+已合并别人的 {0} 处修改；	Merged {0} changes by others;
+{0}已写入云文档并核对一致（{1} 张表，{2} 行）	{0} written to the cloud document and verified ({1} sheets, {2} rows)
+从云文档合并更新	Merge update from cloud document
+已合并云文档的修改：{0} 处{1}	Merged cloud changes: {0}{1}
+，保留你的 {0} 处待提交修改	, kept your {0} pending changes

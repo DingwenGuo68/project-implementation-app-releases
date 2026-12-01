@@ -6,7 +6,7 @@ import { buildCloudWorkbookXlsx } from './cloud-xlsx.mjs';
 import { applyImportedProject } from './cloud-sync.mjs';
 import { CLOUD_KEY, firstConnection, markEmptyCloud, markSynced, pendingChanges, removeCloudLink, saveCloudLink } from './cloud-connection.mjs';
 import { bridgeConnector, detectBridge, onBridgeAnnounce } from './cloud-bridge.mjs';
-import { pullPreview, submitChanges } from './cloud-live-sync.mjs';
+import { mergePulled, pullPreview, submitChanges } from './cloud-live-sync.mjs';
 import { migrateProject } from './project-config.mjs';
 import { validateTree, validateExecutions } from '../data-model/engineering/rules.mjs';
 
@@ -54,9 +54,14 @@ function ReviewModal({ review, canApply, onApply, onBackup, onClose, onKeepLocal
       {review.diff.total === 0
         ? <Notice tone="teal">云文档与当前项目一致，没有需要更新的内容。</Notice>
         : <>
-          <p>共 <b>{review.diff.total}</b> 处不同。更新后当前项目以云文档内容为准。</p>
-          <ChangeTable rows={review.diff.rows} />
-          {review.diff.rows.some(r => r.removed) && <Notice>有记录会被删除。更新前可以先导出一份当前项目备份。</Notice>}
+          {review.merge ? <>
+            <p>云文档中有 <b>{review.merge.fromCloud}</b> 处别人的修改，将合并进当前项目；你尚未提交的 <b>{review.merge.keptLocal}</b> 处修改会保留，之后照常提交。</p>
+            {review.merge.conflicts.length > 0 && <Notice>有 {review.merge.conflicts.length} 条记录你和别人都修改了，合并时请逐条选择保留哪一版。</Notice>}
+          </> : <>
+            <p>共 <b>{review.diff.total}</b> 处不同。更新后当前项目以云文档内容为准。</p>
+            <ChangeTable rows={review.diff.rows} />
+            {review.diff.rows.some(r => r.removed) && <Notice>有记录会被删除。更新前可以先导出一份当前项目备份。</Notice>}
+          </>}
         </>}
     </div>
     <footer>
@@ -64,9 +69,34 @@ function ReviewModal({ review, canApply, onApply, onBackup, onClose, onKeepLocal
       {onKeepLocal && <Btn onClick={onKeepLocal}>保留本项目，覆盖云文档</Btn>}
       <Btn onClick={onClose}>取消</Btn>
       <Btn primary disabled={!canApply || !review.diff.sameProject || (!review.diff.total && !review.markOnly)}
-        title={canApply ? undefined : '由项目经理操作'} onClick={onApply}>{review.diff.total ? '按云文档更新当前项目' : '标记为已同步'}</Btn>
+        title={canApply ? undefined : '由项目经理操作'} onClick={onApply}>{review.merge && review.diff.total ? '合并云文档的修改' : review.diff.total ? '按云文档更新当前项目' : '标记为已同步'}</Btn>
     </footer>
   </Modal>;
+}
+
+// Records changed here and in the cloud: the operator keeps one version per record.
+function ConflictModal({ conflicts, onApply, onClose }) {
+  const [choice, setChoice] = useState({});
+  const all = side => setChoice(Object.fromEntries(conflicts.map(c => [c.key, side])));
+  const done = conflicts.every(c => choice[c.key]);
+  return <Modal wide title="同一条记录两边都改了" subtitle={`${conflicts.length} 条记录：你和别人都修改了，请逐条选择保留哪一版`} onClose={onClose}>
+    <div className="form-body">
+      <p className="muted">其他记录已自动合并：别人的修改带入，你的修改保留。这里只列出两边改了同一条的记录。</p>
+      <div className="actions"><Btn small onClick={() => all('local')}>全部用我的</Btn><Btn small onClick={() => all('cloud')}>全部用云文档的</Btn></div>
+      <ul className="merge-conflicts">{conflicts.map(c => <li key={c.key}>
+        <div><b>{c.label}</b><small>{c.sheet}{c.fields.length ? ` · ${c.fields.slice(0, 4).join('、')}` : ''}{c.localDeleted ? ' · 你已删除' : ''}</small></div>
+        <label><input type="radio" name={c.key} checked={choice[c.key] === 'local'} onChange={() => setChoice({ ...choice, [c.key]: 'local' })} />用我的</label>
+        <label><input type="radio" name={c.key} checked={choice[c.key] === 'cloud'} onChange={() => setChoice({ ...choice, [c.key]: 'cloud' })} />用云文档的</label>
+      </li>)}</ul>
+    </div>
+    <footer><Btn onClick={onClose}>取消</Btn><Btn primary disabled={!done} onClick={() => onApply(choice)}>按所选合并</Btn></footer>
+  </Modal>;
+}
+
+// Replaces the open project's content with a merged copy, in place (for store.commit).
+function applyMerged(target, merged) {
+  for (const key of Object.keys(target)) if (!(key in merged)) delete target[key];
+  Object.assign(target, structuredClone(merged));
 }
 
 export function CloudSyncProvider({ children }) {
@@ -76,6 +106,7 @@ export function CloudSyncProvider({ children }) {
   const [bridge, setBridge] = useState(undefined), [status, setStatus] = useState(null);
   const [busy, setBusy] = useState(''), [error, setError] = useState(''), [result, setResult] = useState(null);
   const [review, setReview] = useState(null), [confirmFull, setConfirmFull] = useState(false);
+  const [conflicts, setConflicts] = useState(null); // { list, resolve(choices) }
   const pending = useMemo(() => pendingChanges(data), [data]);
   const connector = useMemo(() => (cloud?.fileToken && bridge ? bridgeConnector(cloud.fileToken) : null), [cloud?.fileToken, bridge]);
   const projectKey = data.project?.project_id;
@@ -106,6 +137,7 @@ export function CloudSyncProvider({ children }) {
   const run = async (label, task) => {
     setBusy(label); setError(''); setResult(null);
     try { await task(); } catch (e) {
+      if (e.conflicts) return;
       setError(e.conflict ? '云文档在上次同步后被修改过，本次没有写入。请先点「从云文档更新」核对别人的修改，再提交。' : `${label}失败：${e.message}`);
     } finally { setBusy(''); }
   };
@@ -117,10 +149,10 @@ export function CloudSyncProvider({ children }) {
       commit(d => { markEmptyCloud(d, preview.hash); }, '连接云文档（空模板）');
       setResult({ ok: true, text: '云文档还是空模板：在 App 中填写项目资料后点「提交到云文档」，内容会写入云文档。' });
     } else if (decision === 'same') {
-      commit(d => { markSynced(d, { version: preview.hash, source: 'bridge' }); }, '连接云文档');
+      commit(d => { markSynced(d, { version: preview.hash, source: 'bridge', cloudProject: preview.raw }); }, '连接云文档');
       setResult({ ok: true, text: '云文档与本项目一致，已连接并同步。' });
     } else if (decision === 'load') {
-      commit(d => { applyImportedProject(d, preview.incoming); markSynced(d, { version: preview.hash, source: 'bridge' }); }, '从云文档载入项目');
+      commit(d => { applyImportedProject(d, preview.incoming); markSynced(d, { version: preview.hash, source: 'bridge', cloudProject: preview.raw }); }, '从云文档载入项目');
       setResult({ ok: true, text: `已从云文档载入项目「${preview.incoming.project?.name || ''}」，之后在 App 中修改并提交即可。` });
     } else {
       setReview({ source: '云文档', live: true, first: true, markOnly: true, ...preview });
@@ -144,23 +176,40 @@ export function CloudSyncProvider({ children }) {
     try { saveBytes(buildCloudWorkbookXlsx(data), cloudFileName(data.project?.name)); setError(''); }
     catch (e) { setError('导出失败：' + e.message); }
   };
-  const submit = full => run(full ? '写入云文档' : '提交到云文档', async () => {
-    const out = await submitChanges(structuredClone(data), connector, { full });
+  const submit = (full, choices = {}) => run(full ? '写入云文档' : '提交到云文档', async () => {
+    let out;
+    try { out = await submitChanges(structuredClone(data), connector, { full, choices }); }
+    catch (e) {
+      if (e.conflicts) setConflicts({ list: e.conflicts, resolve: picked => submit(full, { ...choices, ...picked }) });
+      throw e;
+    }
+    if (out.merged) commit(d => { applyMerged(d, out.merged); }, '合并云文档中别人的修改');
     if (out.mismatch) { setResult({ mismatch: out.mismatch }); return; }
     commit(d => { d[CLOUD_KEY] = { ...(d[CLOUD_KEY] || {}), base: out.base }; }, full ? '把当前项目写入云文档' : '提交到云文档');
     const rows = out.report.reduce((n, r) => n + (r.written || 0), 0);
-    setResult({ ok: true, text: `已写入云文档并核对一致（${out.report.length} 张表，${rows} 行）` });
+    const mergedText = out.fromCloud ? `已合并别人的 ${out.fromCloud} 处修改；` : '';
+    setResult({ ok: true, text: `${mergedText}已写入云文档并核对一致（${out.report.length} 张表，${rows} 行）` });
     notify?.('已提交到云文档');
   });
   const pull = () => run('读取云文档', async () => {
     const preview = await pullPreview(data, connector, prepareIncoming);
-    setReview({ source: '云文档', live: true, markOnly: !cloud?.base, ...preview });
+    // Already synced: merge record by record so changes not submitted yet are kept.
+    const merge = cloud?.base ? mergePulled(data, preview) : null;
+    setReview({ source: '云文档', live: true, markOnly: !cloud?.base, ...preview, merge });
   });
-  const applyReview = () => {
+  const applyReview = (choices = {}) => {
+    if (review.merge) {
+      const result = mergePulled(data, review, choices);
+      if (result.conflicts.length) { setConflicts({ list: result.conflicts, resolve: picked => applyReview({ ...choices, ...picked }) }); return; }
+      commit(d => { applyMerged(d, result.merged); }, '从云文档合并更新');
+      notify?.(`已合并云文档的修改：${result.fromCloud} 处${result.keptLocal ? `，保留你的 ${result.keptLocal} 处待提交修改` : ''}`);
+      setReview(null);
+      return;
+    }
     try {
       commit(d => {
         if (review.diff.total) applyImportedProject(d, review.incoming);
-        if (review.live) markSynced(d, { version: review.hash, source: 'bridge' });
+        if (review.live) markSynced(d, { version: review.hash, source: 'bridge', cloudProject: review.raw });
       }, review.live ? '从云文档更新' : `从云文档 Excel 导入（${review.source}）`);
       notify?.(review.diff.total ? `已按云文档更新：${review.diff.total} 处` : '已标记为与云文档同步');
       setReview(null);
@@ -190,7 +239,9 @@ export function CloudSyncProvider({ children }) {
       <footer><Btn onClick={() => setConfirmFull(false)}>取消</Btn>
         <Btn primary onClick={() => { setConfirmFull(false); submit(true); }}>覆盖云文档</Btn></footer>
     </Modal>}
-    {review && <ReviewModal review={review} canApply={pm} onApply={applyReview} onBackup={exportBook} onClose={() => setReview(null)}
+    {conflicts && <ConflictModal conflicts={conflicts.list} onClose={() => setConflicts(null)}
+      onApply={choices => { const { resolve } = conflicts; setConflicts(null); resolve(choices); }} />}
+    {review && <ReviewModal review={review} canApply={pm} onApply={() => applyReview()} onBackup={exportBook} onClose={() => setReview(null)}
       onKeepLocal={review.first && pm ? () => { setReview(null); setConfirmFull(true); } : null} />}
   </CloudSync.Provider>;
 }
