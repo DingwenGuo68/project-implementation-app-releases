@@ -95,6 +95,7 @@ export function CloudFileSync() {
       {c.result?.ok && <Notice tone="teal">{c.result.text}</Notice>}
       {c.result?.mismatch && <Notice tone="red">已写入，但读回核对发现 {c.result.mismatch.length} 张表与本地不一致，未标记为已同步。请「从云文档更新」核对后再提交。<ChangeTable rows={c.result.mismatch} /></Notice>}
     </>}
+    {c.dataProblem && <Notice>{c.dataProblem}</Notice>}
     {c.error && <Notice tone="red">{c.error}</Notice>}
 
     <details className="cloud-file-fallback">

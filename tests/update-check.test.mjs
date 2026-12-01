@@ -55,3 +55,10 @@ test('a check at startup asks GitHub even right after an earlier check, sending 
     assert.deepEqual(seen, [null, 'E1', 'E2']);
   } finally { delete globalThis.window; }
 });
+
+test('a release published less than 10 minutes ago is offered only once it is 10 minutes old', async () => {
+  const at = Date.parse('2026-12-01T13:49:18Z');
+  const fresh = release('v0.4.81', { published_at: '2026-12-01T13:49:18Z' });
+  assert.equal(await checkForUpdate({ force: true, current: '0.4.80', fetcher: fetcher(fresh), now: at + 3 * 60000 }), null);
+  assert.equal((await checkForUpdate({ force: true, current: '0.4.80', fetcher: fetcher(fresh), now: at + 11 * 60000 })).version, '0.4.81');
+});

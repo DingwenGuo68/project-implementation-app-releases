@@ -1,14 +1,14 @@
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from './store.jsx';
 import { Btn, Modal, Notice } from './ui.jsx';
-import { workbookToProject } from './cloud-workbook.mjs';
+import { workbookToProject, workbookTables } from './cloud-workbook.mjs';
 import { buildCloudWorkbookXlsx } from './cloud-xlsx.mjs';
 import { applyImportedProject } from './cloud-sync.mjs';
 import { CLOUD_KEY, firstConnection, markEmptyCloud, markSynced, pendingChanges, removeCloudLink, saveCloudLink } from './cloud-connection.mjs';
 import { bridgeConnector, desktopApp, detectBridge, onBridgeAnnounce } from './cloud-bridge.mjs';
 import { journalUser } from './current-member.mjs';
-import { repairDerived, repairText } from './derived-repair.mjs';
-import { mergePulled, pullPreview, submitChanges } from './cloud-live-sync.mjs';
+import { brokenReferences, referenceText, repairDerived, repairText } from './derived-repair.mjs';
+import { mergePulled, pullPreview, submitChanges, STRUCTURAL } from './cloud-live-sync.mjs';
 import { migrateProject } from './project-config.mjs';
 import { validateTree, validateExecutions } from '../data-model/engineering/rules.mjs';
 
@@ -35,13 +35,23 @@ function markRepairsPending(d, repairs) {
   const hashes = d[CLOUD_KEY]?.base?.hashes;
   for (const r of repairs) if (hashes?.[r.table]?.[r.id]) hashes[r.table][r.id] = `repair:${hashes[r.table][r.id]}`;
 }
+// A plan check the cloud data does not pass is reported, not a reason to refuse the whole file
+// (values typed straight into the cloud Excel are checked by no one); only a parent loop is.
+const incomingProblems = new WeakMap();
+export const problemOf = project => incomingProblems.get(project) || '';
 export function prepareIncoming(project) {
   const checked = migrateProject(project);
   incomingRepairs.set(checked, repairDerived(checked));
-  validateTree(checked.tasks || []);
-  validateExecutions(checked.tasks || [], checked.quantities || [], checked.tests || []);
+  try {
+    validateTree(checked.tasks || []);
+    validateExecutions(checked.tasks || [], checked.quantities || [], checked.tests || []);
+  } catch (error) {
+    if (STRUCTURAL.test(error.message)) throw error;
+    incomingProblems.set(checked, error.message);
+  }
   return checked;
 }
+const problemText = problem => (problem ? `云文档数据有一处需要修正：${problem}（多为在表格中直接填写的内容），已照常同步，请在 App 中改正后提交` : '');
 
 export function ChangeTable({ rows }) {
   return <div className="table-wrap"><table className="cloud-review-table">
@@ -113,9 +123,11 @@ const fixedText = (repaired = []) => (repaired.length ? `已自动修正 ${repai
 const restoredText = (restored = []) => (restored.length
   ? `已恢复 ${restored.map(r => `「${r.label}」`).slice(0, 3).join('、')}${restored.length > 3 ? ` 等 ${restored.length} 条` : ''}：你删除了它，但别人在上面登记了新记录`
   : '');
-// Automatic reads: when the editor is ready, every few minutes and when the App comes back to the
-// front. Polling reads only the revision cell; the whole file is read when it changed.
-const POLL_MS = 5 * 60000, FRONT_GAP_MS = 60000;
+// Automatic reads: when the editor is ready, then every POLL_MS and when the App comes back to the
+// front. A poll is cheap: the revision cell (raised by every App submit) and the editor's count of
+// edits (which also sees cells typed directly into the cloud Excel). The whole file is read only
+// when one of them changed, and only once the typing has paused for SETTLE_MS.
+const POLL_MS = 15000, FRONT_GAP_MS = 10000, SETTLE_MS = 8000, REOPEN_MS = 60000;
 
 // Replaces the open project's content with a merged copy, in place (for store.commit).
 function applyMerged(target, merged) {
@@ -132,8 +144,11 @@ export function CloudSyncProvider({ children }) {
   const [review, setReview] = useState(null), [confirmFull, setConfirmFull] = useState(false);
   const [conflicts, setConflicts] = useState(null); // { list, resolve(choices) }
   const [waiting, setWaiting] = useState(null); // conflicts found by an automatic read, until the operator decides
+  const [dataProblem, setDataProblem] = useState(''); // a plan check the synced data does not pass
   const who = journalUser(data, role) || role || '';
   const pending = useMemo(() => pendingChanges(data), [data]);
+  // Records whose IDs point at nothing (typed into the cloud Excel), shown until corrected.
+  const references = useMemo(() => (cloud?.base ? referenceText(brokenReferences(data, workbookTables())) : ''), [data, !!cloud?.base]);
   const connector = useMemo(() => (cloud?.fileToken && bridge ? bridgeConnector(cloud.fileToken) : null), [cloud?.fileToken, bridge]);
   const projectKey = data.project?.project_id;
 
@@ -169,7 +184,7 @@ export function CloudSyncProvider({ children }) {
   };
 
   const connectFirstTime = () => run('读取云文档', async () => {
-    const preview = await pullPreview(data, connector, prepareIncoming);
+    const preview = await pullPreview(data, connector, prepareIncoming, { who });
     const decision = firstConnection(data, preview.incoming, preview.diff);
     if (decision === 'fill') {
       commit(d => { markEmptyCloud(d, preview.hash); }, '连接云文档（空模板）');
@@ -177,10 +192,12 @@ export function CloudSyncProvider({ children }) {
     } else if (decision === 'same') {
       const repairs = repairsOf(preview.incoming);
       commit(d => { markSynced(d, { version: preview.hash, source: 'bridge', cloudProject: preview.raw, revision: preview.revision }); markRepairsPending(d, repairs); }, '连接云文档');
+      setDataProblem(problemOf(preview.incoming));
       setResult({ ok: true, text: `云文档与本项目一致，已连接并同步。${repairs.length ? `云文档中有 ${repairs.length} 处需要修正：${repairText(repairs)}，提交后云文档会更新。` : ''}` });
     } else if (decision === 'load') {
       const repairs = repairsOf(preview.incoming);
       commit(d => { applyImportedProject(d, preview.incoming); markSynced(d, { version: preview.hash, source: 'bridge', cloudProject: preview.raw, revision: preview.revision }); markRepairsPending(d, repairs); }, '从云文档载入项目');
+      setDataProblem(problemOf(preview.incoming));
       setResult({ ok: true, text: `已从云文档载入项目「${preview.incoming.project?.name || ''}」，之后在 App 中修改并提交即可。${repairs.length ? `已自动修正：${repairText(repairs)}，提交后云文档也会更新。` : ''}` });
     } else {
       setReview({ source: '云文档', live: true, first: true, markOnly: true, ...preview });
@@ -216,11 +233,12 @@ export function CloudSyncProvider({ children }) {
     commit(d => { d[CLOUD_KEY] = { ...(d[CLOUD_KEY] || {}), base: out.base }; }, full ? '把当前项目写入云文档' : '提交到云文档');
     setWaiting(null);
     const rows = out.report.reduce((n, r) => n + (r.written || 0), 0);
+    setDataProblem(out.problem || '');
     setResult({ ok: true, text: joinNotes(out.fromCloud && `已合并别人的 ${out.fromCloud} 处修改`, restoredText(out.restored), fixedText(out.repaired), `已写入云文档并核对一致（${out.report.length} 张表，${rows} 行）`) });
     notify?.('已提交到云文档');
   });
   const pull = () => run('读取云文档', async () => {
-    const preview = await pullPreview(data, connector, prepareIncoming);
+    const preview = await pullPreview(data, connector, prepareIncoming, { who });
     // Already synced: merge record by record so changes not submitted yet are kept.
     const merge = cloud?.base ? mergePulled(data, preview) : null;
     setReview({ source: '云文档', live: true, markOnly: !cloud?.base, ...preview, merge });
@@ -232,6 +250,7 @@ export function CloudSyncProvider({ children }) {
       if (result.conflicts.length) { setConflicts({ list: result.conflicts, resolve: picked => applyReview({ ...choices, ...picked }) }); return; }
       commit(d => { applyMerged(d, result.merged); }, '从云文档合并更新');
       setWaiting(null);
+      setDataProblem(result.problem || '');
       notify?.(joinNotes(`已合并云文档的修改：${result.fromCloud} 处${result.keptLocal ? `，保留你的 ${result.keptLocal} 处待提交修改` : ''}`, restoredText(result.restored), fixedText(result.repaired)));
       setReview(null);
       return;
@@ -251,21 +270,23 @@ export function CloudSyncProvider({ children }) {
   // clashes wait in the top bar (「需确认」) until the operator decides.
   const dataRef = useRef(data); dataRef.current = data;
   const busyRef = useRef(busy); busyRef.current = busy;
-  const seenRevision = useRef(null), lastCheck = useRef(0), autoReadFor = useRef('');
+  const seenRevision = useRef(null), seenEdits = useRef(null), lastCheck = useRef(0), autoReadFor = useRef('');
   const autoSync = async () => {
     const current = dataRef.current;
     if (!connector || busyRef.current || !current[CLOUD_KEY]?.base) return;
     setBusy('自动读取');
     try {
-      const preview = await pullPreview(current, connector, prepareIncoming);
+      const preview = await pullPreview(current, connector, prepareIncoming, { who });
       if (dataRef.current !== current) { lastCheck.current = 0; return; } // edited meanwhile: the next check merges
       seenRevision.current = preview.revision ?? seenRevision.current;
+      seenEdits.current = preview.edits ?? seenEdits.current;
       const merged = mergePulled(current, preview);
       if (merged.conflicts.length) {
         setWaiting({ count: merged.conflicts.length, review: { source: '云文档', live: true, ...preview } });
         return;
       }
       setWaiting(null);
+      setDataProblem(merged.problem || '');
       if (!merged.fromCloud && !merged.restored.length && !merged.repaired.length) return;
       commit(d => { applyMerged(d, merged.merged); }, '自动合并云文档中别人的修改');
       notify?.(joinNotes(merged.fromCloud && `已自动合并云文档中别人的 ${merged.fromCloud} 处修改`, restoredText(merged.restored), fixedText(merged.repaired)));
@@ -273,24 +294,43 @@ export function CloudSyncProvider({ children }) {
       if (e.mergeInvalid) setError(e.message);
     } finally { setBusy(''); }
   };
+  // Desktop: the reads need the cloud editor window. If it is not open (closed by hand, or it did
+  // not come up at start), it is opened again, minimized, at most every REOPEN_MS.
+  const statusRef = useRef(status); statusRef.current = status;
+  const lastReopen = useRef(0);
   const check = async ({ full = false } = {}) => {
     if (!connector || busyRef.current || !dataRef.current[CLOUD_KEY]?.base) return;
+    if (desktopApp && statusRef.current && !statusRef.current.editorOpen) {
+      if (Date.now() - lastReopen.current > REOPEN_MS) { lastReopen.current = Date.now(); connector.open({ background: true }).catch(() => {}); }
+      return;
+    }
     lastCheck.current = Date.now();
     if (full || !connector.revision) return autoSync();
     try {
-      const { revision } = await connector.revision();
+      const { revision, edits, editedAt } = await connector.revision();
       const known = seenRevision.current ?? dataRef.current[CLOUD_KEY].base.revision;
+      if (typeof edits === 'number') {
+        // A reloaded editor starts counting again from 0.
+        if (seenEdits.current === null || edits < seenEdits.current) seenEdits.current = edits;
+        else if (edits > seenEdits.current) {
+          if (Date.now() - editedAt > SETTLE_MS) return autoSync();
+          lastCheck.current = 0; // still being typed: look again on the next poll
+          return;
+        }
+      }
       if (revision !== known) await autoSync();
     } catch { /* editor busy or an older bridge: the next check tries again */ }
   };
   const checkRef = useRef(check); checkRef.current = check;
   const editorReady = !!status?.editorOpen;
-  // Once per project and editor: read everything as soon as the editor is ready.
+  // Read everything as soon as the editor is ready, and again whenever it comes back after being
+  // closed (a new editor counts edits from zero, so nothing made meanwhile would be noticed).
   useEffect(() => {
     const token = cloud?.fileToken;
-    if (!token || !cloud?.base || !editorReady || autoReadFor.current === token) return;
+    if (!editorReady) { autoReadFor.current = ''; return; }
+    if (!token || !cloud?.base || autoReadFor.current === token) return;
     autoReadFor.current = token;
-    seenRevision.current = null;
+    seenRevision.current = null; seenEdits.current = null;
     checkRef.current({ full: true });
   }, [cloud?.fileToken, !!cloud?.base, editorReady]);
   // Desktop: open the editor (minimized) at start, so the first read needs no click.
@@ -318,6 +358,7 @@ export function CloudSyncProvider({ children }) {
       if (result.conflicts.length) { setConflicts({ list: result.conflicts, resolve: picked => run({ ...choices, ...picked }) }); return; }
       commit(d => { applyMerged(d, result.merged); }, '从云文档合并更新');
       setWaiting(null);
+      setDataProblem(result.problem || '');
       notify?.(joinNotes(`已合并云文档的修改：${result.fromCloud} 处`, restoredText(result.restored), fixedText(result.repaired)));
     };
     run({});
@@ -325,6 +366,7 @@ export function CloudSyncProvider({ children }) {
 
   const value = {
     cloud, pm, bridge, status, connector, pending, busy, error, result, waiting, resolveWaiting,
+    dataProblem: [problemText(dataProblem), references && `表格中有引用对不上：${references}。这些记录已保留（显示在「全部」或「待归类」），请改正 ID 或先在对应表中添加该记录`].filter(Boolean).join('\n'),
     linked: !!cloud?.fileToken, synced: !!cloud?.base,
     editorReady: !!status?.editorOpen && status.readOnly === false,
     canLive: !!connector && !!status?.editorOpen,

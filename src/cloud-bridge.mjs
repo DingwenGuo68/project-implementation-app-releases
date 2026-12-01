@@ -56,5 +56,7 @@ export function bridgeConnector(fileToken) {
     write: (changes, baseHash, who = '') => bridgeRequest('write', { fileToken, payload: { changes, baseHash, who }, timeout: 15 * 60000 }),
     // { revision, lock } — the cloud file's change counter; polled instead of a full read.
     revision: () => bridgeRequest('revision', { fileToken, timeout: 20000 }),
+    // Gives rows typed into the cloud Excel without an ID one (see cloud-editor-ops fillMissingIds).
+    fillIds: (specs, who = '') => bridgeRequest('fillIds', { fileToken, payload: { specs, who }, timeout: 5 * 60000 }),
   };
 }

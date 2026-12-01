@@ -1,7 +1,7 @@
 // Live sync with the cloud workbook through a connector ({ read, write }).
 // read()  → { sheets, hash }                       whole workbook as cloud-workbook.mjs reads it
 // write(changes, baseHash) → { report, sheets, hash } refuses (error.conflict) when the cloud hash ≠ baseHash
-import { workbookToProject } from './cloud-workbook.mjs';
+import { workbookToProject, workbookTables } from './cloud-workbook.mjs';
 import { compareProjects } from './cloud-sync.mjs';
 import { changeSet, markSynced, pendingChanges, CLOUD_KEY } from './cloud-connection.mjs';
 import { mergeWithCloud } from './cloud-merge.mjs';
@@ -11,20 +11,56 @@ const planProblem = project => {
   try { validateTree(project.tasks || []); validateExecutions(project.tasks || [], project.quantities || [], project.tests || []); return ''; }
   catch (error) { return error.message || String(error); }
 };
-// A merge must not turn a valid plan into an invalid one (two people's edits can each be fine on
-// their own and clash together). Problems the project already had are not blamed on the merge.
+// Plan checks after a merge. Two people's edits can each be fine and clash together, and values
+// typed straight into the cloud Excel are not checked by anyone. Such a problem is reported, not
+// allowed to stop the sync: refusing would leave everyone unable to submit until someone repairs
+// the file by hand. Only a parent loop stops it (the plan cannot be shown or scheduled with one).
+// Returns '' or the problem; problems the project already had are not reported again.
+export const STRUCTURAL = /父子循环/;
 export function checkMerged(before, merged) {
   const problem = planProblem(merged);
-  if (problem && !planProblem(before)) throw Object.assign(Error(`合并别人的修改后计划校验未通过，本次没有写入：${problem}`), { mergeInvalid: true });
+  if (!problem || planProblem(before) === problem) return '';
+  if (STRUCTURAL.test(problem)) throw Object.assign(Error(`合并后计划出现父子循环，本次没有写入：${problem}`), { mergeInvalid: true });
+  return problem;
+}
+
+// Tables whose rows get a generated ID when one was typed into the cloud Excel without it.
+// (The project row is one record; the baseline and field definitions are keyed by meaning.)
+const NO_GENERATED_ID = new Set(['project', 'baseline', 'custom_definitions']);
+export function missingIdSpecs(sheets) {
+  const specs = [];
+  for (const t of workbookTables()) {
+    if (NO_GENERATED_ID.has(t.key) || !t.id_key) continue;
+    const sheet = sheets[t.sheet];
+    const col = sheet?.keys.indexOf(t.id_key) ?? -1;
+    if (col < 0) continue;
+    const ids = sheet.rows.map(r => r[col]);
+    const missing = ids.some(v => v === null || v === undefined || v === '');
+    const repeated = new Set(ids.filter(v => v !== null && v !== undefined && v !== '').map(String)).size < ids.filter(v => v !== null && v !== undefined && v !== '').length;
+    if (missing || repeated) specs.push({ sheet: t.sheet, idKey: t.id_key, prefix: t.key });
+  }
+  return specs;
+}
+// Reads the whole cloud file; rows without an ID, or with an ID copied from another row, get
+// their own in the cloud file first (when the editor can write and the bridge knows how), so every
+// record is known by its own ID from here on.
+export async function readCloud(connector, who = '') {
+  const read = await connector.read();
+  const specs = missingIdSpecs(read.sheets);
+  if (!specs.length || !connector.fillIds) return { ...read, filled: 0 };
+  try {
+    const out = await connector.fillIds(specs, who);
+    return { ...read, ...out, edits: read.edits };
+  } catch { return { ...read, filled: 0 }; } // read-only editor or older bridge: use what was read
 }
 
 // Reads the cloud file and compares it with the open project (nothing is changed yet).
 // `raw` is the cloud content as stored (before the App's load-time corrections), for merging.
-export async function pullPreview(data, connector, prepare = project => project) {
-  const { sheets, hash, revision = null } = await connector.read();
+export async function pullPreview(data, connector, prepare = project => project, { who = '' } = {}) {
+  const { sheets, hash, revision = null, edits = null, filled = 0 } = await readCloud(connector, who);
   const raw = workbookToProject(sheets);
   const incoming = prepare(workbookToProject(sheets));
-  return { incoming, raw, hash, revision, diff: compareProjects(data, incoming) };
+  return { incoming, raw, hash, revision, edits, filled, diff: compareProjects(data, incoming) };
 }
 
 // Raised when the same record was changed here and in the cloud: the operator chooses per record.
@@ -47,19 +83,21 @@ export async function submitChanges(data, connector, { full = false, choices = {
   if (!full && !base) throw Error('还没有和这个云文档同步过：请先「以云文档为准」读取，或「用当前项目写入云文档」');
   let pending = pendingChanges(data);
   if (!full && !pending.rows.length) return { report: [], hash: base.version, mismatch: null, base };
-  let current = data, merged = null, fromCloud = 0, restored = [], repaired = [];
+  let current = data, merged = null, fromCloud = 0, restored = [], repaired = [], problem = '';
   let written;
   try { written = await connector.write(changeSet(data, pending, { full }), full ? null : base.version, who); }
   catch (error) {
     if (full || !error.conflict) throw error;
-    const cloud = await connector.read();
+    const cloud = await readCloud(connector, who);
     const result = mergeWithCloud(data, workbookToProject(cloud.sheets), { cloudVersion: cloud.hash, choices, revision: cloud.revision ?? null });
     if (result.conflicts.length) throw new MergeConflictError(result.conflicts);
-    checkMerged(data, result.merged);
+    const mergeProblem = checkMerged(data, result.merged);
+    if (mergeProblem) result.problem = mergeProblem;
     current = merged = result.merged;
     fromCloud = result.fromCloud;
     pending = pendingChanges(current);
-    if (!pending.rows.length) return { report: [], hash: cloud.hash, mismatch: null, base: current[CLOUD_KEY].base, merged, fromCloud, restored: result.restored, repaired: result.repaired };
+    problem = result.problem || '';
+    if (!pending.rows.length) return { report: [], hash: cloud.hash, mismatch: null, base: current[CLOUD_KEY].base, merged, fromCloud, restored: result.restored, repaired: result.repaired, problem };
     written = await connector.write(changeSet(current, pending), cloud.hash, who);
     restored = result.restored;
     repaired = result.repaired;
@@ -68,14 +106,14 @@ export async function submitChanges(data, connector, { full = false, choices = {
   const check = compareProjects(current, workbookToProject(sheets));
   const mismatch = check.total ? check.rows : null;
   const synced = mismatch ? null : markSynced(structuredClone(current), { version: hash, source: 'bridge', cloudProject: workbookToProject(sheets), revision })[CLOUD_KEY].base;
-  return { report, hash, mismatch, base: synced, merged, fromCloud, restored, repaired };
+  return { report, hash, mismatch, base: synced, merged, fromCloud, restored, repaired, problem };
 }
 
 // "Update from cloud document" for a project already synced: merge instead of replacing, so
 // changes not submitted yet are kept. Returns mergeWithCloud's result.
-// Throws when the merged plan would not pass the plan checks (see checkMerged).
+// result.problem: a plan check the merged project does not pass (see checkMerged).
 export function mergePulled(data, review, choices = {}) {
   const result = mergeWithCloud(data, review.raw, { cloudVersion: review.hash, choices, revision: review.revision ?? null });
-  if (!result.conflicts.length) checkMerged(data, result.merged);
+  if (!result.conflicts.length) result.problem = checkMerged(data, result.merged);
   return result;
 }

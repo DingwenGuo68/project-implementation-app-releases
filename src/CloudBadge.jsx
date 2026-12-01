@@ -38,6 +38,7 @@ export function CloudBadge() {
       </ul>
       {c.waiting && <p className="cloud-panel-error">{`你和别人改了同一处（${c.waiting.count} 条记录），请选择保留哪一版，其他修改会一起合并。`}
         <button type="button" className="btn small primary" onClick={() => { setOpen(false); c.resolveWaiting(); }}>处理</button></p>}
+      {c.dataProblem && <p className="cloud-panel-error">{c.dataProblem}</p>}
       {c.result?.ok && <p className="cloud-panel-ok">{c.result.text}</p>}
       {c.error && <p className="cloud-panel-error">{c.error}</p>}
       <div className="cloud-panel-actions">

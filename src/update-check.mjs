@@ -10,6 +10,7 @@ const LATEST_API = `https://api.github.com/repos/${RELEASE_REPO}/releases/latest
 const CACHE_MINUTES = 20;
 // A release published without its installer yet is looked at again soon.
 const NO_INSTALLER_MINUTES = 3;
+const FRESH_MINUTES = 10;
 const CACHE_KEY = 'pi-update-check';
 const SKIP_KEY = 'pi-update-skip';
 
@@ -33,6 +34,7 @@ export function releaseInfo(release) {
     name: release.name || release.tag_name,
     notes: String(release.body || '').trim(),
     published: String(release.published_at || '').slice(0, 10),
+    publishedAt: release.published_at || '',
     page: release.html_url || RELEASES_PAGE,
     // `api`: the same file through the API, a second way to download it.
     installer: installer ? { name: installer.name, url: installer.browser_download_url, api: installer.url || null, size: installer.size } : null,
@@ -64,6 +66,10 @@ export async function checkForUpdate({ force = false, startup = false, current =
   }
   const release = cached.release;
   if (!release || compareVersions(release.version, current) <= 0) return null;
+  // GitHub refuses to hand out a just-published installer for several minutes (measured: about
+  // 5 minutes of HTTP 400), so a release is offered once it is FRESH_MINUTES old.
+  const age = now - Date.parse(release.publishedAt || '');
+  if (release.installer && age >= 0 && age < FRESH_MINUTES * 60000) return null;
   if (!force && readJson(SKIP_KEY) === release.version) return null;
   return release;
 }

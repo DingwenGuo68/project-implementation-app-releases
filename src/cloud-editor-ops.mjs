@@ -149,10 +149,31 @@ const writeSync = (ws, s) => putValues(ws, SYNC_RANGE, [[SYNC_LABEL, s.revision 
 // { revision, lock: { owner, until } | null } — one small read, cheap enough to poll.
 export async function syncState(app) {
   const ws = await syncSheet(app);
-  if (!ws) return { revision: 0, lock: null };
+  if (!ws) return { revision: 0, lock: null, ...editState() };
   const s = await readSync(ws);
-  return { revision: s.revision, lock: s.token && s.until > Date.now() ? { owner: s.owner, until: s.until } : null };
+  return { revision: s.revision, lock: s.token && s.until > Date.now() ? { owner: s.owner, until: s.until } : null, ...editState() };
 }
+
+// ---------- edits made anywhere in the file ----------
+// The editor reports every change to the file, including ones typed directly into the cloud Excel
+// by someone else (measured: ~0.6 s after the other editor wrote): Worksheet_Change for cells,
+// Version_Change for a new saved version. They are counted here, so the App can notice edits
+// that did not come through an App submit (those do not raise the revision number).
+// Changes caused by this editor's own App writes are not counted.
+const edits = { count: 0, at: 0, watching: false, quietUntil: 0 };
+export const editState = () => ({ edits: edits.count, editedAt: edits.at, watching: edits.watching });
+export async function watchEdits(openApi) {
+  if (edits.watching || !openApi?.ApiEvent?.AddApiEventListener) return edits.watching;
+  const seen = () => { if (Date.now() < edits.quietUntil) return; edits.count++; edits.at = Date.now(); };
+  try {
+    await openApi.ApiEvent.AddApiEventListener('Worksheet_Change', seen);
+    await openApi.ApiEvent.AddApiEventListener('Version_Change', seen);
+    edits.watching = true;
+  } catch { /* an editor without these events: the App falls back to the revision number */ }
+  return edits.watching;
+}
+export const editTiming = { ownWriteQuietMs: 4000 }; // tests shorten it
+const quiet = ms => { edits.quietUntil = Math.max(edits.quietUntil, Date.now() + ms); };
 
 // Takes the lock, waiting while someone else holds a live one. The cloud editor shares cells
 // between everyone's editors with a short delay, so the lock is written, given time to settle,
@@ -190,6 +211,47 @@ export async function releaseLock(lock, { written = false } = {}) {
   return revision;
 }
 
+// ---------- rows typed or copied into the cloud Excel ----------
+// Every record is matched by its ID (merge, write). Rows edited directly in the cloud Excel can
+// break that in two ways, and the App repairs both in the cloud file itself before using the data:
+//  - a new row typed without an ID: it gets one (otherwise it is known under a position-based
+//    stand-in and can end up written as a second row);
+//  - a row copied from another one, ID included: the copy (the lower row) gets its own ID
+//    (otherwise both rows are one record to the App and one of them disappears from it).
+// specs: [{ sheet, idKey, prefix }]. Runs under the submit lock; returns
+// { filled, sheets, hash, revision } with the file as it is afterwards.
+export async function fillMissingIds(app, specs, who = '') {
+  const sheets = new Map((await sheetList(app)).map(s => [s.name, s.ws]));
+  quiet(LOCK_MS);
+  const lock = await acquireLock(app, who || '其他人');
+  let filled = 0, revision = null;
+  try {
+    for (const { sheet, idKey, prefix } of specs) {
+      const ws = sheets.get(sheet);
+      if (!ws) continue;
+      const values = await retrying(() => usedValues(ws));
+      const keys = trimRow(values[1] || []).map(k => (blank(k) ? '' : String(k)));
+      const col = keys.indexOf(idKey);
+      if (col < 0) continue;
+      const seen = new Set();
+      for (let r = DATA_ROW - 1; r < values.length; r++) {
+        const row = values[r] || [];
+        if (!keys.some((_, c) => !blank(row[c]))) continue;
+        if (!blank(row[col]) && !seen.has(String(row[col]))) { seen.add(String(row[col])); continue; }
+        const id = `${prefix}-${Math.random().toString(16).slice(2, 10)}`;
+        const cell = `${columnName(col)}${r + 1}`;
+        await putValues(ws, `${cell}:${cell}`, [[id]]);
+        filled++;
+      }
+    }
+  } finally {
+    revision = await releaseLock(lock, { written: filled > 0 }).catch(() => null);
+    edits.quietUntil = Date.now() + editTiming.ownWriteQuietMs;
+  }
+  const read = await readWorkbook(app);
+  return { filled, sheets: read, hash: workbookHash(read), revision };
+}
+
 // Conflict check + write + read-back, shared by the desktop App and the browser bridge.
 // A write the editor gave up on half way has already changed the cloud file, so its hash no longer
 // matches the App's base. Writing is idempotent (rows are matched by id, new rows appended only when
@@ -198,6 +260,7 @@ export async function releaseLock(lock, { written = false } = {}) {
 const CONFLICT = '云文档已被其他人修改，请先从云文档更新再提交';
 // Only one App writes at a time (acquireLock); the revision goes up once the write succeeded.
 export async function writeWorkbook(app, { changes, baseHash, who = '' }, memory = {}) {
+  quiet(LOCK_MS);
   const lock = await acquireLock(app, who || '其他人');
   let written = false;
   try {
@@ -206,6 +269,8 @@ export async function writeWorkbook(app, { changes, baseHash, who = '' }, memory
     return { ...out, revision: await releaseLock(lock, { written }).catch(() => null) };
   } finally {
     if (!written) await releaseLock(lock).catch(() => {});
+    // The editor reports our own cells a moment later; those are not someone else's edits.
+    edits.quietUntil = Date.now() + editTiming.ownWriteQuietMs;
   }
 }
 async function writeLocked(app, { changes, baseHash }, memory) {

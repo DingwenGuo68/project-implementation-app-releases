@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         项目实施云文档桥接
 // @namespace    project-implementation-app
-// @version      0.4.80.12
+// @version      0.4.82.13
 // @description  让项目实施 App 通过云文档在线编辑页读写项目 Excel（cloud-workbook.v1）。只在你自己的浏览器里、以你的云文档权限运行。
 // @match        file:///*
 // @match        http://localhost/*
@@ -155,10 +155,31 @@
   var writeSync = (ws, s) => putValues(ws, SYNC_RANGE, [[SYNC_LABEL, s.revision || 0, s.owner || "", s.until || "", s.token || ""]]);
   async function syncState(app) {
     const ws = await syncSheet(app);
-    if (!ws) return { revision: 0, lock: null };
+    if (!ws) return { revision: 0, lock: null, ...editState() };
     const s = await readSync(ws);
-    return { revision: s.revision, lock: s.token && s.until > Date.now() ? { owner: s.owner, until: s.until } : null };
+    return { revision: s.revision, lock: s.token && s.until > Date.now() ? { owner: s.owner, until: s.until } : null, ...editState() };
   }
+  var edits = { count: 0, at: 0, watching: false, quietUntil: 0 };
+  var editState = () => ({ edits: edits.count, editedAt: edits.at, watching: edits.watching });
+  async function watchEdits(openApi) {
+    if (edits.watching || !openApi?.ApiEvent?.AddApiEventListener) return edits.watching;
+    const seen = () => {
+      if (Date.now() < edits.quietUntil) return;
+      edits.count++;
+      edits.at = Date.now();
+    };
+    try {
+      await openApi.ApiEvent.AddApiEventListener("Worksheet_Change", seen);
+      await openApi.ApiEvent.AddApiEventListener("Version_Change", seen);
+      edits.watching = true;
+    } catch {
+    }
+    return edits.watching;
+  }
+  var editTiming = { ownWriteQuietMs: 4e3 };
+  var quiet = (ms) => {
+    edits.quietUntil = Math.max(edits.quietUntil, Date.now() + ms);
+  };
   async function acquireLock(app, owner, { now: now2 = () => Date.now() } = {}) {
     const ws = await syncSheet(app);
     if (!ws) return null;
@@ -190,8 +211,43 @@
     await writeSync(lock.ws, { revision, owner: "", until: "", token: "" });
     return revision;
   }
+  async function fillMissingIds(app, specs, who = "") {
+    const sheets = new Map((await sheetList(app)).map((s) => [s.name, s.ws]));
+    quiet(LOCK_MS);
+    const lock = await acquireLock(app, who || "其他人");
+    let filled = 0, revision = null;
+    try {
+      for (const { sheet, idKey, prefix } of specs) {
+        const ws = sheets.get(sheet);
+        if (!ws) continue;
+        const values = await retrying(() => usedValues(ws));
+        const keys = trimRow(values[1] || []).map((k) => blank(k) ? "" : String(k));
+        const col = keys.indexOf(idKey);
+        if (col < 0) continue;
+        const seen = /* @__PURE__ */ new Set();
+        for (let r = DATA_ROW - 1; r < values.length; r++) {
+          const row = values[r] || [];
+          if (!keys.some((_, c) => !blank(row[c]))) continue;
+          if (!blank(row[col]) && !seen.has(String(row[col]))) {
+            seen.add(String(row[col]));
+            continue;
+          }
+          const id = `${prefix}-${Math.random().toString(16).slice(2, 10)}`;
+          const cell = `${columnName(col)}${r + 1}`;
+          await putValues(ws, `${cell}:${cell}`, [[id]]);
+          filled++;
+        }
+      }
+    } finally {
+      revision = await releaseLock(lock, { written: filled > 0 }).catch(() => null);
+      edits.quietUntil = Date.now() + editTiming.ownWriteQuietMs;
+    }
+    const read = await readWorkbook(app);
+    return { filled, sheets: read, hash: workbookHash(read), revision };
+  }
   var CONFLICT = "云文档已被其他人修改，请先从云文档更新再提交";
   async function writeWorkbook(app, { changes, baseHash, who = "" }, memory = {}) {
+    quiet(LOCK_MS);
     const lock = await acquireLock(app, who || "其他人");
     let written = false;
     try {
@@ -201,6 +257,7 @@
     } finally {
       if (!written) await releaseLock(lock).catch(() => {
       });
+      edits.quietUntil = Date.now() + editTiming.ownWriteQuietMs;
     }
   }
   async function writeLocked(app, { changes, baseHash }, memory) {
@@ -297,7 +354,7 @@
 
   // userscript/bridge.js
   var writeMemory = {};
-  var VERSION = "0.4.80.12";
+  var VERSION = "0.4.82.13";
   var REQ = "pi:req";
   var RES = "pi:res:";
   var EDITOR = "pi:editor:";
@@ -335,7 +392,7 @@
         GM_openInTab(`https://docs.hikvision.com/#/file/${fileToken}`, { active: true, insert: true, setParent: true });
         return reply(id, { ok: true, result: true });
       }
-      if (op === "read" || op === "write" || op === "revision") {
+      if (op === "read" || op === "write" || op === "revision" || op === "fillIds") {
         const requestId = uid();
         let done = false;
         const listener = GM_addValueChangeListener(RES + requestId, (_name, _old, value) => {
@@ -375,6 +432,7 @@
       for (let i = 0; i < 120 && !page.WPSOpenApi; i++) await new Promise((r) => setTimeout(r, 500));
       if (!page.WPSOpenApi) throw Error("编辑器接口未加载");
       await page.WPSOpenApi.ready();
+      await watchEdits(page.WPSOpenApi);
       return page.WPSOpenApi.Application;
     };
     if (fileToken) waitForApi().then(async (app) => {
@@ -397,19 +455,22 @@
       };
       GM_addValueChangeListener(REQ, async (_name, _old, req) => {
         if (!req || req.fileToken !== fileToken || now() - req.at > TIMEOUT_MS) return;
-        if (req.op === "write" && await workbook.ReadOnly) return;
-        const owner = chosen(req.op);
+        const writes = req.op === "write" || req.op === "fillIds";
+        if (writes && await workbook.ReadOnly) return;
+        const owner = chosen(writes ? "write" : req.op);
         log("request", req.op, req.id, owner === instance ? "handling" : "left to " + owner);
         if (owner !== instance) return;
         const started = now();
         let answer;
         try {
           if (req.op === "read") {
-            const { revision } = await syncState(app);
+            const { revision, edits: edits2 } = await syncState(app);
             const sheets = await readWorkbook(app);
-            answer = { ok: true, result: { sheets, hash: workbookHash(sheets), revision } };
+            answer = { ok: true, result: { sheets, hash: workbookHash(sheets), revision, edits: edits2 } };
           } else if (req.op === "revision") {
             answer = { ok: true, result: await syncState(app) };
+          } else if (req.op === "fillIds") {
+            answer = { ok: true, result: await fillMissingIds(app, req.payload.specs, req.payload.who) };
           } else {
             answer = { ok: true, result: await writeWorkbook(app, req.payload, writeMemory) };
           }

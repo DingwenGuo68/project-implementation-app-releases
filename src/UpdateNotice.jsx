@@ -52,7 +52,7 @@ export function UpdateNotice() {
   async function update() {
     if (!canInstall) { window.open(release.installer?.url || release.page, '_blank', 'noopener'); return; }
     setJob({ phase: 'download', received: 0, total: release.installer.size });
-    const stop = updater.onProgress(p => setJob(j => (j?.phase === 'download' ? { ...j, retry: null, ...p } : j)));
+    const stop = updater.onProgress(p => setJob(j => (j?.phase === 'download' ? { ...j, retry: null, resume: null, ...p } : j)));
     try {
       await updater.download(release.installer.url, release.installer.size, release.installer.api);
       setJob({ phase: 'install' });
@@ -64,6 +64,7 @@ export function UpdateNotice() {
   const percent = job?.total ? Math.min(100, Math.round(job.received / job.total * 100)) : 0;
   const action = canInstall ? '立即更新' : release.installer ? `下载安装包 ${megabytes(release.installer.size)}` : '打开发布页';
   const status = job?.phase === 'download' && job.retry ? `下载服务器暂时没有响应，${job.wait} 秒后第 ${job.retry} 次尝试…`
+    : job?.phase === 'download' && job.resume ? `下载中断，正在从 ${megabytes(job.received)} 处继续（第 ${job.resume} 次）…`
     : job?.phase === 'download' ? `正在下载 ${percent}%（${megabytes(job.received)} / ${megabytes(job.total)}）`
     : job?.phase === 'install' ? '下载完成，正在安装，App 会自动关闭并重新打开…'
     : job?.phase === 'error' ? `更新失败：${job.error}` : '';
@@ -76,10 +77,11 @@ export function UpdateNotice() {
     </div>}
     <div className="update-actions">
       <button type="button" className="btn small primary" disabled={busy} onClick={update}>{job?.phase === 'error' ? '重试' : action}</button>
+      {job?.phase === 'error' && release.installer && <button type="button" className="btn small" onClick={() => window.open(release.installer.url, '_blank', 'noopener')}>用浏览器下载</button>}
       {!busy && <button type="button" className="btn small" onClick={() => { setBanner(false); setPanel(false); }}>稍后</button>}
       {!busy && <button type="button" className="btn small update-skip" onClick={() => { skipVersion(release.version); setRelease(null); }}>跳过此版本</button>}
     </div>
-    {!canInstall && release.installer && <p className="update-hint">下载后关闭 App，双击安装包覆盖安装；项目数据会保留。</p>}
+    {(!canInstall || job?.phase === 'error') && release.installer && <p className="update-hint">下载后关闭 App，双击安装包覆盖安装；项目数据会保留。</p>}
   </>;
 
   return <>

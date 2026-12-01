@@ -3,7 +3,7 @@
   "productName": "项目实施App",
   "copyright": "DingwenGuo68",
   "directories": { "output": "release", "buildResources": "build" },
-  "files": ["main.cjs", "preload-app.cjs", "preload-docs.cjs", "app/**", "build/editor-ops.js", "build/icon.png", "package.json"],
+  "files": ["main.cjs", "update-download.cjs", "preload-app.cjs", "preload-docs.cjs", "app/**", "build/editor-ops.js", "build/icon.png", "package.json"],
   "asar": true,
   "publish": null,
   "win": {

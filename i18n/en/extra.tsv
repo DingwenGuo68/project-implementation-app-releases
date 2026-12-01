@@ -57,3 +57,11 @@
 已自动修正 {0} 处：{1}	Corrected automatically ({0}): {1}
 已从云文档载入项目「{0}」，之后在 App 中修改并提交即可。已自动修正：{1}，提交后云文档也会更新。	Loaded project "{0}" from the cloud document; edit and submit in the App from now on. Corrected automatically: {1}; the cloud document is updated on the next submit.
 云文档与本项目一致，已连接并同步。云文档中有 {0} 处需要修正：{1}，提交后云文档会更新。	The cloud document matches this project; connected and synced. {0} values in the cloud document need correcting: {1}; they are updated on the next submit.
+下载中断，正在从 {0} 处继续（第 {1} 次）…	Download interrupted, continuing from {0} (attempt {1})…
+下载多次中断，请稍后点「重试」	The download was interrupted several times. Click "Retry" a little later
+云文档数据有一处需要修正：{0}（多为在表格中直接填写的内容），已照常同步，请在 App 中改正后提交	The cloud document has a value that needs correcting: {0} (usually something typed directly into the sheet). Syncing continued; correct it in the App and submit
+合并后计划出现父子循环，本次没有写入：{0}	After merging, the plan has a parent/child loop, so nothing was written: {0}
+云文档中的 JSON 内容无法解析：{0}	JSON content in the cloud document cannot be read: {0}
+{0}「{1}」的{2}「{3}」不存在	{0} "{1}": {2} "{3}" does not exist
+表格中有引用对不上：{0}。这些记录已保留（显示在「全部」或「待归类」），请改正 ID 或先在对应表中添加该记录	Some references in the sheet point at nothing: {0}. These records are kept (shown under "All" or "Unassigned"); correct the ID or first add that record to its sheet
+用浏览器下载	Download in browser

@@ -8,7 +8,7 @@
 import { schema } from './data.mjs';
 
 export const WORKBOOK_VERSION = 'cloud-workbook.v1';
-export const APP_VERSION = '0.4.81';
+export const APP_VERSION = '0.4.82';
 export const CELL_TEXT_LIMIT = 30000; // Excel allows 32,767 characters per cell; keep a margin.
 export const HEADER_ROWS = 3; // 1 中文名称, 2 字段键, 3 填写说明; data starts on row 4.
 export const EXTRA = 'extra_json';
@@ -140,9 +140,48 @@ export function projectToWorkbook(data, { generatedAt = '' } = {}) {
   return { version: WORKBOOK_VERSION, sheets };
 }
 
-function decode(value, type) {
+// Cells typed directly into the cloud Excel (measured in the editor, 2026-12-01):
+//  - in a text-formatted cell a value comes back exactly as typed: 2026/12/3, 2026年12月3日, " P2 ";
+//  - in a General cell (rows below the area the App formatted) a date comes back as a serial day
+//    number (2026/12/3 → 46359, with a fraction for a time) and digits as a number.
+// Values are brought to the App's own form here, so they compare, validate and display like
+// values entered in the App: dates YYYY-MM-DD, times YYYY-MM-DD HH:mm, text trimmed.
+const pad = n => String(n).padStart(2, '0');
+const DATE_TEXT = /^(\d{4})\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})\s*日?(?:[\sT]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/;
+const FULL_WIDTH = /[０-９．－]/g;
+const halfWidth = text => text.replace(FULL_WIDTH, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
+// Excel day 25569 is 1970-01-01; the time of day is local wall-clock time.
+const serialParts = n => {
+  const day = new Date((Math.floor(n) - 25569) * 86400000);
+  const minutes = Math.round((n - Math.floor(n)) * 1440);
+  return [day.getUTCFullYear(), day.getUTCMonth() + 1, day.getUTCDate(), Math.floor(minutes / 60), minutes % 60, 0];
+};
+function dateValue(value, withTime) {
+  let parts = null;
+  if (typeof value === 'number' && value > 20000 && value < 80000) parts = serialParts(value);
+  else if (typeof value === 'string') {
+    const m = halfWidth(value.trim()).match(DATE_TEXT);
+    if (m) parts = [+m[1], +m[2], +m[3], m[4] ? +m[4] : 0, m[5] ? +m[5] : 0, m[6] ? +m[6] : 0];
+  }
+  if (!parts) return typeof value === 'string' ? value.trim() : value;
+  const [y, mo, d, h, mi, s] = parts;
+  if (mo < 1 || mo > 12 || d < 1 || d > 31) return value;
+  const date = `${y}-${pad(mo)}-${pad(d)}`;
+  return withTime ? `${date} ${pad(h)}:${pad(mi)}` : date;
+}
+
+// IDs and pick-list values are compared exactly, so spaces typed around them are dropped; free
+// text keeps its spaces.
+const TRIMMED = /(^|_)id$|^key$|^(severity|status|issue_type|kind|active|mobility|role|measure|node_type|quantity_source|applicability|record_kind|execution_kind|test_result|priority|phase|unit)$/;
+function decode(value, type, key = '') {
   if (blank(value)) return undefined;
-  if (type === 'json') return JSON.parse(value);
+  if (type === 'date') return dateValue(value, false);
+  // Times the App wrote (2026-12-01T12:11:00.000Z, 2026-12-01 13:11) are kept as they are;
+  // anything else typed is read as a local date and time, written the App's way: 2026-12-03 14:30.
+  if (type === 'datetime') return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}([ T]|$)/.test(value.trim()) ? value.trim() : dateValue(value, true);
+  if (type === 'text' && typeof value === 'string' && key && TRIMMED.test(key)) return value.trim() || undefined;
+  if (['number', 'integer'].includes(type) && typeof value === 'string') value = halfWidth(value).trim();
+  if (type === 'json') { try { return JSON.parse(value); } catch { throw Error(`云文档中的 JSON 内容无法解析：${String(value).slice(0, 40)}`); } }
   if (typeof value === 'string' && value.startsWith(JSON_PREFIX)) return JSON.parse(value.slice(JSON_PREFIX.length));
   if (['number', 'integer'].includes(type) && typeof value === 'string' && value.trim() !== '' && !Number.isNaN(Number(value))) return Number(value);
   // The cloud editor returns booleans in a block read as "1" / "0"; files hold TRUE / FALSE.
@@ -181,7 +220,7 @@ export function workbookToProject(sheets) {
       const record = {};
       sheet.keys.forEach((key, i) => {
         if (!types.has(key)) return; // unknown columns are left for the adapter to report
-        const value = decode(unchunk(r[i]), types.get(key));
+        const value = decode(unchunk(r[i]), types.get(key), key);
         if (value === undefined) return;
         if (key === EXTRA) Object.assign(record, value); else record[key] = value;
       });

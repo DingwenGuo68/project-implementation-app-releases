@@ -4,7 +4,8 @@ import { makeDemo } from '../src/data.mjs';
 import { seedDeploymentDemo } from '../src/deployment.mjs';
 import { migrateProject } from '../src/project-config.mjs';
 import { projectToWorkbook } from '../src/cloud-workbook.mjs';
-import { readWorkbook, writeChanges, workbookHash } from '../src/cloud-editor-ops.mjs';
+import { readWorkbook, writeChanges, workbookHash, fillMissingIds, lockTiming } from '../src/cloud-editor-ops.mjs';
+Object.assign(lockTiming, { settle: 5, recheck: 2, poll: 5, maxWait: 2000 });
 import { pullPreview, submitChanges } from '../src/cloud-live-sync.mjs';
 import { pendingChanges } from '../src/cloud-connection.mjs';
 import { applyImportedProject } from '../src/cloud-sync.mjs';
@@ -21,6 +22,7 @@ function connectorFor(app) {
       const sheets = await readWorkbook(app);
       return { report, sheets, hash: workbookHash(sheets) };
     },
+    fillIds: (specs, who) => fillMissingIds(app, specs, who),
   };
 }
 const syncFrom = (data, base) => { data.cloud = { ...(data.cloud || {}), base }; };
@@ -349,4 +351,124 @@ test('a merge leaves derived targets consistent with the merged cases', async ()
   assert.equal(out.repaired.length, 1);
   const { workbookToProject } = await import('../src/cloud-workbook.mjs');
   assert.equal(workbookToProject(await readWorkbook(app)).tasks.find(t => t.task_id === task.task_id).planned_quantity, merged.planned_quantity);
+});
+
+test('the editor counts edits made anywhere in the file, but not the App\'s own writes', async () => {
+  const ops = await import('../src/cloud-editor-ops.mjs');
+  Object.assign(ops.lockTiming, { settle: 5, recheck: 2, poll: 5, maxWait: 2000 });
+  const listeners = {};
+  const openApi = { ApiEvent: { AddApiEventListener: async (name, fn) => { (listeners[name] ||= []).push(fn); } } };
+  assert.equal(await ops.watchEdits(openApi), true);
+  await new Promise(r => setTimeout(r, 4100)); // earlier tests' own writes are no longer "just written"
+  const fire = name => listeners[name].forEach(fn => fn([{}]));
+  const app = mockApplication(projectToWorkbook(demo()));
+  const before = (await ops.syncState(app)).edits;
+  fire('Worksheet_Change'); fire('Version_Change'); // someone typed into the cloud Excel
+  const typed = await ops.syncState(app);
+  assert.equal(typed.edits, before + 2);
+  assert.ok(Date.now() - typed.editedAt < 1000);
+  await ops.writeWorkbook(app, { changes: [], baseHash: null, who: 'A' });
+  fire('Worksheet_Change'); // the editor reporting our own write
+  assert.equal((await ops.syncState(app)).edits, typed.edits);
+});
+
+test('a row typed into the cloud Excel without an ID gets one, and editing it later never duplicates it', async () => {
+  const { mergePulled } = await import('../src/cloud-live-sync.mjs');
+  const data = demo();
+  const app = mockApplication(projectToWorkbook({ project: {} }));
+  syncFrom(data, (await submitChanges(structuredClone(data), connectorFor(app), { full: true })).base);
+  // Someone adds an issue straight into the sheet, leaving the ID column empty.
+  const sheet = issueSheet(app), keys = sheet.grid[1];
+  const row = keys.map(() => '');
+  row[keys.indexOf('title')] = '表格里直接加的问题';
+  row[keys.indexOf('description')] = '无ID';
+  sheet.grid.push(row);
+  const preview = await pullPreview(data, connectorFor(app));
+  assert.equal(preview.filled, 1);
+  const id = sheet.grid.at(-1)[keys.indexOf('issue_id')];
+  assert.match(String(id), /^issues-[0-9a-f]{8}$/);
+  const merged = mergePulled(data, preview).merged;
+  const issue = merged.issues.find(i => i.title === '表格里直接加的问题');
+  assert.equal(issue.issue_id, id);
+  // Edited in the App afterwards and submitted: still one row.
+  issue.description = '在 App 里补充了描述';
+  const out = await submitChanges(structuredClone(merged), connectorFor(app));
+  assert.equal(out.mismatch, null);
+  const rows = (await readWorkbook(app))['07问题清单'].rows.filter(r => r.includes('表格里直接加的问题'));
+  assert.equal(rows.length, 1);
+  assert.ok(rows[0].includes('在 App 里补充了描述'));
+});
+
+// Seen on the real file: a row copied in the Excel (ID included) and then edited; the App showed
+// only one of the two issues.
+test('a row copied in the cloud Excel, ID included, becomes its own record and the original stays', async () => {
+  const { mergePulled } = await import('../src/cloud-live-sync.mjs');
+  const data = demo();
+  const app = mockApplication(projectToWorkbook({ project: {} }));
+  syncFrom(data, (await submitChanges(structuredClone(data), connectorFor(app), { full: true })).base);
+  const sheet = issueSheet(app), keys = sheet.grid[1];
+  const original = sheet.grid[3];
+  const copy = [...original];
+  copy[keys.indexOf('title')] = '复制后改名的问题';
+  sheet.grid.push(copy);
+  const preview = await pullPreview(data, connectorFor(app));
+  assert.equal(preview.filled, 1);
+  const idCol = keys.indexOf('issue_id');
+  assert.equal(sheet.grid[3][idCol], original[idCol], 'the upper row keeps its ID');
+  assert.notEqual(sheet.grid.at(-1)[idCol], original[idCol], 'the copy gets a new one');
+  const merged = mergePulled(data, preview).merged;
+  assert.ok(merged.issues.some(i => i.issue_id === original[idCol] && i.title === original[keys.indexOf('title')]));
+  assert.ok(merged.issues.some(i => i.title === '复制后改名的问题' && i.issue_id === sheet.grid.at(-1)[idCol]));
+});
+
+// Values typed straight into the cloud Excel, as the editor hands them back (measured 2026-12-01).
+test('dates, times, numbers and spaces typed in the cloud Excel read like values entered in the App', async () => {
+  const { workbookToProject } = await import('../src/cloud-workbook.mjs');
+  const data = demo();
+  const app = mockApplication(projectToWorkbook(data));
+  const set = (sheetName, idKey, id, key, value) => {
+    const s = app.sheets.find(x => x.Name === sheetName), k = s.grid[1];
+    s.grid.find((r, i) => i >= 3 && String(r[k.indexOf(idKey)]) === id)[k.indexOf(key)] = value;
+  };
+  const task = data.tasks.find(t => t.planned_finish && t.node_type === '实施动作');
+  const issue = data.issues[0];
+  set('05计划与动作', 'task_id', task.task_id, 'planned_finish', '2026年12月3日');
+  set('05计划与动作', 'task_id', task.task_id, 'planned_start', 46357); // General cell: 2026/12/1 as a day number
+  set('07问题清单', 'issue_id', issue.issue_id, 'severity', ' P2 ');
+  set('07问题清单', 'issue_id', issue.issue_id, 'occurred_at', '2026/12/3 14:30');
+  const p = workbookToProject(await readWorkbook(app));
+  const t = p.tasks.find(x => x.task_id === task.task_id), i = p.issues.find(x => x.issue_id === issue.issue_id);
+  assert.equal(t.planned_finish, '2026-12-03');
+  assert.equal(t.planned_start, '2026-12-01');
+  assert.equal(i.severity, 'P2');
+  assert.equal(i.occurred_at, '2026-12-03 14:30');
+});
+
+test('a value typed in the cloud Excel that breaks a plan check is reported, and syncing goes on', async () => {
+  const { mergePulled } = await import('../src/cloud-live-sync.mjs');
+  const start = demo();
+  const app = mockApplication(projectToWorkbook({ project: {} }));
+  syncFrom(start, (await submitChanges(structuredClone(start), connectorFor(app), { full: true })).base);
+  const task = start.tasks.find(t => t.quantity_source === '手工数量');
+  const s = app.sheets.find(x => x.Name === '05计划与动作'), k = s.grid[1];
+  s.grid.find((r, i) => i >= 3 && r[k.indexOf('task_id')] === task.task_id)[k.indexOf('planned_quantity')] = 0; // typed in the sheet
+  const local = structuredClone(start);
+  local.risks[0].response = '我同时改了风险';
+  const pulled = mergePulled(local, await pullPreview(local, connectorFor(app)));
+  assert.match(pulled.problem, /数量目标必须大于0/);
+  const out = await submitChanges(structuredClone(local), connectorFor(app));
+  assert.equal(out.mismatch, null);
+  assert.match(out.problem, /数量目标必须大于0/);
+  assert.ok((await readWorkbook(app))['17风险台账'].rows.some(r => r.includes('我同时改了风险')));
+});
+
+test('references typed in the cloud Excel that point at nothing are listed, the record is kept', async () => {
+  const { brokenReferences, referenceText } = await import('../src/derived-repair.mjs');
+  const { workbookTables } = await import('../src/cloud-workbook.mjs');
+  const data = demo();
+  assert.deepEqual(brokenReferences(data, workbookTables()), []);
+  data.devices.push({ device_id: 'DEV-CTU', kind: 'AGV', vehicle_no: 'CTU-100', scope_id: 'SCTU1', delivery_id: 'DEL-CTU-2' });
+  const text = referenceText(brokenReferences(data, workbookTables()));
+  assert.match(text, /CTU-100.*SCTU1.*不存在/);
+  assert.match(text, /DEL-CTU-2/);
 });

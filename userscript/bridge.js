@@ -6,7 +6,7 @@
 //   docs.hikvision.com file page     — opens the requested file in edit mode.
 //   cloud editor (docs-*.hikvision.com:567 …/weboffice/office/s/…) — runs reads/writes with
 //                                      WPSOpenApi.Application and answers through GM storage.
-import { readWorkbook, syncState, workbookHash, writeWorkbook } from '../src/cloud-editor-ops.mjs';
+import { fillMissingIds, readWorkbook, syncState, watchEdits, workbookHash, writeWorkbook } from '../src/cloud-editor-ops.mjs';
 
 const writeMemory = {};
 
@@ -47,7 +47,7 @@ if (isAppPage) {
       GM_openInTab(`https://docs.hikvision.com/#/file/${fileToken}`, { active: true, insert: true, setParent: true });
       return reply(id, { ok: true, result: true });
     }
-    if (op === 'read' || op === 'write' || op === 'revision') {
+    if (op === 'read' || op === 'write' || op === 'revision' || op === 'fillIds') {
       const requestId = uid();
       let done = false;
       const listener = GM_addValueChangeListener(RES + requestId, (_name, _old, value) => {
@@ -92,6 +92,7 @@ if (isEditor) {
     for (let i = 0; i < 120 && !page.WPSOpenApi; i++) await new Promise(r => setTimeout(r, 500));
     if (!page.WPSOpenApi) throw Error('编辑器接口未加载');
     await page.WPSOpenApi.ready();
+    await watchEdits(page.WPSOpenApi);
     return page.WPSOpenApi.Application;
   };
   if (fileToken) waitForApi().then(async app => {
@@ -116,19 +117,22 @@ if (isEditor) {
     };
     GM_addValueChangeListener(REQ, async (_name, _old, req) => {
       if (!req || req.fileToken !== fileToken || now() - req.at > TIMEOUT_MS) return;
-      if (req.op === 'write' && await workbook.ReadOnly) return;
-      const owner = chosen(req.op);
+      const writes = req.op === 'write' || req.op === 'fillIds';
+      if (writes && await workbook.ReadOnly) return;
+      const owner = chosen(writes ? 'write' : req.op);
       log('request', req.op, req.id, owner === instance ? 'handling' : 'left to ' + owner);
       if (owner !== instance) return;
       const started = now();
       let answer;
       try {
         if (req.op === 'read') {
-          const { revision } = await syncState(app);
+          const { revision, edits } = await syncState(app);
           const sheets = await readWorkbook(app);
-          answer = { ok: true, result: { sheets, hash: workbookHash(sheets), revision } };
+          answer = { ok: true, result: { sheets, hash: workbookHash(sheets), revision, edits } };
         } else if (req.op === 'revision') {
           answer = { ok: true, result: await syncState(app) };
+        } else if (req.op === 'fillIds') {
+          answer = { ok: true, result: await fillMissingIds(app, req.payload.specs, req.payload.who) };
         } else {
           answer = { ok: true, result: await writeWorkbook(app, req.payload, writeMemory) };
         }

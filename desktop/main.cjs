@@ -3,6 +3,7 @@
 // the WebOffice object model of those windows (no browser extension or userscript needed).
 const { app, BrowserWindow, ipcMain, shell, webContents, Menu, session, net } = require('electron');
 const { spawn } = require('node:child_process');
+const { downloadTo } = require('./update-download.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -16,6 +17,13 @@ const OPS = fs.readFileSync(path.join(__dirname, 'build', 'editor-ops.js'), 'utf
 const APP_PAGE = path.join(__dirname, 'app', 'index.html');
 
 if (!app.requestSingleInstanceLock()) app.quit();
+
+// Electron puts the product name into every request's User-Agent header. Ours is Chinese, and a
+// header with non-ASCII bytes is invalid HTTP: strict servers and company gateways answer it with
+// "HTTP Error 400. The request is badly formed" (seen on update downloads). Only ASCII is sent.
+const ASCII_NAME = 'ProjectImplementationApp';
+const asciiAgent = agent => agent.replace(/[^\x20-\x7E]+App\//, `${ASCII_NAME}/`).replace(/[^\x20-\x7E]+/g, '');
+app.userAgentFallback = asciiAgent(app.userAgentFallback);
 app.setAppUserModelId('com.dingwenguo.project-implementation');
 
 let mainWindow = null;
@@ -145,10 +153,11 @@ ipcMain.handle('pi-bridge', async (_event, { op, fileToken, payload }) => {
       const writable = list.some(e => !e.readOnly);
       return { ok: true, result: { editorOpen: list.length > 0, readOnly: list.length ? !writable : null, editors: list.length } };
     }
-    if (op === 'read' || op === 'write' || op === 'revision') {
-      const editor = choose(list, op);
-      if (!editor) return { ok: false, error: op === 'write' && list.length ? '云文档当前为只读，无法写入：需要该文件的编辑权限' : NO_EDITOR };
-      const call = op === 'write' ? `write(${JSON.stringify(payload)})` : `${op}()`;
+    if (op === 'read' || op === 'write' || op === 'revision' || op === 'fillIds') {
+      const writes = op === 'write' || op === 'fillIds';
+      const editor = choose(list, writes ? 'write' : op);
+      if (!editor) return { ok: false, error: writes && list.length ? '云文档当前为只读，无法写入：需要该文件的编辑权限' : NO_EDITOR };
+      const call = writes ? `${op}(${JSON.stringify(payload)})` : `${op}()`;
       return await run(editor.frame, call, 15 * 60000);
     }
     return { ok: false, error: '不支持的操作：' + op };
@@ -174,39 +183,6 @@ let updateFile = null;
 function logUpdate(line) {
   try { fs.mkdirSync(UPDATE_DIR, { recursive: true }); fs.appendFileSync(UPDATE_LOG, `${new Date().toISOString()} ${app.getVersion()} ${line}\n`); } catch { /* logging never blocks the update */ }
 }
-// Right after a release is published, GitHub's download servers can refuse its installer for a few
-// minutes (seen: HTTP 400 on every attempt within ~15 s). So attempts are spread over ~3 minutes,
-// and from the second one on they alternate with the API download address of the same file,
-// which goes through a different redirect.
-const RETRY_WAITS = [3, 8, 15, 30, 45, 60]; // seconds before attempts 2…7
-const pause = ms => new Promise(r => setTimeout(r, ms));
-async function fetchInstaller(url, apiUrl, onRetry) {
-  let last;
-  for (let attempt = 1; attempt <= RETRY_WAITS.length + 1; attempt++) {
-    const viaApi = !!apiUrl && attempt % 2 === 0;
-    const target = viaApi ? apiUrl : url;
-    const via = viaApi ? 'api' : 'download';
-    try {
-      const response = await net.fetch(target, { redirect: 'follow', cache: 'no-store', headers: viaApi ? { Accept: 'application/octet-stream' } : {} });
-      if (response.ok) { if (attempt > 1) logUpdate(`attempt ${attempt} ok via ${via}`); return response; }
-      const body = await response.text().catch(() => '');
-      let host = '';
-      try { host = new URL(response.url || target).host; } catch { /* keep empty */ }
-      logUpdate(`attempt ${attempt} via ${via}: HTTP ${response.status} from ${host} ${body.replace(/\s+/g, ' ').slice(0, 300)}`);
-      last = Error(`下载失败（HTTP ${response.status}）`);
-      if (response.status === 404 && !apiUrl) break; // no such file: repeating will not help
-    } catch (error) {
-      logUpdate(`attempt ${attempt} via ${via}: ${error.message}`);
-      last = Error(`下载失败（${error.message}）`);
-    }
-    const wait = RETRY_WAITS[attempt - 1];
-    if (wait === undefined) break;
-    onRetry({ retry: attempt + 1, wait });
-    await pause(wait * 1000);
-  }
-  throw Error(`${last.message}：GitHub 下载服务器暂时不可用，请过几分钟再点「重试」`);
-}
-
 ipcMain.handle('pi-update-download', async (event, { url, size, apiUrl }) => {
   if (!String(url).startsWith(RELEASE_DOWNLOADS) || !/\.exe$/i.test(url)) throw Error('只接受本项目发布页的安装包');
   if (apiUrl && !String(apiUrl).startsWith(RELEASE_ASSETS_API)) apiUrl = null;
@@ -218,25 +194,12 @@ ipcMain.handle('pi-update-download', async (event, { url, size, apiUrl }) => {
     updateFile = file;
     return { file, size };
   }
-  const response = await fetchInstaller(url, apiUrl, info => { if (!event.sender.isDestroyed()) event.sender.send('pi-update-progress', { received: 0, total: size || 0, ...info }); });
-  const total = Number(response.headers.get('content-length')) || size || 0;
-  const out = fs.createWriteStream(file);
-  let received = 0, lastSent = 0;
-  const reader = response.body.getReader();
-  try {
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      received += value.length;
-      if (!out.write(Buffer.from(value))) await new Promise(r => out.once('drain', r));
-      const now = Date.now();
-      if (now - lastSent > 200 && !event.sender.isDestroyed()) { lastSent = now; event.sender.send('pi-update-progress', { received, total }); }
-    }
-  } finally { await new Promise(r => out.end(r)); }
-  if ((size && received !== size) || (total && received !== total)) { fs.rmSync(file, { force: true }); throw Error('下载不完整，请重试'); }
-  if (!event.sender.isDestroyed()) event.sender.send('pi-update-progress', { received, total: received });
+  const result = await downloadTo({
+    url, apiUrl, file, size, fetch: net.fetch, log: logUpdate,
+    send: info => { if (!event.sender.isDestroyed()) event.sender.send('pi-update-progress', info); },
+  });
   updateFile = file;
-  return { file, size: received };
+  return result;
 });
 
 // Silent install over the current installation (same folder, same shortcuts), then start the App.
@@ -273,6 +236,7 @@ function keepLogins() {
 }
 
 app.whenReady().then(() => {
+  session.defaultSession.setUserAgent(asciiAgent(session.defaultSession.getUserAgent()));
   keepLogins();
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     { label: '文件', submenu: [{ role: 'reload', label: '重新加载' }, { type: 'separator' }, { role: 'quit', label: '退出' }] },
