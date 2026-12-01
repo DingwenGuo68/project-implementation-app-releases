@@ -82,7 +82,7 @@ export function CloudFileSync() {
 
       <div className="actions">
         {c.synced ? <>
-          <Btn primary disabled={!c.canSubmit} title={c.pm ? undefined : '由项目经理提交'} onClick={() => c.submit(false)}>
+          <Btn primary disabled={!c.canSubmit}  onClick={() => c.submit(false)}>
             {c.busy === '提交到云文档' ? '正在提交（约 20–40 秒）…' : `提交到云文档${c.pending.count ? `（${c.pending.count}）` : ''}`}</Btn>
           <Btn disabled={!c.canLive || !!c.busy} onClick={c.pull}>{c.busy === '读取云文档' ? '正在读取…' : '从云文档更新'}</Btn>
         </> : <Btn disabled={!c.canLive || !!c.busy} onClick={c.retryFirst}>

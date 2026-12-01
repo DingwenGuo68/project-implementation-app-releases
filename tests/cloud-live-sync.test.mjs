@@ -54,13 +54,21 @@ test('edit, submit, verify: the cloud matches and the next submit has nothing to
   assert.equal(pendingChanges(data).count, 0);
 });
 
-test('a change made in the cloud since the last sync blocks the submit', async () => {
+test('different fields of the same record changed on both sides are merged, not a conflict', async () => {
   const data = demo();
   const app = mockApplication(projectToWorkbook({ project: {} }));
   syncFrom(data, (await submitChanges(structuredClone(data), connectorFor(app), { full: true })).base);
-  app.sheets.find(s => s.Name === '17风险台账').grid[3][1] = '别人在云端改了';
-  data.risks[0].response = '我也改了';
-  await assert.rejects(() => submitChanges(structuredClone(data), connectorFor(app)), e => e.conflict === true);
+  const sheet = app.sheets.find(s => s.Name === '17风险台账');
+  const col = sheet.grid[1].indexOf('description');
+  assert.ok(col >= 0);
+  sheet.grid[3][col] = '别人在云端改了风险描述';
+  data.risks[0].response = '我改了应对措施';
+  const out = await submitChanges(structuredClone(data), connectorFor(app));
+  assert.equal(out.mismatch, null);
+  assert.equal(out.merged.risks[0].description, '别人在云端改了风险描述');
+  assert.equal(out.merged.risks[0].response, '我改了应对措施');
+  const row = (await readWorkbook(app))['17风险台账'].rows.find(r => r.includes('我改了应对措施'));
+  assert.ok(row?.includes('别人在云端改了风险描述'));
 });
 
 test('first connection: an empty project loads the cloud, an empty template keeps local work pending', async () => {
@@ -197,4 +205,105 @@ test('a sheet left empty by an interrupted submit is written again on the next s
   const out = await submitChanges(structuredClone(data), connectorFor(app));
   assert.equal(out.mismatch, null);
   assert.equal((await readWorkbook(app))['01项目信息'].rows.length, 1);
+});
+
+// ---------- several people on one cloud file (project manager + technical support) ----------
+const leafTask = data => data.tasks.find(t => t.node_type === '实施动作' && t.planned_finish && !data.tasks.some(c => c.parent_id === t.task_id));
+
+test('the project manager re-plans a task while support records its progress: both changes are kept', async () => {
+  const start = demo();
+  const app = mockApplication(projectToWorkbook({ project: {} }));
+  syncFrom(start, (await submitChanges(structuredClone(start), connectorFor(app), { full: true })).base);
+  const support = structuredClone(start), pm = structuredClone(start);
+  const id = leafTask(start).task_id;
+  Object.assign(support.tasks.find(t => t.task_id === id), { status: '进行中', actual_start: '2026-11-20', updated_at: '2026-11-20' });
+  Object.assign(pm.tasks.find(t => t.task_id === id), { planned_finish: '2026-12-31', updated_at: '2026-11-21' });
+  await submitChanges(structuredClone(support), connectorFor(app));
+  const out = await submitChanges(structuredClone(pm), connectorFor(app));
+  assert.equal(out.mismatch, null);
+  const { workbookToProject } = await import('../src/cloud-workbook.mjs');
+  const task = workbookToProject(await readWorkbook(app)).tasks.find(t => t.task_id === id);
+  assert.equal(task.planned_finish, '2026-12-31');
+  assert.equal(task.status, '进行中');
+  assert.equal(task.actual_start, '2026-11-20');
+  Object.assign(pm, out.merged);
+  syncFrom(pm, out.base);
+  assert.equal(pendingChanges(pm).count, 0);
+});
+
+test('the same field changed differently on both sides lists both values for the operator', async () => {
+  const start = demo();
+  const app = mockApplication(projectToWorkbook({ project: {} }));
+  syncFrom(start, (await submitChanges(structuredClone(start), connectorFor(app), { full: true })).base);
+  const a = structuredClone(start), b = structuredClone(start);
+  const id = leafTask(start).task_id;
+  a.tasks.find(t => t.task_id === id).planned_finish = '2026-12-20';
+  b.tasks.find(t => t.task_id === id).planned_finish = '2026-12-31';
+  b.tasks.find(t => t.task_id === id).owner_name = 'B 指定的负责人';
+  await submitChanges(structuredClone(a), connectorFor(app));
+  const error = await submitChanges(structuredClone(b), connectorFor(app)).catch(e => e);
+  assert.equal(error.conflicts?.length, 1);
+  assert.deepEqual(error.conflicts[0].values.map(v => [v.local, v.cloud]), [['2026-12-31', '2026-12-20']]);
+  // Choosing the cloud value for the clashing field still keeps B's other change.
+  const out = await submitChanges(structuredClone(b), connectorFor(app), { choices: { [error.conflicts[0].key]: 'cloud' } });
+  const task = out.merged.tasks.find(t => t.task_id === id);
+  assert.equal(task.planned_finish, '2026-12-20');
+  assert.equal(task.owner_name, 'B 指定的负责人');
+});
+
+test('a record someone deleted in the cloud while it was changed here is a conflict', async () => {
+  const start = demo();
+  const app = mockApplication(projectToWorkbook({ project: {} }));
+  syncFrom(start, (await submitChanges(structuredClone(start), connectorFor(app), { full: true })).base);
+  const a = structuredClone(start), b = structuredClone(start);
+  const riskId = start.risks[0].record_id;
+  a.risks = a.risks.filter(r => r.record_id !== riskId);
+  await submitChanges(structuredClone(a), connectorFor(app));
+  b.risks[0].response = 'B 还在更新这条风险';
+  const error = await submitChanges(structuredClone(b), connectorFor(app)).catch(e => e);
+  assert.equal(error.conflicts?.[0].cloudDeleted, true);
+  const kept = await submitChanges(structuredClone(b), connectorFor(app), { choices: { [error.conflicts[0].key]: 'local' } });
+  assert.equal(kept.mismatch, null);
+  assert.ok((await readWorkbook(app))['17风险台账'].rows.some(r => r.includes('B 还在更新这条风险')));
+});
+
+test('a task deleted by the project manager comes back when support recorded new work on it', async () => {
+  const start = demo();
+  const app = mockApplication(projectToWorkbook({ project: {} }));
+  syncFrom(start, (await submitChanges(structuredClone(start), connectorFor(app), { full: true })).base);
+  const pm = structuredClone(start), support = structuredClone(start);
+  const task = start.tasks.find(t => t.node_type === '实施动作' && !start.tasks.some(c => c.parent_id === t.task_id)
+    && !Object.entries(start).some(([k, rows]) => Array.isArray(rows) && !['tasks', 'journal', 'baseline', 'baselines'].includes(k) && rows.some(r => r?.task_id === t.task_id)));
+  assert.ok(task, 'a task nothing points to yet');
+  support.risks.push({ ...structuredClone(support.risks[0]), record_id: 'RISK-SUPPORT', task_id: task.task_id, task_name: task.name, description: '现场发现的新风险' });
+  await submitChanges(structuredClone(support), connectorFor(app));
+  pm.tasks = pm.tasks.filter(t => t.task_id !== task.task_id);
+  pm.baseline = (pm.baseline || []).filter(r => r.task_id !== task.task_id);
+  const out = await submitChanges(structuredClone(pm), connectorFor(app));
+  assert.deepEqual(out.restored.map(r => r.id), [task.task_id]);
+  assert.ok(out.merged.tasks.some(t => t.task_id === task.task_id));
+  assert.ok(out.merged.risks.some(r => r.record_id === 'RISK-SUPPORT'));
+});
+
+test('the submit lock lets one App write at a time and counts revisions', async () => {
+  const ops = await import('../src/cloud-editor-ops.mjs');
+  Object.assign(ops.lockTiming, { settle: 5, poll: 5, maxWait: 2000 });
+  const data = demo();
+  const app = mockApplication(projectToWorkbook(data));
+  assert.equal((await ops.syncState(app)).revision, 0);
+  const baseHash = workbookHash(await readWorkbook(app));
+  const { changeSet } = await import('../src/cloud-connection.mjs');
+  const a = structuredClone(data), b = structuredClone(data);
+  a.risks[0].response = 'A'; b.risks[0].description = 'B';
+  const write = (d, who) => ops.writeWorkbook(app, { changes: changeSet(d, { rows: [{ key: 'risks', sheet: '17风险台账', added: [], changed: [d.risks[0].record_id], removed: [] }] }), baseHash, who }).then(r => r, e => e);
+  const [ra, rb] = await Promise.all([write(a, 'A'), write(b, 'B')]);
+  // One wrote; the other waited for the lock, then found the file changed and was refused.
+  const results = [ra, rb];
+  assert.equal(results.filter(r => r.revision === 1).length, 1);
+  assert.equal(results.filter(r => r.conflict).length, 1);
+  const state = await ops.syncState(app);
+  assert.equal(state.revision, 1);
+  assert.equal(state.lock, null);
+  // The lock and revision cells are not project data: the workbook hash ignores them.
+  assert.equal(workbookHash(await readWorkbook(app)), (results.find(r => r.revision === 1)).hash);
 });

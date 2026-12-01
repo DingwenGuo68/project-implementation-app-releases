@@ -49,9 +49,12 @@ export function bridgeConnector(fileToken) {
   return {
     id: 'bridge', label: '云文档直接读写', available: true,
     status: () => bridgeRequest('status', { fileToken, timeout: 3000 }),
-    open: () => bridgeRequest('open', { fileToken, timeout: 3000 }),
+    open: (options = {}) => bridgeRequest('open', { fileToken, payload: options, timeout: 3000 }),
     // A full read takes ~15 s; a first full write of a large project can take several minutes.
     read: () => bridgeRequest('read', { fileToken, timeout: 5 * 60000 }),
-    write: (changes, baseHash) => bridgeRequest('write', { fileToken, payload: { changes, baseHash }, timeout: 15 * 60000 }),
+    // `who` names this App in the submit lock, so others see who is submitting.
+    write: (changes, baseHash, who = '') => bridgeRequest('write', { fileToken, payload: { changes, baseHash, who }, timeout: 15 * 60000 }),
+    // { revision, lock } — the cloud file's change counter; polled instead of a full read.
+    revision: () => bridgeRequest('revision', { fileToken, timeout: 20000 }),
   };
 }

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         项目实施云文档桥接
 // @namespace    project-implementation-app
-// @version      0.4.69.10
+// @version      0.4.77.11
 // @description  让项目实施 App 通过云文档在线编辑页读写项目 Excel（cloud-workbook.v1）。只在你自己的浏览器里、以你的云文档权限运行。
 // @match        file:///*
 // @match        http://localhost/*
@@ -141,8 +141,65 @@
       }
     }
   }
+  var SYNC_SHEET = "SYS系统设置";
+  var SYNC_RANGE = "E1:I1";
+  var SYNC_LABEL = "同步控制（App 自动维护，请勿修改）";
+  var LOCK_MS = 2 * 6e4;
+  var lockTiming = { settle: 1200, poll: 2e3, maxWait: 45e3 };
+  var syncSheet = async (app) => (await sheetList(app)).find((s) => s.name === SYNC_SHEET)?.ws || null;
+  async function readSync(ws) {
+    const values = await retrying(async () => (await ws.Range(SYNC_RANGE)).Value);
+    const [, revision, owner, until, token] = Array.isArray(values?.[0]) ? values[0] : Array.isArray(values) ? values : [];
+    return { revision: Number(revision) || 0, owner: blank(owner) ? "" : String(owner), until: Number(until) || 0, token: blank(token) ? "" : String(token) };
+  }
+  var writeSync = (ws, s) => putValues(ws, SYNC_RANGE, [[SYNC_LABEL, s.revision || 0, s.owner || "", s.until || "", s.token || ""]]);
+  async function syncState(app) {
+    const ws = await syncSheet(app);
+    if (!ws) return { revision: 0, lock: null };
+    const s = await readSync(ws);
+    return { revision: s.revision, lock: s.token && s.until > Date.now() ? { owner: s.owner, until: s.until } : null };
+  }
+  async function acquireLock(app, owner, { now: now2 = () => Date.now() } = {}) {
+    const ws = await syncSheet(app);
+    if (!ws) return null;
+    const token = `${now2().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+    const deadline = now2() + lockTiming.maxWait;
+    for (; ; ) {
+      const s = await readSync(ws);
+      if (s.token && s.token !== token && s.until > now2()) {
+        if (now2() > deadline) throw Object.assign(Error(`${s.owner || "其他人"} 正在提交，请稍后再试`), { locked: true });
+        await sleep(lockTiming.poll);
+        continue;
+      }
+      await writeSync(ws, { ...s, owner, until: now2() + LOCK_MS, token });
+      await sleep(lockTiming.settle);
+      const check = await readSync(ws);
+      if (check.token === token) return { ws, token };
+      if (now2() > deadline) throw Object.assign(Error(`${check.owner || "其他人"} 正在提交，请稍后再试`), { locked: true });
+    }
+  }
+  async function releaseLock(lock, { written = false } = {}) {
+    if (!lock) return null;
+    const s = await readSync(lock.ws);
+    if (s.token !== lock.token) return s.revision;
+    const revision = s.revision + (written ? 1 : 0);
+    await writeSync(lock.ws, { revision, owner: "", until: "", token: "" });
+    return revision;
+  }
   var CONFLICT = "云文档已被其他人修改，请先从云文档更新再提交";
-  async function writeWorkbook(app, { changes, baseHash }, memory = {}) {
+  async function writeWorkbook(app, { changes, baseHash, who = "" }, memory = {}) {
+    const lock = await acquireLock(app, who || "其他人");
+    let written = false;
+    try {
+      const out = await writeLocked(app, { changes, baseHash }, memory);
+      written = true;
+      return { ...out, revision: await releaseLock(lock, { written }).catch(() => null) };
+    } finally {
+      if (!written) await releaseLock(lock).catch(() => {
+      });
+    }
+  }
+  async function writeLocked(app, { changes, baseHash }, memory) {
     if (baseHash) {
       const current = workbookHash(await readWorkbook(app));
       const resumed = memory.failedBase === baseHash && memory.failedAfter === current;
@@ -236,7 +293,7 @@
 
   // userscript/bridge.js
   var writeMemory = {};
-  var VERSION = "0.4.69.10";
+  var VERSION = "0.4.77.11";
   var REQ = "pi:req";
   var RES = "pi:res:";
   var EDITOR = "pi:editor:";
@@ -274,7 +331,7 @@
         GM_openInTab(`https://docs.hikvision.com/#/file/${fileToken}`, { active: true, insert: true, setParent: true });
         return reply(id, { ok: true, result: true });
       }
-      if (op === "read" || op === "write") {
+      if (op === "read" || op === "write" || op === "revision") {
         const requestId = uid();
         let done = false;
         const listener = GM_addValueChangeListener(RES + requestId, (_name, _old, value) => {
@@ -344,8 +401,11 @@
         let answer;
         try {
           if (req.op === "read") {
+            const { revision } = await syncState(app);
             const sheets = await readWorkbook(app);
-            answer = { ok: true, result: { sheets, hash: workbookHash(sheets) } };
+            answer = { ok: true, result: { sheets, hash: workbookHash(sheets), revision } };
+          } else if (req.op === "revision") {
+            answer = { ok: true, result: await syncState(app) };
           } else {
             answer = { ok: true, result: await writeWorkbook(app, req.payload, writeMemory) };
           }

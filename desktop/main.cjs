@@ -66,18 +66,22 @@ function watchDocsWindow(win, token) {
   win.webContents.on('did-create-window', child => watchDocsWindow(child, null));
 }
 
-function openDocs(token, forEdit) {
+// `background`: opened by the App itself at start so it can read the cloud file — minimized,
+// without taking the focus. An existing window is left as it is.
+function openDocs(token, forEdit, background = false) {
   if (forEdit) wantEdit.set(token, Date.now());
   const existing = docsWindows.get(token);
   if (existing && !existing.isDestroyed()) {
+    if (background) return;
     if (existing.isMinimized()) existing.restore();
     existing.show(); existing.focus();
     return;
   }
   const win = new BrowserWindow({
-    width: 1400, height: 900, title: '云文档', autoHideMenuBar: true,
+    width: 1400, height: 900, title: '云文档', autoHideMenuBar: true, show: !background,
     icon: path.join(__dirname, 'build', 'icon.png'), webPreferences: docsPreferences(),
   });
+  if (background) { win.showInactive(); win.minimize(); }
   docsWindows.set(token, win);
   win.on('closed', () => { if (docsWindows.get(token) === win) docsWindows.delete(token); });
   watchDocsWindow(win, token);
@@ -133,16 +137,16 @@ const NO_EDITOR = '云文档编辑页没有打开：请点「打开云文档编�
 ipcMain.handle('pi-bridge', async (_event, { op, fileToken, payload }) => {
   try {
     if (op === 'hello') return { ok: true, result: { version: VERSION, desktop: true } };
-    if (op === 'open') { openDocs(fileToken, true); return { ok: true, result: true }; }
+    if (op === 'open') { openDocs(fileToken, true, !!payload?.background); return { ok: true, result: true }; }
     const list = await editors(fileToken);
     if (op === 'status') {
       const writable = list.some(e => !e.readOnly);
       return { ok: true, result: { editorOpen: list.length > 0, readOnly: list.length ? !writable : null, editors: list.length } };
     }
-    if (op === 'read' || op === 'write') {
+    if (op === 'read' || op === 'write' || op === 'revision') {
       const editor = choose(list, op);
       if (!editor) return { ok: false, error: op === 'write' && list.length ? '云文档当前为只读，无法写入：需要该文件的编辑权限' : NO_EDITOR };
-      const call = op === 'read' ? 'read()' : `write(${JSON.stringify(payload)})`;
+      const call = op === 'write' ? `write(${JSON.stringify(payload)})` : `${op}()`;
       return await run(editor.frame, call, 15 * 60000);
     }
     return { ok: false, error: '不支持的操作：' + op };

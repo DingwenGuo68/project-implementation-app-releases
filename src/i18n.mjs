@@ -39,7 +39,7 @@ export function createTranslator(table) {
   const composite = body => {
     let m = body.match(/^([A-Za-z]{0,3}\d+(?:\.\d+)*|[A-Z][A-Za-z0-9-]*)\s+(.*[㐀-鿿].*)$/);
     if (m) { const rest = translate(m[2]); if (rest != null) return m[1] + ' ' + rest.trim(); }
-    m = body.match(/^([^：:]*[㐀-鿿][^：:]*)[：:]\s*(.+)$/);
+    m = body.match(/^([^：:；]*[㐀-鿿][^：:；]*)[：:]\s*(.+)$/);
     if (m) { const label = translate(m[1].trim()); if (label != null) return label + ': ' + part(m[2]).trim(); }
     for (const [sep, join] of [[' · ', ' · '], ['；', '; '], ['，', ', '], ['、', ', ']]) {
       if (!body.includes(sep)) continue;
@@ -51,12 +51,20 @@ export function createTranslator(table) {
   };
   const core = text => {
     if (exact.has(text)) return exact.get(text);
+    let found = null;
     for (const p of patterns) {
       const m = text.match(p.re);
       if (!m) continue;
       // A variable part spanning " · " or "；" means the text was built from several pieces;
       // let the piece-by-piece rules handle it instead of one short pattern swallowing it all.
       if (m.slice(1).some(v => / · |；/.test(v)) && !/ · |；/.test(p.en)) continue;
+      // A pattern whose variable part is empty is a fallback: a fuller pattern may follow.
+      if (m.slice(1).some(v => v === '')) { found ||= [p, m]; continue; }
+      found = [p, m];
+      break;
+    }
+    if (found) {
+      const [p, m] = found;
       const values = [];
       p.slots.forEach((slot, i) => { values[slot] = m[i + 1]; });
       // Variable parts may themselves be known strings (a status, a module name…).

@@ -5,7 +5,8 @@ import { workbookToProject } from './cloud-workbook.mjs';
 import { buildCloudWorkbookXlsx } from './cloud-xlsx.mjs';
 import { applyImportedProject } from './cloud-sync.mjs';
 import { CLOUD_KEY, firstConnection, markEmptyCloud, markSynced, pendingChanges, removeCloudLink, saveCloudLink } from './cloud-connection.mjs';
-import { bridgeConnector, detectBridge, onBridgeAnnounce } from './cloud-bridge.mjs';
+import { bridgeConnector, desktopApp, detectBridge, onBridgeAnnounce } from './cloud-bridge.mjs';
+import { journalUser } from './current-member.mjs';
 import { mergePulled, pullPreview, submitChanges } from './cloud-live-sync.mjs';
 import { migrateProject } from './project-config.mjs';
 import { validateTree, validateExecutions } from '../data-model/engineering/rules.mjs';
@@ -74,17 +75,20 @@ function ReviewModal({ review, canApply, onApply, onBackup, onClose, onKeepLocal
   </Modal>;
 }
 
-// Records changed here and in the cloud: the operator keeps one version per record.
+const conflictNote = c => (c.cloudDeleted ? '别人已在云文档删除，你修改过' : c.localDeleted ? '你已删除，别人修改过' : '');
+// Fields changed differently here and in the cloud: the operator keeps one version per record
+// (only those fields; the other changes of both sides are already merged).
 function ConflictModal({ conflicts, onApply, onClose }) {
   const [choice, setChoice] = useState({});
   const all = side => setChoice(Object.fromEntries(conflicts.map(c => [c.key, side])));
   const done = conflicts.every(c => choice[c.key]);
-  return <Modal wide title="同一条记录两边都改了" subtitle={`${conflicts.length} 条记录：你和别人都修改了，请逐条选择保留哪一版`} onClose={onClose}>
+  return <Modal wide title="同一处两边都改了" subtitle={`${conflicts.length} 条记录：你和别人改了同一个字段，请逐条选择保留哪一版`} onClose={onClose}>
     <div className="form-body">
-      <p className="muted">其他记录已自动合并：别人的修改带入，你的修改保留。这里只列出两边改了同一条的记录。</p>
+      <p className="muted">其他修改已自动合并：别人改的带入，你改的保留；同一条记录里改的是不同字段也会自动合并。这里只列出改了同一个字段的记录。</p>
       <div className="actions"><Btn small onClick={() => all('local')}>全部用我的</Btn><Btn small onClick={() => all('cloud')}>全部用云文档的</Btn></div>
       <ul className="merge-conflicts">{conflicts.map(c => <li key={c.key}>
-        <div><b>{c.label}</b><small>{c.sheet}{c.fields.length ? ` · ${c.fields.slice(0, 4).join('、')}` : ''}{c.localDeleted ? ' · 你已删除' : ''}</small></div>
+        <div><b>{c.label}</b><small>{c.sheet}{conflictNote(c) ? ` · ${conflictNote(c)}` : c.fields.length ? ` · ${c.fields.slice(0, 4).join('、')}` : ''}</small>
+          {c.values?.map(v => <small key={v.field} className="merge-values">{`${v.field}：我的「${v.local}」，云文档「${v.cloud}」`}</small>)}</div>
         <label><input type="radio" name={c.key} checked={choice[c.key] === 'local'} onChange={() => setChoice({ ...choice, [c.key]: 'local' })} />用我的</label>
         <label><input type="radio" name={c.key} checked={choice[c.key] === 'cloud'} onChange={() => setChoice({ ...choice, [c.key]: 'cloud' })} />用云文档的</label>
       </li>)}</ul>
@@ -92,6 +96,14 @@ function ConflictModal({ conflicts, onApply, onClose }) {
     <footer><Btn onClick={onClose}>取消</Btn><Btn primary disabled={!done} onClick={() => onApply(choice)}>按所选合并</Btn></footer>
   </Modal>;
 }
+
+const joinNotes = (...parts) => parts.filter(Boolean).join('；');
+const restoredText = (restored = []) => (restored.length
+  ? `已恢复 ${restored.map(r => `「${r.label}」`).slice(0, 3).join('、')}${restored.length > 3 ? ` 等 ${restored.length} 条` : ''}：你删除了它，但别人在上面登记了新记录`
+  : '');
+// Automatic reads: when the editor is ready, every few minutes and when the App comes back to the
+// front. Polling reads only the revision cell; the whole file is read when it changed.
+const POLL_MS = 5 * 60000, FRONT_GAP_MS = 60000;
 
 // Replaces the open project's content with a merged copy, in place (for store.commit).
 function applyMerged(target, merged) {
@@ -107,6 +119,8 @@ export function CloudSyncProvider({ children }) {
   const [busy, setBusy] = useState(''), [error, setError] = useState(''), [result, setResult] = useState(null);
   const [review, setReview] = useState(null), [confirmFull, setConfirmFull] = useState(false);
   const [conflicts, setConflicts] = useState(null); // { list, resolve(choices) }
+  const [waiting, setWaiting] = useState(null); // conflicts found by an automatic read, until the operator decides
+  const who = journalUser(data, role) || role || '';
   const pending = useMemo(() => pendingChanges(data), [data]);
   const connector = useMemo(() => (cloud?.fileToken && bridge ? bridgeConnector(cloud.fileToken) : null), [cloud?.fileToken, bridge]);
   const projectKey = data.project?.project_id;
@@ -124,7 +138,7 @@ export function CloudSyncProvider({ children }) {
     return () => { live = false; clearTimeout(timer); stop(); };
   }, []);
   // Messages belong to the project they were about.
-  useEffect(() => { setError(''); setResult(null); setReview(null); }, [projectKey]);
+  useEffect(() => { setError(''); setResult(null); setReview(null); setWaiting(null); }, [projectKey]);
   useEffect(() => {
     if (!connector) { setStatus(null); return undefined; }
     let live = true;
@@ -178,7 +192,7 @@ export function CloudSyncProvider({ children }) {
   };
   const submit = (full, choices = {}) => run(full ? '写入云文档' : '提交到云文档', async () => {
     let out;
-    try { out = await submitChanges(structuredClone(data), connector, { full, choices }); }
+    try { out = await submitChanges(structuredClone(data), connector, { full, choices, who }); }
     catch (e) {
       if (e.conflicts) setConflicts({ list: e.conflicts, resolve: picked => submit(full, { ...choices, ...picked }) });
       throw e;
@@ -186,9 +200,9 @@ export function CloudSyncProvider({ children }) {
     if (out.merged) commit(d => { applyMerged(d, out.merged); }, '合并云文档中别人的修改');
     if (out.mismatch) { setResult({ mismatch: out.mismatch }); return; }
     commit(d => { d[CLOUD_KEY] = { ...(d[CLOUD_KEY] || {}), base: out.base }; }, full ? '把当前项目写入云文档' : '提交到云文档');
+    setWaiting(null);
     const rows = out.report.reduce((n, r) => n + (r.written || 0), 0);
-    const mergedText = out.fromCloud ? `已合并别人的 ${out.fromCloud} 处修改；` : '';
-    setResult({ ok: true, text: `${mergedText}已写入云文档并核对一致（${out.report.length} 张表，${rows} 行）` });
+    setResult({ ok: true, text: joinNotes(out.fromCloud && `已合并别人的 ${out.fromCloud} 处修改`, restoredText(out.restored), `已写入云文档并核对一致（${out.report.length} 张表，${rows} 行）`) });
     notify?.('已提交到云文档');
   });
   const pull = () => run('读取云文档', async () => {
@@ -199,10 +213,12 @@ export function CloudSyncProvider({ children }) {
   });
   const applyReview = (choices = {}) => {
     if (review.merge) {
-      const result = mergePulled(data, review, choices);
+      let result;
+      try { result = mergePulled(data, review, choices); } catch (e) { setError(e.message); setReview(null); return; }
       if (result.conflicts.length) { setConflicts({ list: result.conflicts, resolve: picked => applyReview({ ...choices, ...picked }) }); return; }
       commit(d => { applyMerged(d, result.merged); }, '从云文档合并更新');
-      notify?.(`已合并云文档的修改：${result.fromCloud} 处${result.keptLocal ? `，保留你的 ${result.keptLocal} 处待提交修改` : ''}`);
+      setWaiting(null);
+      notify?.(joinNotes(`已合并云文档的修改：${result.fromCloud} 处${result.keptLocal ? `，保留你的 ${result.keptLocal} 处待提交修改` : ''}`, restoredText(result.restored)));
       setReview(null);
       return;
     }
@@ -216,12 +232,90 @@ export function CloudSyncProvider({ children }) {
     } catch (e) { setError(e.message); }
   };
 
+  // ---------- automatic reads ----------
+  // Merges other people's changes into the open project without asking, as long as nothing clashes;
+  // clashes wait in the top bar (「需确认」) until the operator decides.
+  const dataRef = useRef(data); dataRef.current = data;
+  const busyRef = useRef(busy); busyRef.current = busy;
+  const seenRevision = useRef(null), lastCheck = useRef(0), autoReadFor = useRef('');
+  const autoSync = async () => {
+    const current = dataRef.current;
+    if (!connector || busyRef.current || !current[CLOUD_KEY]?.base) return;
+    setBusy('自动读取');
+    try {
+      const preview = await pullPreview(current, connector, prepareIncoming);
+      if (dataRef.current !== current) { lastCheck.current = 0; return; } // edited meanwhile: the next check merges
+      seenRevision.current = preview.revision ?? seenRevision.current;
+      const merged = mergePulled(current, preview);
+      if (merged.conflicts.length) {
+        setWaiting({ count: merged.conflicts.length, review: { source: '云文档', live: true, ...preview } });
+        return;
+      }
+      setWaiting(null);
+      if (!merged.fromCloud && !merged.restored.length) return;
+      commit(d => { applyMerged(d, merged.merged); }, '自动合并云文档中别人的修改');
+      notify?.(joinNotes(`已自动合并云文档中别人的 ${merged.fromCloud} 处修改`, restoredText(merged.restored)));
+    } catch (e) {
+      if (e.mergeInvalid) setError(e.message);
+    } finally { setBusy(''); }
+  };
+  const check = async ({ full = false } = {}) => {
+    if (!connector || busyRef.current || !dataRef.current[CLOUD_KEY]?.base) return;
+    lastCheck.current = Date.now();
+    if (full || !connector.revision) return autoSync();
+    try {
+      const { revision } = await connector.revision();
+      const known = seenRevision.current ?? dataRef.current[CLOUD_KEY].base.revision;
+      if (revision !== known) await autoSync();
+    } catch { /* editor busy or an older bridge: the next check tries again */ }
+  };
+  const checkRef = useRef(check); checkRef.current = check;
+  const editorReady = !!status?.editorOpen;
+  // Once per project and editor: read everything as soon as the editor is ready.
+  useEffect(() => {
+    const token = cloud?.fileToken;
+    if (!token || !cloud?.base || !editorReady || autoReadFor.current === token) return;
+    autoReadFor.current = token;
+    seenRevision.current = null;
+    checkRef.current({ full: true });
+  }, [cloud?.fileToken, !!cloud?.base, editorReady]);
+  // Desktop: open the editor (minimized) at start, so the first read needs no click.
+  const openedAtStart = useRef('');
+  useEffect(() => {
+    const token = cloud?.fileToken;
+    if (!desktopApp || !token || !cloud?.base || !connector || !status || status.editorOpen || openedAtStart.current === token) return;
+    openedAtStart.current = token;
+    connector.open({ background: true }).catch(() => {});
+  }, [cloud?.fileToken, !!cloud?.base, connector, status]);
+  useEffect(() => {
+    if (!connector) return undefined;
+    const timer = setInterval(() => checkRef.current(), POLL_MS);
+    const onFront = () => { if (document.visibilityState === 'visible' && Date.now() - lastCheck.current > FRONT_GAP_MS) checkRef.current(); };
+    window.addEventListener('focus', onFront); document.addEventListener('visibilitychange', onFront);
+    return () => { clearInterval(timer); window.removeEventListener('focus', onFront); document.removeEventListener('visibilitychange', onFront); };
+  }, [connector]);
+  // The operator decides the clashes an automatic read found.
+  const resolveWaiting = () => {
+    if (!waiting) return;
+    const review = waiting.review;
+    const run = choices => {
+      let result;
+      try { result = mergePulled(dataRef.current, review, choices); } catch (e) { setError(e.message); return; }
+      if (result.conflicts.length) { setConflicts({ list: result.conflicts, resolve: picked => run({ ...choices, ...picked }) }); return; }
+      commit(d => { applyMerged(d, result.merged); }, '从云文档合并更新');
+      setWaiting(null);
+      notify?.(joinNotes(`已合并云文档的修改：${result.fromCloud} 处`, restoredText(result.restored)));
+    };
+    run({});
+  };
+
   const value = {
-    cloud, pm, bridge, status, connector, pending, busy, error, result,
+    cloud, pm, bridge, status, connector, pending, busy, error, result, waiting, resolveWaiting,
     linked: !!cloud?.fileToken, synced: !!cloud?.base,
     editorReady: !!status?.editorOpen && status.readOnly === false,
     canLive: !!connector && !!status?.editorOpen,
-    canSubmit: !!cloud?.base && !!status?.editorOpen && status.readOnly === false && pending.rows.length > 0 && !busy && pm,
+    // Everyone may submit: changes are merged field by field and the cloud editor serializes writes.
+    canSubmit: !!cloud?.base && !!status?.editorOpen && status.readOnly === false && pending.rows.length > 0 && !busy,
     saveLink: text => {
       commit(d => { saveCloudLink(d, text); }, '保存云文档链接');
       autoFor.current = ''; openedFor.current = ''; setError(''); setResult(null);
@@ -241,7 +335,7 @@ export function CloudSyncProvider({ children }) {
     </Modal>}
     {conflicts && <ConflictModal conflicts={conflicts.list} onClose={() => setConflicts(null)}
       onApply={choices => { const { resolve } = conflicts; setConflicts(null); resolve(choices); }} />}
-    {review && <ReviewModal review={review} canApply={pm} onApply={() => applyReview()} onBackup={exportBook} onClose={() => setReview(null)}
+    {review && <ReviewModal review={review} canApply={pm || !!review.merge} onApply={() => applyReview()} onBackup={exportBook} onClose={() => setReview(null)}
       onKeepLocal={review.first && pm ? () => { setReview(null); setConfirmFull(true); } : null} />}
   </CloudSync.Provider>;
 }

@@ -1,7 +1,7 @@
 // Runs inside the cloud editor frame (docs-*.hikvision.com …/weboffice/office/s/…), injected by the
 // desktop main process. Same work as the Tampermonkey bridge's editor part, without GM storage:
 // every call returns { ok, result } or { ok: false, error, conflict }.
-import { readWorkbook, workbookHash, writeWorkbook } from '../src/cloud-editor-ops.mjs';
+import { readWorkbook, syncState, workbookHash, writeWorkbook } from '../src/cloud-editor-ops.mjs';
 
 const memory = {};
 
@@ -27,8 +27,12 @@ window.__piOps = {
     return { readOnly: !!(await workbook.ReadOnly), visible: document.visibilityState === 'visible' };
   },
   read: wrap(async () => {
-    const sheets = await readWorkbook(await application());
-    return { sheets, hash: workbookHash(sheets) };
+    const app = await application();
+    const { revision } = await syncState(app);
+    const sheets = await readWorkbook(app);
+    return { sheets, hash: workbookHash(sheets), revision };
   }),
+  // Revision number and lock holder only: one small read, polled by the App.
+  revision: wrap(async () => syncState(await application())),
   write: wrap(async payload => writeWorkbook(await application(), payload, memory)),
 };

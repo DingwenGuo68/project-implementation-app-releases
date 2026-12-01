@@ -124,13 +124,85 @@ async function formatTextColumns(ws, types, fromRow, toRow) {
   }
 }
 
+// ---------- revision number and submit lock ----------
+// Kept in row 1 of the SYS sheet, right of its labels (E1:I1). Row 1 is never read as data, so these
+// cells change neither the project content nor the workbook hash.
+//   F1 revision: +1 after every successful submit — other Apps poll this one cell to see that
+//               something new arrived, instead of reading the whole workbook
+//   G1 owner, H1 lease end (ms), I1 token: the submit lock. A lease ends by itself after
+//               LOCK_MS, so a submit that crashed never blocks the others for long.
+export const SYNC_SHEET = 'SYS系统设置';
+const SYNC_RANGE = 'E1:I1';
+const SYNC_LABEL = '同步控制（App 自动维护，请勿修改）';
+export const LOCK_MS = 2 * 60000;
+export const lockTiming = { settle: 1200, poll: 2000, maxWait: 45000 };
+const syncSheet = async app => (await sheetList(app)).find(s => s.name === SYNC_SHEET)?.ws || null;
+async function readSync(ws) {
+  const values = await retrying(async () => (await ws.Range(SYNC_RANGE)).Value);
+  const [, revision, owner, until, token] = Array.isArray(values?.[0]) ? values[0] : Array.isArray(values) ? values : [];
+  return { revision: Number(revision) || 0, owner: blank(owner) ? '' : String(owner), until: Number(until) || 0, token: blank(token) ? '' : String(token) };
+}
+const writeSync = (ws, s) => putValues(ws, SYNC_RANGE, [[SYNC_LABEL, s.revision || 0, s.owner || '', s.until || '', s.token || '']]);
+
+// { revision, lock: { owner, until } | null } — one small read, cheap enough to poll.
+export async function syncState(app) {
+  const ws = await syncSheet(app);
+  if (!ws) return { revision: 0, lock: null };
+  const s = await readSync(ws);
+  return { revision: s.revision, lock: s.token && s.until > Date.now() ? { owner: s.owner, until: s.until } : null };
+}
+
+// Takes the lock, waiting while someone else holds a live one. The cloud editor shares cells
+// between everyone's editors with a short delay, so the lock is written, given time to settle,
+// and read back: whoever's token is still there owns it.
+export async function acquireLock(app, owner, { now = () => Date.now() } = {}) {
+  const ws = await syncSheet(app);
+  if (!ws) return null; // older template without the SYS sheet: no lock
+  const token = `${now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+  const deadline = now() + lockTiming.maxWait;
+  for (;;) {
+    const s = await readSync(ws);
+    if (s.token && s.token !== token && s.until > now()) {
+      if (now() > deadline) throw Object.assign(Error(`${s.owner || '其他人'} 正在提交，请稍后再试`), { locked: true });
+      await sleep(lockTiming.poll);
+      continue;
+    }
+    await writeSync(ws, { ...s, owner, until: now() + LOCK_MS, token });
+    await sleep(lockTiming.settle);
+    const check = await readSync(ws);
+    if (check.token === token) return { ws, token };
+    if (now() > deadline) throw Object.assign(Error(`${check.owner || '其他人'} 正在提交，请稍后再试`), { locked: true });
+  }
+}
+// Frees the lock; after a successful write the revision goes up by one.
+export async function releaseLock(lock, { written = false } = {}) {
+  if (!lock) return null;
+  const s = await readSync(lock.ws);
+  if (s.token !== lock.token) return s.revision; // taken over after the lease ended
+  const revision = s.revision + (written ? 1 : 0);
+  await writeSync(lock.ws, { revision, owner: '', until: '', token: '' });
+  return revision;
+}
+
 // Conflict check + write + read-back, shared by the desktop App and the browser bridge.
 // A write the editor gave up on half way has already changed the cloud file, so its hash no longer
 // matches the App's base. Writing is idempotent (rows are matched by id, new rows appended only when
 // their id is missing), so the App's next attempt from the same base is let through once.
 // `memory` is an object kept by the caller for the lifetime of the editor page.
 const CONFLICT = '云文档已被其他人修改，请先从云文档更新再提交';
-export async function writeWorkbook(app, { changes, baseHash }, memory = {}) {
+// Only one App writes at a time (acquireLock); the revision goes up once the write succeeded.
+export async function writeWorkbook(app, { changes, baseHash, who = '' }, memory = {}) {
+  const lock = await acquireLock(app, who || '其他人');
+  let written = false;
+  try {
+    const out = await writeLocked(app, { changes, baseHash }, memory);
+    written = true;
+    return { ...out, revision: await releaseLock(lock, { written }).catch(() => null) };
+  } finally {
+    if (!written) await releaseLock(lock).catch(() => {});
+  }
+}
+async function writeLocked(app, { changes, baseHash }, memory) {
   if (baseHash) {
     const current = workbookHash(await readWorkbook(app));
     const resumed = memory.failedBase === baseHash && memory.failedAfter === current;

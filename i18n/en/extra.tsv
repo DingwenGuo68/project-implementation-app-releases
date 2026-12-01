@@ -30,3 +30,24 @@
 已合并云文档的修改：{0} 处{1}	Merged cloud changes: {0}{1}
 ，保留你的 {0} 处待提交修改	, kept your {0} pending changes
 下载失败（{0}）	Download failed ({0})
+{0} 正在提交，请稍后再试	{0} is submitting, please try again shortly
+其他人	someone else
+别人已在云文档删除，你修改过	Deleted in the cloud by someone else, changed by you
+你已删除，别人修改过	Deleted by you, changed by someone else
+同一处两边都改了	Same field changed on both sides
+{0} 条记录：你和别人改了同一个字段，请逐条选择保留哪一版	{0} records: you and someone else changed the same field. Choose which version to keep for each
+其他修改已自动合并：别人改的带入，你改的保留；同一条记录里改的是不同字段也会自动合并。这里只列出改了同一个字段的记录。	All other changes have been merged automatically: other people's edits are brought in and yours are kept, including different fields of the same record. Only records where the same field was changed are listed here.
+{0}：我的「{1}」，云文档「{2}」	{0}: yours “{1}”, cloud “{2}”
+（空）	(empty)
+其他字段	Other fields
+已恢复 {0}：你删除了它，但别人在上面登记了新记录	Restored {0}: you deleted it, but someone else recorded new work on it
+已自动合并云文档中别人的 {0} 处修改	Automatically merged {0} changes from others in the cloud document
+自动合并云文档中别人的修改	Automatically merge others' changes from the cloud document
+正在同步…	Syncing…
+云文档 {0} 处需确认	Cloud: {0} to confirm
+你和别人改了同一处（{0} 条记录），请选择保留哪一版，其他修改会一起合并。	You and someone else changed the same field ({0} records). Choose which version to keep; the other changes will be merged along with it.
+处理	Resolve
+合并别人的修改后计划校验未通过，本次没有写入：{0}	After merging others' changes the plan failed its checks, so nothing was written: {0}
+已合并云文档的修改：{0} 处	Merged cloud changes: {0}
+已合并别人的 {0} 处修改	Merged {0} changes from others
+已写入云文档并核对一致（{0} 张表，{1} 行）	Written to the cloud document and verified ({0} sheets, {1} rows)

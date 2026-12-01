@@ -13,7 +13,7 @@
 //       must refuse (throw CloudConflictError) when the file's version is no longer baseVersion,
 //       and return the new version after writing.
 import { workbookTables, projectToWorkbook, LOCAL_ONLY_KEYS, SYS_SHEET, CHUNK_SHEET } from './cloud-workbook.mjs';
-import { normalizeRecord } from './cloud-sync.mjs';
+import { normalizeRecord, looseValue } from './cloud-sync.mjs';
 
 export const CLOUD_KEY = 'cloud'; // local-only: never written into the workbook
 const LOG_TABLE = 'journal';
@@ -107,12 +107,36 @@ export function changeSet(data, pending = pendingChanges(data), { full = false }
   return changes;
 }
 
+// Field-level fingerprints, for merging two people's edits to the same record field by field.
+// Per record one short string: a 4-character hash per column of the sheet plus one for any other
+// fields, '' for an empty value ("k3f9..x0a1"). Values compare the way cells hand them back
+// (12 = "12", true = "1"), so an Excel round trip is not mistaken for an edit.
+const shortHash = text => { let h = 0x811c9dc5; for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36).slice(-4); };
+export const fieldHash = value => { const v = looseValue(value); return v === undefined ? '' : shortHash(JSON.stringify(v)); };
+// The fields a record is compared by: the sheet's columns, then '*' for everything else.
+export function recordParts(t, record) {
+  const listed = new Set(t.fields.map(f => f.key));
+  const rest = Object.fromEntries(Object.entries(record || {}).filter(([k]) => !listed.has(k) && !(t.key === 'project' && k === 'updated_at')));
+  return [...t.fields.map(f => [f.key, record?.[f.key]]), ['*', rest]];
+}
+export const recordFieldPrint = (t, record) => recordParts(t, record).map(([, v]) => fieldHash(v)).join('.');
+export function fieldFingerprints(cloudProject) {
+  const out = {};
+  for (const t of workbookTables()) {
+    const rows = tableRecords(cloudProject, t);
+    if (t.key === 'project' && !Object.values(rows[0] || {}).some(v => v !== null && v !== undefined && v !== '')) continue;
+    if (rows.length) out[t.key] = Object.fromEntries(rows.map((r, i) => [String(recordId(t, r, i)), recordFieldPrint(t, r)]));
+  }
+  return out;
+}
+
 // Remembers the current content as what the cloud file holds.
 // `cloudProject` (the file as read back, before the App's load-time corrections) also stores the
 // cloud copy's own fingerprints, so a later merge can tell what someone else changed there.
-export function markSynced(data, { version = '', source = '', at = new Date().toISOString(), cloudProject = null } = {}) {
+export function markSynced(data, { version = '', source = '', at = new Date().toISOString(), cloudProject = null, revision = null } = {}) {
   const base = { version, source, at, hashes: recordFingerprints(data) };
-  if (cloudProject) base.cloudHashes = cloudFingerprints(cloudProject);
+  if (revision !== null && revision !== undefined) base.revision = revision;
+  if (cloudProject) { base.cloudHashes = cloudFingerprints(cloudProject); base.cloudFields = fieldFingerprints(cloudProject); }
   data[CLOUD_KEY] = { ...(data[CLOUD_KEY] || {}), base };
   return data;
 }

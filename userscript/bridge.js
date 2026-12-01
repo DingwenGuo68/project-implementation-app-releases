@@ -6,7 +6,7 @@
 //   docs.hikvision.com file page     — opens the requested file in edit mode.
 //   cloud editor (docs-*.hikvision.com:567 …/weboffice/office/s/…) — runs reads/writes with
 //                                      WPSOpenApi.Application and answers through GM storage.
-import { readWorkbook, workbookHash, writeWorkbook } from '../src/cloud-editor-ops.mjs';
+import { readWorkbook, syncState, workbookHash, writeWorkbook } from '../src/cloud-editor-ops.mjs';
 
 const writeMemory = {};
 
@@ -47,7 +47,7 @@ if (isAppPage) {
       GM_openInTab(`https://docs.hikvision.com/#/file/${fileToken}`, { active: true, insert: true, setParent: true });
       return reply(id, { ok: true, result: true });
     }
-    if (op === 'read' || op === 'write') {
+    if (op === 'read' || op === 'write' || op === 'revision') {
       const requestId = uid();
       let done = false;
       const listener = GM_addValueChangeListener(RES + requestId, (_name, _old, value) => {
@@ -124,8 +124,11 @@ if (isEditor) {
       let answer;
       try {
         if (req.op === 'read') {
+          const { revision } = await syncState(app);
           const sheets = await readWorkbook(app);
-          answer = { ok: true, result: { sheets, hash: workbookHash(sheets) } };
+          answer = { ok: true, result: { sheets, hash: workbookHash(sheets), revision } };
+        } else if (req.op === 'revision') {
+          answer = { ok: true, result: await syncState(app) };
         } else {
           answer = { ok: true, result: await writeWorkbook(app, req.payload, writeMemory) };
         }

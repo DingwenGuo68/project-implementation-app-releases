@@ -12,9 +12,11 @@ export function normalizeRecord(value) {
 }
 // A cell can hand back 12 as "12" or true as "TRUE"; such differences are not edits.
 // The cloud editor also returns booleans as "1" / "0".
-const looseValue = v => (v === true || v === 'TRUE' || v === 'true' ? '1' : v === false || v === 'FALSE' || v === 'false' ? '0' : typeof v === 'number' ? String(v) : v);
+const looseScalar = v => (v === true || v === 'TRUE' || v === 'true' ? '1' : v === false || v === 'FALSE' || v === 'false' ? '0' : typeof v === 'number' ? String(v) : v);
 const loose = v => Array.isArray(v) ? v.map(loose) : v && typeof v === 'object'
-  ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, loose(x)])) : looseValue(v);
+  ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, loose(x)])) : looseScalar(v);
+// One value as a cell holds it: empty values (null, '', [], {}) count as missing.
+export const looseValue = v => loose(normalizeRecord(empty(v) ? undefined : v && typeof v === 'object' && !Array.isArray(v) && !Object.keys(normalizeRecord(v)).length ? undefined : v));
 export const sameRecord = (a, b) => JSON.stringify(loose(normalizeRecord(a))) === JSON.stringify(loose(normalizeRecord(b)));
 const same = sameRecord;
 const IGNORED_PROJECT_FIELDS = ['updated_at'];
