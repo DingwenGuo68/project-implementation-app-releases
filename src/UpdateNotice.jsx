@@ -23,9 +23,20 @@ export function UpdateNotice() {
       setRelease(found);
       if (found && shown.current !== found.version + !!found.installer) { shown.current = found.version + !!found.installer; setBanner(true); }
     });
-    const first = setTimeout(() => run(true), 2500);
-    const timer = setInterval(() => run(false), 3600000);
-    return () => { live = false; clearTimeout(first); clearInterval(timer); };
+    // At start, every 5 minutes while open, and when the window comes back to the front (at most
+    // once a minute). Every check asks GitHub with the last ETag; "not modified" answers are free,
+    // so frequent checks do not use up the hourly limit.
+    let last = 0;
+    const check = () => { if (Date.now() - last < 60000) return; last = Date.now(); run(true); };
+    const first = setTimeout(check, 2500);
+    const timer = setInterval(check, 5 * 60000);
+    const onFront = () => { if (document.visibilityState === 'visible') check(); };
+    window.addEventListener('focus', onFront);
+    document.addEventListener('visibilitychange', onFront);
+    return () => {
+      live = false; clearTimeout(first); clearInterval(timer);
+      window.removeEventListener('focus', onFront); document.removeEventListener('visibilitychange', onFront);
+    };
   }, []);
   useEffect(() => {
     if (!panel) return undefined;

@@ -1,5 +1,5 @@
 // New-version check against the public release repository on GitHub. Releases are tagged
-// v<version> (e.g. v0.4.70) and carry the installer. The App checks at every start and then hourly;
+// v<version> (e.g. v0.4.70) and carry the installer. The App checks at start, every 5 minutes and when its window comes to the front;
 // a result is reused for CACHE_MINUTES so reloads do not use up GitHub's anonymous limit
 // (60 requests per hour per address). A failed check (offline, blocked) stays silent.
 import { APP_VERSION } from './cloud-workbook.mjs';
