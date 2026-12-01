@@ -52,9 +52,9 @@ export function UpdateNotice() {
   async function update() {
     if (!canInstall) { window.open(release.installer?.url || release.page, '_blank', 'noopener'); return; }
     setJob({ phase: 'download', received: 0, total: release.installer.size });
-    const stop = updater.onProgress(p => setJob(j => (j?.phase === 'download' ? { ...j, ...p } : j)));
+    const stop = updater.onProgress(p => setJob(j => (j?.phase === 'download' ? { ...j, retry: null, ...p } : j)));
     try {
-      await updater.download(release.installer.url, release.installer.size);
+      await updater.download(release.installer.url, release.installer.size, release.installer.api);
       setJob({ phase: 'install' });
       await updater.install();
     } catch (error) {
@@ -63,7 +63,8 @@ export function UpdateNotice() {
   }
   const percent = job?.total ? Math.min(100, Math.round(job.received / job.total * 100)) : 0;
   const action = canInstall ? '立即更新' : release.installer ? `下载安装包 ${megabytes(release.installer.size)}` : '打开发布页';
-  const status = job?.phase === 'download' ? `正在下载 ${percent}%（${megabytes(job.received)} / ${megabytes(job.total)}）`
+  const status = job?.phase === 'download' && job.retry ? `下载服务器暂时没有响应，${job.wait} 秒后第 ${job.retry} 次尝试…`
+    : job?.phase === 'download' ? `正在下载 ${percent}%（${megabytes(job.received)} / ${megabytes(job.total)}）`
     : job?.phase === 'install' ? '下载完成，正在安装，App 会自动关闭并重新打开…'
     : job?.phase === 'error' ? `更新失败：${job.error}` : '';
   const body = <>

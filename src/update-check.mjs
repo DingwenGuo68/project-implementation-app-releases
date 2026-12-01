@@ -34,7 +34,8 @@ export function releaseInfo(release) {
     notes: String(release.body || '').trim(),
     published: String(release.published_at || '').slice(0, 10),
     page: release.html_url || RELEASES_PAGE,
-    installer: installer ? { name: installer.name, url: installer.browser_download_url, size: installer.size } : null,
+    // `api`: the same file through the API, a second way to download it.
+    installer: installer ? { name: installer.name, url: installer.browser_download_url, api: installer.url || null, size: installer.size } : null,
   };
 }
 

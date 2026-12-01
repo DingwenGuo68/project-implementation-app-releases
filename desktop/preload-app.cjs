@@ -7,7 +7,7 @@ contextBridge.exposeInMainWorld('piDesktop', {
   version,
   // Self-update: download the release installer (progress via onProgress), then install and restart.
   update: {
-    download: (url, size) => ipcRenderer.invoke('pi-update-download', { url, size }),
+    download: (url, size, apiUrl) => ipcRenderer.invoke('pi-update-download', { url, size, apiUrl }),
     install: () => ipcRenderer.invoke('pi-update-install'),
     onProgress: callback => {
       const listener = (_event, progress) => callback(progress);

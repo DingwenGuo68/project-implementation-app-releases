@@ -51,3 +51,5 @@
 已合并云文档的修改：{0} 处	Merged cloud changes: {0}
 已合并别人的 {0} 处修改	Merged {0} changes from others
 已写入云文档并核对一致（{0} 张表，{1} 行）	Written to the cloud document and verified ({0} sheets, {1} rows)
+下载服务器暂时没有响应，{0} 秒后第 {1} 次尝试…	The download server is not responding yet, attempt {1} in {0} s…
+{0}：GitHub 下载服务器暂时不可用，请过几分钟再点「重试」	{0}: GitHub's download server is unavailable for now. Wait a few minutes, then click "Retry"

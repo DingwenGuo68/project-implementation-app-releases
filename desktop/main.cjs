@@ -162,29 +162,52 @@ ipcMain.on('pi-version', event => { event.returnValue = VERSION; });
 // downloaded here; then the installer runs silently and starts the new version. Only installers
 // published in this project's release repository are accepted.
 const RELEASE_DOWNLOADS = 'https://github.com/DingwenGuo68/project-implementation-app-releases/releases/download/';
+const RELEASE_ASSETS_API = 'https://api.github.com/repos/DingwenGuo68/project-implementation-app-releases/releases/assets/';
 const UPDATE_DIR = path.join(app.getPath('temp'), 'pi-app-update');
+const UPDATE_LOG = path.join(UPDATE_DIR, 'update-log.txt');
 let updateFile = null;
 
-// GitHub's download servers occasionally answer a single request with an error (seen: HTTP 400)
-// that a repeat request does not get, so each download is tried a few times before giving up.
-const DOWNLOAD_TRIES = 4;
+// Every failed download attempt is written to %TEMP%\pi-app-update\update-log.txt (status, server,
+// the first part of its answer), so a failure can be traced afterwards.
+function logUpdate(line) {
+  try { fs.mkdirSync(UPDATE_DIR, { recursive: true }); fs.appendFileSync(UPDATE_LOG, `${new Date().toISOString()} ${app.getVersion()} ${line}\n`); } catch { /* logging never blocks the update */ }
+}
+// Right after a release is published, GitHub's download servers can refuse its installer for a few
+// minutes (seen: HTTP 400 on every attempt within ~15 s). So attempts are spread over ~3 minutes,
+// and from the second one on they alternate with the API download address of the same file,
+// which goes through a different redirect.
+const RETRY_WAITS = [3, 8, 15, 30, 45, 60]; // seconds before attempts 2…7
 const pause = ms => new Promise(r => setTimeout(r, ms));
-async function fetchInstaller(url) {
+async function fetchInstaller(url, apiUrl, onRetry) {
   let last;
-  for (let attempt = 1; attempt <= DOWNLOAD_TRIES; attempt++) {
+  for (let attempt = 1; attempt <= RETRY_WAITS.length + 1; attempt++) {
+    const viaApi = !!apiUrl && attempt % 2 === 0;
+    const target = viaApi ? apiUrl : url;
+    const via = viaApi ? 'api' : 'download';
     try {
-      const response = await net.fetch(url, { redirect: 'follow', cache: 'no-store' });
-      if (response.ok) return response;
+      const response = await net.fetch(target, { redirect: 'follow', cache: 'no-store', headers: viaApi ? { Accept: 'application/octet-stream' } : {} });
+      if (response.ok) { if (attempt > 1) logUpdate(`attempt ${attempt} ok via ${via}`); return response; }
+      const body = await response.text().catch(() => '');
+      let host = '';
+      try { host = new URL(response.url || target).host; } catch { /* keep empty */ }
+      logUpdate(`attempt ${attempt} via ${via}: HTTP ${response.status} from ${host} ${body.replace(/\s+/g, ' ').slice(0, 300)}`);
       last = Error(`下载失败（HTTP ${response.status}）`);
-      if (response.status === 404) break; // no such file: repeating will not help
-    } catch (error) { last = Error(`下载失败（${error.message}）`); }
-    if (attempt < DOWNLOAD_TRIES) await pause(2000 * attempt);
+      if (response.status === 404 && !apiUrl) break; // no such file: repeating will not help
+    } catch (error) {
+      logUpdate(`attempt ${attempt} via ${via}: ${error.message}`);
+      last = Error(`下载失败（${error.message}）`);
+    }
+    const wait = RETRY_WAITS[attempt - 1];
+    if (wait === undefined) break;
+    onRetry({ retry: attempt + 1, wait });
+    await pause(wait * 1000);
   }
-  throw last;
+  throw Error(`${last.message}：GitHub 下载服务器暂时不可用，请过几分钟再点「重试」`);
 }
 
-ipcMain.handle('pi-update-download', async (event, { url, size }) => {
+ipcMain.handle('pi-update-download', async (event, { url, size, apiUrl }) => {
   if (!String(url).startsWith(RELEASE_DOWNLOADS) || !/\.exe$/i.test(url)) throw Error('只接受本项目发布页的安装包');
+  if (apiUrl && !String(apiUrl).startsWith(RELEASE_ASSETS_API)) apiUrl = null;
   fs.mkdirSync(UPDATE_DIR, { recursive: true });
   const file = path.join(UPDATE_DIR, decodeURIComponent(url.split('/').pop()).replace(/[^\w.-]/g, '_'));
   // An installer already downloaded completely (e.g. before a failed install) is used as it is.
@@ -193,7 +216,7 @@ ipcMain.handle('pi-update-download', async (event, { url, size }) => {
     updateFile = file;
     return { file, size };
   }
-  const response = await fetchInstaller(url);
+  const response = await fetchInstaller(url, apiUrl, info => { if (!event.sender.isDestroyed()) event.sender.send('pi-update-progress', { received: 0, total: size || 0, ...info }); });
   const total = Number(response.headers.get('content-length')) || size || 0;
   const out = fs.createWriteStream(file);
   let received = 0, lastSent = 0;
