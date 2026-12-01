@@ -22,6 +22,7 @@ import { workbookTables, LOCAL_ONLY_KEYS } from './cloud-workbook.mjs';
 import { CLOUD_KEY, cloudFingerprints, fieldFingerprints, fieldHash, recordFingerprints, recordParts } from './cloud-connection.mjs';
 import { changedFields, sameRecord } from './cloud-sync.mjs';
 import { fitSummaryDates } from './data.mjs';
+import { repairDerived } from './derived-repair.mjs';
 
 const SETTINGS = '__settings';
 const LOG_TABLE = 'journal';
@@ -188,7 +189,9 @@ export function mergeWithCloud(data, cloudProject, { cloudVersion = '', choices 
   }
 
   const restored = conflicts.length ? [] : restoreReferenced(merged, cloud);
-  if (fromCloud || restored.length) fitSummaryDates(merged.tasks || []);
+  // Values derived from other records follow those records again (they may now come from two people).
+  const repaired = conflicts.length ? [] : repairDerived(merged);
+  if (fromCloud || restored.length || repaired.length) fitSummaryDates(merged.tasks || []);
 
   // New base = the cloud file as read: a record counts as synced when it matches the cloud copy,
   // or when neither side touched it (a copy that only differs by the App's load-time corrections).
@@ -216,7 +219,7 @@ export function mergeWithCloud(data, cloudProject, { cloudVersion = '', choices 
       ...(revision !== null && revision !== undefined ? { revision } : {}),
     },
   };
-  return { merged, conflicts, fromCloud, keptLocal, restored };
+  return { merged, conflicts, fromCloud, keptLocal, restored, repaired };
 }
 
 // A task or issue deleted here while someone else recorded new work on it (issues, tests,

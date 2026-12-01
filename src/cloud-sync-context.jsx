@@ -7,6 +7,7 @@ import { applyImportedProject } from './cloud-sync.mjs';
 import { CLOUD_KEY, firstConnection, markEmptyCloud, markSynced, pendingChanges, removeCloudLink, saveCloudLink } from './cloud-connection.mjs';
 import { bridgeConnector, desktopApp, detectBridge, onBridgeAnnounce } from './cloud-bridge.mjs';
 import { journalUser } from './current-member.mjs';
+import { repairDerived, repairText } from './derived-repair.mjs';
 import { mergePulled, pullPreview, submitChanges } from './cloud-live-sync.mjs';
 import { migrateProject } from './project-config.mjs';
 import { validateTree, validateExecutions } from '../data-model/engineering/rules.mjs';
@@ -25,8 +26,18 @@ export function saveBytes(bytes, name) {
 }
 
 // A project read from the cloud is checked like a saved project before it can replace the open one.
+// Derived values that disagree with their records are recomputed first (see derived-repair.mjs);
+// what was corrected is kept with the project and written back to the cloud on the next submit.
+const incomingRepairs = new WeakMap();
+export const repairsOf = project => incomingRepairs.get(project) || [];
+// After a load, the corrected records count as changed, so the next submit fixes the cloud copy too.
+function markRepairsPending(d, repairs) {
+  const hashes = d[CLOUD_KEY]?.base?.hashes;
+  for (const r of repairs) if (hashes?.[r.table]?.[r.id]) hashes[r.table][r.id] = `repair:${hashes[r.table][r.id]}`;
+}
 export function prepareIncoming(project) {
   const checked = migrateProject(project);
+  incomingRepairs.set(checked, repairDerived(checked));
   validateTree(checked.tasks || []);
   validateExecutions(checked.tasks || [], checked.quantities || [], checked.tests || []);
   return checked;
@@ -98,6 +109,7 @@ function ConflictModal({ conflicts, onApply, onClose }) {
 }
 
 const joinNotes = (...parts) => parts.filter(Boolean).join('；');
+const fixedText = (repaired = []) => (repaired.length ? `已自动修正 ${repaired.length} 处：${repairText(repaired)}` : '');
 const restoredText = (restored = []) => (restored.length
   ? `已恢复 ${restored.map(r => `「${r.label}」`).slice(0, 3).join('、')}${restored.length > 3 ? ` 等 ${restored.length} 条` : ''}：你删除了它，但别人在上面登记了新记录`
   : '');
@@ -163,11 +175,13 @@ export function CloudSyncProvider({ children }) {
       commit(d => { markEmptyCloud(d, preview.hash); }, '连接云文档（空模板）');
       setResult({ ok: true, text: '云文档还是空模板：在 App 中填写项目资料后点「提交到云文档」，内容会写入云文档。' });
     } else if (decision === 'same') {
-      commit(d => { markSynced(d, { version: preview.hash, source: 'bridge', cloudProject: preview.raw }); }, '连接云文档');
-      setResult({ ok: true, text: '云文档与本项目一致，已连接并同步。' });
+      const repairs = repairsOf(preview.incoming);
+      commit(d => { markSynced(d, { version: preview.hash, source: 'bridge', cloudProject: preview.raw, revision: preview.revision }); markRepairsPending(d, repairs); }, '连接云文档');
+      setResult({ ok: true, text: `云文档与本项目一致，已连接并同步。${repairs.length ? `云文档中有 ${repairs.length} 处需要修正：${repairText(repairs)}，提交后云文档会更新。` : ''}` });
     } else if (decision === 'load') {
-      commit(d => { applyImportedProject(d, preview.incoming); markSynced(d, { version: preview.hash, source: 'bridge', cloudProject: preview.raw }); }, '从云文档载入项目');
-      setResult({ ok: true, text: `已从云文档载入项目「${preview.incoming.project?.name || ''}」，之后在 App 中修改并提交即可。` });
+      const repairs = repairsOf(preview.incoming);
+      commit(d => { applyImportedProject(d, preview.incoming); markSynced(d, { version: preview.hash, source: 'bridge', cloudProject: preview.raw, revision: preview.revision }); markRepairsPending(d, repairs); }, '从云文档载入项目');
+      setResult({ ok: true, text: `已从云文档载入项目「${preview.incoming.project?.name || ''}」，之后在 App 中修改并提交即可。${repairs.length ? `已自动修正：${repairText(repairs)}，提交后云文档也会更新。` : ''}` });
     } else {
       setReview({ source: '云文档', live: true, first: true, markOnly: true, ...preview });
     }
@@ -202,7 +216,7 @@ export function CloudSyncProvider({ children }) {
     commit(d => { d[CLOUD_KEY] = { ...(d[CLOUD_KEY] || {}), base: out.base }; }, full ? '把当前项目写入云文档' : '提交到云文档');
     setWaiting(null);
     const rows = out.report.reduce((n, r) => n + (r.written || 0), 0);
-    setResult({ ok: true, text: joinNotes(out.fromCloud && `已合并别人的 ${out.fromCloud} 处修改`, restoredText(out.restored), `已写入云文档并核对一致（${out.report.length} 张表，${rows} 行）`) });
+    setResult({ ok: true, text: joinNotes(out.fromCloud && `已合并别人的 ${out.fromCloud} 处修改`, restoredText(out.restored), fixedText(out.repaired), `已写入云文档并核对一致（${out.report.length} 张表，${rows} 行）`) });
     notify?.('已提交到云文档');
   });
   const pull = () => run('读取云文档', async () => {
@@ -218,14 +232,14 @@ export function CloudSyncProvider({ children }) {
       if (result.conflicts.length) { setConflicts({ list: result.conflicts, resolve: picked => applyReview({ ...choices, ...picked }) }); return; }
       commit(d => { applyMerged(d, result.merged); }, '从云文档合并更新');
       setWaiting(null);
-      notify?.(joinNotes(`已合并云文档的修改：${result.fromCloud} 处${result.keptLocal ? `，保留你的 ${result.keptLocal} 处待提交修改` : ''}`, restoredText(result.restored)));
+      notify?.(joinNotes(`已合并云文档的修改：${result.fromCloud} 处${result.keptLocal ? `，保留你的 ${result.keptLocal} 处待提交修改` : ''}`, restoredText(result.restored), fixedText(result.repaired)));
       setReview(null);
       return;
     }
     try {
       commit(d => {
         if (review.diff.total) applyImportedProject(d, review.incoming);
-        if (review.live) markSynced(d, { version: review.hash, source: 'bridge', cloudProject: review.raw });
+        if (review.live) { markSynced(d, { version: review.hash, source: 'bridge', cloudProject: review.raw, revision: review.revision }); markRepairsPending(d, repairsOf(review.incoming)); }
       }, review.live ? '从云文档更新' : `从云文档 Excel 导入（${review.source}）`);
       notify?.(review.diff.total ? `已按云文档更新：${review.diff.total} 处` : '已标记为与云文档同步');
       setReview(null);
@@ -252,9 +266,9 @@ export function CloudSyncProvider({ children }) {
         return;
       }
       setWaiting(null);
-      if (!merged.fromCloud && !merged.restored.length) return;
+      if (!merged.fromCloud && !merged.restored.length && !merged.repaired.length) return;
       commit(d => { applyMerged(d, merged.merged); }, '自动合并云文档中别人的修改');
-      notify?.(joinNotes(`已自动合并云文档中别人的 ${merged.fromCloud} 处修改`, restoredText(merged.restored)));
+      notify?.(joinNotes(merged.fromCloud && `已自动合并云文档中别人的 ${merged.fromCloud} 处修改`, restoredText(merged.restored), fixedText(merged.repaired)));
     } catch (e) {
       if (e.mergeInvalid) setError(e.message);
     } finally { setBusy(''); }
@@ -304,7 +318,7 @@ export function CloudSyncProvider({ children }) {
       if (result.conflicts.length) { setConflicts({ list: result.conflicts, resolve: picked => run({ ...choices, ...picked }) }); return; }
       commit(d => { applyMerged(d, result.merged); }, '从云文档合并更新');
       setWaiting(null);
-      notify?.(joinNotes(`已合并云文档的修改：${result.fromCloud} 处`, restoredText(result.restored)));
+      notify?.(joinNotes(`已合并云文档的修改：${result.fromCloud} 处`, restoredText(result.restored), fixedText(result.repaired)));
     };
     run({});
   };

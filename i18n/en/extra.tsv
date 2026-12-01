@@ -53,3 +53,7 @@
 已写入云文档并核对一致（{0} 张表，{1} 行）	Written to the cloud document and verified ({0} sheets, {1} rows)
 下载服务器暂时没有响应，{0} 秒后第 {1} 次尝试…	The download server is not responding yet, attempt {1} in {0} s…
 {0}：GitHub 下载服务器暂时不可用，请过几分钟再点「重试」	{0}: GitHub's download server is unavailable for now. Wait a few minutes, then click "Retry"
+「{0}」目标数量 {1} → {2}（按有效用例数）	"{0}" target {1} → {2} (from active test cases)
+已自动修正 {0} 处：{1}	Corrected automatically ({0}): {1}
+已从云文档载入项目「{0}」，之后在 App 中修改并提交即可。已自动修正：{1}，提交后云文档也会更新。	Loaded project "{0}" from the cloud document; edit and submit in the App from now on. Corrected automatically: {1}; the cloud document is updated on the next submit.
+云文档与本项目一致，已连接并同步。云文档中有 {0} 处需要修正：{1}，提交后云文档会更新。	The cloud document matches this project; connected and synced. {0} values in the cloud document need correcting: {1}; they are updated on the next submit.

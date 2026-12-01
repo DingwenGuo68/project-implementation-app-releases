@@ -47,7 +47,7 @@ export async function submitChanges(data, connector, { full = false, choices = {
   if (!full && !base) throw Error('还没有和这个云文档同步过：请先「以云文档为准」读取，或「用当前项目写入云文档」');
   let pending = pendingChanges(data);
   if (!full && !pending.rows.length) return { report: [], hash: base.version, mismatch: null, base };
-  let current = data, merged = null, fromCloud = 0, restored = [];
+  let current = data, merged = null, fromCloud = 0, restored = [], repaired = [];
   let written;
   try { written = await connector.write(changeSet(data, pending, { full }), full ? null : base.version, who); }
   catch (error) {
@@ -59,15 +59,16 @@ export async function submitChanges(data, connector, { full = false, choices = {
     current = merged = result.merged;
     fromCloud = result.fromCloud;
     pending = pendingChanges(current);
-    if (!pending.rows.length) return { report: [], hash: cloud.hash, mismatch: null, base: current[CLOUD_KEY].base, merged, fromCloud, restored: result.restored };
+    if (!pending.rows.length) return { report: [], hash: cloud.hash, mismatch: null, base: current[CLOUD_KEY].base, merged, fromCloud, restored: result.restored, repaired: result.repaired };
     written = await connector.write(changeSet(current, pending), cloud.hash, who);
     restored = result.restored;
+    repaired = result.repaired;
   }
   const { report, sheets, hash, revision = null } = written;
   const check = compareProjects(current, workbookToProject(sheets));
   const mismatch = check.total ? check.rows : null;
   const synced = mismatch ? null : markSynced(structuredClone(current), { version: hash, source: 'bridge', cloudProject: workbookToProject(sheets), revision })[CLOUD_KEY].base;
-  return { report, hash, mismatch, base: synced, merged, fromCloud, restored };
+  return { report, hash, mismatch, base: synced, merged, fromCloud, restored, repaired };
 }
 
 // "Update from cloud document" for a project already synced: merge instead of replacing, so

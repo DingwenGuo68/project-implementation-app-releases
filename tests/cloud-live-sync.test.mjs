@@ -307,3 +307,46 @@ test('the submit lock lets one App write at a time and counts revisions', async 
   // The lock and revision cells are not project data: the workbook hash ignores them.
   assert.equal(workbookHash(await readWorkbook(app)), (results.find(r => r.revision === 1)).hash);
 });
+
+// Seen on a real cloud file: a task counted by test cases still had target 100 while 10 of its
+// cases had been deactivated (two copies merged record by record). Loading was refused outright.
+test('a case-counted target that disagrees with its active cases is recomputed on load and written back', async () => {
+  const { repairDerived } = await import('../src/derived-repair.mjs');
+  const { validateExecutions } = await import('../data-model/engineering/rules.mjs');
+  const cloudData = demo();
+  const task = cloudData.tasks.find(t => t.quantity_source === '逐项用例');
+  const cases = cloudData.tests.filter(c => c.task_id === task.task_id);
+  cases.slice(0, 3).forEach(c => { c.active = '否'; });
+  assert.throws(() => validateExecutions(cloudData.tasks, cloudData.quantities, cloudData.tests), /逐项模式总量须等于有效用例数/);
+  const app = mockApplication(projectToWorkbook(cloudData));
+  const local = { project: {}, journal: [] };
+  const preview = await pullPreview(local, connectorFor(app), project => {
+    const { migrateProject: migrate } = { migrateProject };
+    const checked = migrate(project);
+    const repairs = repairDerived(checked);
+    validateExecutions(checked.tasks, checked.quantities, checked.tests);
+    return Object.assign(checked, { __repairs: repairs });
+  });
+  assert.deepEqual(preview.incoming.__repairs.map(r => [r.id, r.from, r.to]), [[task.task_id, cases.length, cases.length - 3]]);
+});
+
+test('a merge leaves derived targets consistent with the merged cases', async () => {
+  const start = demo();
+  const app = mockApplication(projectToWorkbook({ project: {} }));
+  syncFrom(start, (await submitChanges(structuredClone(start), connectorFor(app), { full: true })).base);
+  const task = start.tasks.find(t => t.quantity_source === '逐项用例');
+  const a = structuredClone(start), b = structuredClone(start);
+  // A deactivates two cases (its own copy of the task keeps the old target, as an older App could).
+  a.tests.filter(c => c.task_id === task.task_id).slice(0, 2).forEach(c => { c.active = '否'; });
+  await writeChanges(app, (await import('../src/cloud-connection.mjs')).changeSet(a));
+  // B re-plans the same task meanwhile.
+  b.tasks.find(t => t.task_id === task.task_id).planned_finish = '2026-12-31';
+  const out = await submitChanges(structuredClone(b), connectorFor(app));
+  assert.equal(out.mismatch, null);
+  const merged = out.merged.tasks.find(t => t.task_id === task.task_id);
+  assert.equal(merged.planned_quantity, out.merged.tests.filter(c => c.task_id === task.task_id && c.active === '是').length);
+  assert.equal(merged.planned_finish, '2026-12-31');
+  assert.equal(out.repaired.length, 1);
+  const { workbookToProject } = await import('../src/cloud-workbook.mjs');
+  assert.equal(workbookToProject(await readWorkbook(app)).tasks.find(t => t.task_id === task.task_id).planned_quantity, merged.planned_quantity);
+});
