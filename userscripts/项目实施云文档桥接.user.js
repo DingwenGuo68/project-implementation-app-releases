@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         项目实施云文档桥接
 // @namespace    project-implementation-app
-// @version      0.4.77.11
+// @version      0.4.80.12
 // @description  让项目实施 App 通过云文档在线编辑页读写项目 Excel（cloud-workbook.v1）。只在你自己的浏览器里、以你的云文档权限运行。
 // @match        file:///*
 // @match        http://localhost/*
@@ -145,7 +145,7 @@
   var SYNC_RANGE = "E1:I1";
   var SYNC_LABEL = "同步控制（App 自动维护，请勿修改）";
   var LOCK_MS = 2 * 6e4;
-  var lockTiming = { settle: 1200, poll: 2e3, maxWait: 45e3 };
+  var lockTiming = { settle: 2500, recheck: 1e3, poll: 2e3, maxWait: 6e4 };
   var syncSheet = async (app) => (await sheetList(app)).find((s) => s.name === SYNC_SHEET)?.ws || null;
   async function readSync(ws) {
     const values = await retrying(async () => (await ws.Range(SYNC_RANGE)).Value);
@@ -173,8 +173,12 @@
       }
       await writeSync(ws, { ...s, owner, until: now2() + LOCK_MS, token });
       await sleep(lockTiming.settle);
-      const check = await readSync(ws);
-      if (check.token === token) return { ws, token };
+      let check = await readSync(ws);
+      if (check.token === token) {
+        await sleep(lockTiming.recheck);
+        check = await readSync(ws);
+        if (check.token === token) return { ws, token };
+      }
       if (now2() > deadline) throw Object.assign(Error(`${check.owner || "其他人"} 正在提交，请稍后再试`), { locked: true });
     }
   }
@@ -293,7 +297,7 @@
 
   // userscript/bridge.js
   var writeMemory = {};
-  var VERSION = "0.4.77.11";
+  var VERSION = "0.4.80.12";
   var REQ = "pi:req";
   var RES = "pi:res:";
   var EDITOR = "pi:editor:";

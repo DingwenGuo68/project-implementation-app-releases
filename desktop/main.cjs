@@ -41,7 +41,9 @@ function createMainWindow() {
     return { action: 'deny' };
   });
   mainWindow.webContents.on('will-navigate', (event, url) => { if (!url.startsWith('file:')) { event.preventDefault(); if (/^https?:/.test(url)) shell.openExternal(url); } });
-  mainWindow.on('closed', () => { mainWindow = null; for (const w of docsWindows.values()) if (!w.isDestroyed()) w.close(); });
+  // Closing the App closes every cloud document window too, including ones a docs page opened
+  // itself (those are not in docsWindows); a page asking "leave this page?" must not keep it running.
+  mainWindow.on('closed', () => { mainWindow = null; for (const w of BrowserWindow.getAllWindows()) if (!w.isDestroyed()) w.destroy(); });
 }
 
 const docsPreferences = () => ({

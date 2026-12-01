@@ -135,7 +135,9 @@ export const SYNC_SHEET = 'SYS系统设置';
 const SYNC_RANGE = 'E1:I1';
 const SYNC_LABEL = '同步控制（App 自动维护，请勿修改）';
 export const LOCK_MS = 2 * 60000;
-export const lockTiming = { settle: 1200, poll: 2000, maxWait: 45000 };
+// Measured on the real cloud file (two editors, 2026-12-01): a written cell reached the other editor
+// after 0.2–1.3 s. The lock is checked after 2.5 s and once more a second later.
+export const lockTiming = { settle: 2500, recheck: 1000, poll: 2000, maxWait: 60000 };
 const syncSheet = async app => (await sheetList(app)).find(s => s.name === SYNC_SHEET)?.ws || null;
 async function readSync(ws) {
   const values = await retrying(async () => (await ws.Range(SYNC_RANGE)).Value);
@@ -169,8 +171,12 @@ export async function acquireLock(app, owner, { now = () => Date.now() } = {}) {
     }
     await writeSync(ws, { ...s, owner, until: now() + LOCK_MS, token });
     await sleep(lockTiming.settle);
-    const check = await readSync(ws);
-    if (check.token === token) return { ws, token };
+    let check = await readSync(ws);
+    if (check.token === token) {
+      await sleep(lockTiming.recheck);
+      check = await readSync(ws);
+      if (check.token === token) return { ws, token };
+    }
     if (now() > deadline) throw Object.assign(Error(`${check.owner || '其他人'} 正在提交，请稍后再试`), { locked: true });
   }
 }

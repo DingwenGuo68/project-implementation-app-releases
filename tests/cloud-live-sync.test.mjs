@@ -287,7 +287,7 @@ test('a task deleted by the project manager comes back when support recorded new
 
 test('the submit lock lets one App write at a time and counts revisions', async () => {
   const ops = await import('../src/cloud-editor-ops.mjs');
-  Object.assign(ops.lockTiming, { settle: 5, poll: 5, maxWait: 2000 });
+  Object.assign(ops.lockTiming, { settle: 5, recheck: 2, poll: 5, maxWait: 2000 });
   const data = demo();
   const app = mockApplication(projectToWorkbook(data));
   assert.equal((await ops.syncState(app)).revision, 0);
