@@ -161,12 +161,35 @@ const RELEASE_DOWNLOADS = 'https://github.com/DingwenGuo68/project-implementatio
 const UPDATE_DIR = path.join(app.getPath('temp'), 'pi-app-update');
 let updateFile = null;
 
+// GitHub's download servers occasionally answer a single request with an error (seen: HTTP 400)
+// that a repeat request does not get, so each download is tried a few times before giving up.
+const DOWNLOAD_TRIES = 4;
+const pause = ms => new Promise(r => setTimeout(r, ms));
+async function fetchInstaller(url) {
+  let last;
+  for (let attempt = 1; attempt <= DOWNLOAD_TRIES; attempt++) {
+    try {
+      const response = await net.fetch(url, { redirect: 'follow', cache: 'no-store' });
+      if (response.ok) return response;
+      last = Error(`下载失败（HTTP ${response.status}）`);
+      if (response.status === 404) break; // no such file: repeating will not help
+    } catch (error) { last = Error(`下载失败（${error.message}）`); }
+    if (attempt < DOWNLOAD_TRIES) await pause(2000 * attempt);
+  }
+  throw last;
+}
+
 ipcMain.handle('pi-update-download', async (event, { url, size }) => {
   if (!String(url).startsWith(RELEASE_DOWNLOADS) || !/\.exe$/i.test(url)) throw Error('只接受本项目发布页的安装包');
   fs.mkdirSync(UPDATE_DIR, { recursive: true });
   const file = path.join(UPDATE_DIR, decodeURIComponent(url.split('/').pop()).replace(/[^\w.-]/g, '_'));
-  const response = await net.fetch(url, { redirect: 'follow' });
-  if (!response.ok) throw Error(`下载失败（HTTP ${response.status}）`);
+  // An installer already downloaded completely (e.g. before a failed install) is used as it is.
+  if (size && fs.existsSync(file) && fs.statSync(file).size === size) {
+    if (!event.sender.isDestroyed()) event.sender.send('pi-update-progress', { received: size, total: size });
+    updateFile = file;
+    return { file, size };
+  }
+  const response = await fetchInstaller(url);
   const total = Number(response.headers.get('content-length')) || size || 0;
   const out = fs.createWriteStream(file);
   let received = 0, lastSent = 0;

@@ -29,3 +29,4 @@
 从云文档合并更新	Merge update from cloud document
 已合并云文档的修改：{0} 处{1}	Merged cloud changes: {0}{1}
 ，保留你的 {0} 处待提交修改	, kept your {0} pending changes
+下载失败（{0}）	Download failed ({0})
