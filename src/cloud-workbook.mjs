@@ -8,7 +8,7 @@
 import { schema } from './data.mjs';
 
 export const WORKBOOK_VERSION = 'cloud-workbook.v1';
-export const APP_VERSION = '0.4.83';
+export const APP_VERSION = '0.4.84';
 export const CELL_TEXT_LIMIT = 30000; // Excel allows 32,767 characters per cell; keep a margin.
 export const HEADER_ROWS = 3; // 1 中文名称, 2 字段键, 3 填写说明; data starts on row 4.
 export const EXTRA = 'extra_json';

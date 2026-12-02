@@ -233,9 +233,9 @@ export function CloudSyncProvider({ children }) {
       throw e;
     }
     if (out.merged) commit(d => { applyMerged(d, out.merged); }, '合并云文档中别人的修改');
-    else if (out.stamps?.length) commit(d => { applyStamps(d, out.stamps); }, '记录提交人');
     if (out.mismatch) { setResult({ mismatch: out.mismatch }); return; }
-    commit(d => { d[CLOUD_KEY] = { ...(d[CLOUD_KEY] || {}), base: out.base }; }, full ? '把当前项目写入云文档' : '提交到云文档');
+    // The submitter stamps go in with the new base, in the same save (no separate log entry).
+    commit(d => { if (!out.merged && out.stamps?.length) applyStamps(d, out.stamps); d[CLOUD_KEY] = { ...(d[CLOUD_KEY] || {}), base: out.base }; }, full ? '把当前项目写入云文档' : '提交到云文档');
     setWaiting(null);
     const rows = out.report.reduce((n, r) => n + (r.written || 0), 0);
     setDataProblem(out.problem || '');

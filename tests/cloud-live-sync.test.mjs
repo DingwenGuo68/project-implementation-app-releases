@@ -488,6 +488,7 @@ test('the signed-in account is matched to a member by e-mail name, and that memb
     assert.equal(cm.journalUser(data, '项目经理'), member.name);
     cm.setSignedInAccount('someone.else');
     assert.equal(cm.journalUser(structuredClone({ members: [] }), '技术实施'), 'someone.else');
+    assert.equal(cm.journalUser(data, '项目经理'), 'someone.else', 'not a guessed member of the role');
   } finally { cm.setSignedInAccount(''); }
 });
 

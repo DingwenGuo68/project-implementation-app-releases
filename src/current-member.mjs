@@ -30,8 +30,11 @@ export function currentMember(data, role) {
 }
 
 // 写入操作日志的人名：未能识别具体成员时如实记录角色，不冒用演示姓名。
+// With a signed-in account the log names that account's member, or the account itself when no
+// member is bound to it yet (never a guessed member of the role shown).
 export function journalUser(data, role) {
-  return currentMember(data, role)?.name || signedIn || role;
+  if (signedIn) return accountMember(data)?.name || signedIn;
+  return currentMember(data, role)?.name || role;
 }
 
 export const ROLE_INITIAL = { 项目经理: "PM", 技术实施: "技", 项目总监: "总" };
