@@ -71,3 +71,5 @@
 云文档版本：{0} 提交	cloud version: submitted by {0}
 绑定云文档账号：{0}	Linked cloud-doc account: {0}
 记录提交人	Record submitter
+{0} · 云文档账号 {1}	{0} · cloud account {1}
+云文档账号 {0}	Cloud account {0}

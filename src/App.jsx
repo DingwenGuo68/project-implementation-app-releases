@@ -20,6 +20,7 @@ import {
 import { useApp } from "./store.jsx";
 import { ProjectSwitcher } from "./ProjectSwitcher.jsx";
 import { CloudBadge } from "./CloudBadge.jsx";
+import { useCloudSync } from "./cloud-sync-context.jsx";
 import { UpdateNotice } from "./UpdateNotice.jsx";
 import { APP_VERSION } from "./cloud-workbook.mjs";
 import { currentLanguage, setLanguage } from "./i18n.mjs";
@@ -48,6 +49,10 @@ const nav = [
 ];
 export function App() {
   const { data, page: route, navigate, toast, mode, role, selection, navigationId } = useApp();
+  // Who is working: the account signed in to the cloud docs (and its project member) when known.
+  const cloudSync = useCloudSync();
+  const account = cloudSync?.account || '';
+  const userName = cloudSync?.accountName || account || role;
   const modules = activeModules(data);
   const module = modules.find(m => m.module_id === route) || modules.find(m => m.capability === route);
   const page=module?.capability || route;
@@ -135,13 +140,13 @@ export function App() {
           </button>
           <div className="user">
             <span className="avatar">
-              {ROLE_INITIAL[role] || role.slice(0, 1)}
+              {account ? userName.slice(0, 1).toUpperCase() : ROLE_INITIAL[role] || role.slice(0, 1)}
             </span>
             <div>
-              <strong>
-                {role}
+              <strong title={account ? `云文档账号 ${account}` : undefined}>
+                {userName}
               </strong>
-              <small>本地角色演示</small>
+              <small>{account ? `${role} · 云文档账号 ${account}` : '本地角色演示'}</small>
               <small className="app-version">版本 {APP_VERSION}</small>
             </div>
           </div>

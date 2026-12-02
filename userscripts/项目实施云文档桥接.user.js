@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         项目实施云文档桥接
 // @namespace    project-implementation-app
-// @version      0.4.84.14
+// @version      0.4.85.14
 // @description  让项目实施 App 通过云文档在线编辑页读写项目 Excel（cloud-workbook.v1）。只在你自己的浏览器里、以你的云文档权限运行。
 // @match        file:///*
 // @match        http://localhost/*
@@ -354,7 +354,7 @@
 
   // userscript/bridge.js
   var writeMemory = {};
-  var VERSION = "0.4.84.14";
+  var VERSION = "0.4.85.14";
   var REQ = "pi:req";
   var RES = "pi:res:";
   var EDITOR = "pi:editor:";
