@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         项目实施云文档桥接
 // @namespace    project-implementation-app
-// @version      0.4.82.13
+// @version      0.4.83.14
 // @description  让项目实施 App 通过云文档在线编辑页读写项目 Excel（cloud-workbook.v1）。只在你自己的浏览器里、以你的云文档权限运行。
 // @match        file:///*
 // @match        http://localhost/*
@@ -354,7 +354,7 @@
 
   // userscript/bridge.js
   var writeMemory = {};
-  var VERSION = "0.4.82.13";
+  var VERSION = "0.4.83.14";
   var REQ = "pi:req";
   var RES = "pi:res:";
   var EDITOR = "pi:editor:";
@@ -382,6 +382,10 @@
       if (!msg || msg.source !== "pi-app" || event.source && event.source !== pageWindow && event.source !== window) return;
       const { id, op, fileToken, payload } = msg;
       if (op === "hello") return reply(id, { ok: true, result: { version: VERSION } });
+      if (op === "whoami") {
+        const seen = GM_getValue("pi:account", null);
+        return reply(id, { ok: true, result: seen && now() - seen.at < 7 * 864e5 ? { uid: seen.uid } : null });
+      }
       if (op === "status") {
         const editors = editorsOf(fileToken).map(([, v]) => v);
         const writable = editors.some((e) => !e.readOnly);
@@ -418,6 +422,15 @@
     window.addEventListener("load", () => pageWindow.postMessage({ source: "pi-bridge", id: "announce", ok: true, result: { version: VERSION } }, "*"));
   }
   if (isDocsPage) {
+    const remember = () => {
+      try {
+        const s = (typeof unsafeWindow !== "undefined" ? unsafeWindow : window).document.querySelector("#app")?.__vue_app__?.config?.globalProperties?.$store?.state;
+        if (s?.userUid) GM_setValue("pi:account", { uid: String(s.userUid), at: now() });
+      } catch {
+      }
+    };
+    setTimeout(remember, 4e3);
+    setInterval(remember, 6e4);
     const m = location.hash.match(/#\/file\/([A-Za-z0-9_-]+)/);
     const wanted = m && GM_getValue(WANT_EDIT + m[1], 0);
     if (wanted && now() - wanted < 6e4) {

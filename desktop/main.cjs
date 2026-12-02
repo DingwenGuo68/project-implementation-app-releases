@@ -142,12 +142,28 @@ function choose(list, op) {
   return pool[0] || null;
 }
 
+// The account signed in to the cloud docs, as the docs page itself holds it (its own state, filled
+// from its sign-in; no request is made here). null while no docs page is open or signed in.
+const ACCOUNT_JS = `(() => { try { const s = document.querySelector('#app')?.__vue_app__?.config?.globalProperties?.$store?.state; return s?.userUid ? String(s.userUid) : null; } catch { return null; } })()`;
+async function signedInAccount() {
+  for (const wc of webContents.getAllWebContents()) {
+    if (wc.isDestroyed() || wc === mainWindow?.webContents) continue;
+    let host = '';
+    try { host = new URL(wc.getURL()).host; } catch { continue; }
+    if (host !== DOCS_HOST) continue;
+    const uid = await withTimeout(wc.mainFrame.executeJavaScript(ACCOUNT_JS), 3000, 'timeout').catch(() => null);
+    if (uid) return { uid };
+  }
+  return null;
+}
+
 const NO_EDITOR = '云文档编辑页没有打开：请点「打开云文档编辑页」，登录后等待表格加载完成';
 
 ipcMain.handle('pi-bridge', async (_event, { op, fileToken, payload }) => {
   try {
     if (op === 'hello') return { ok: true, result: { version: VERSION, desktop: true } };
     if (op === 'open') { openDocs(fileToken, true, !!payload?.background); return { ok: true, result: true }; }
+    if (op === 'whoami') return { ok: true, result: await signedInAccount() };
     const list = await editors(fileToken);
     if (op === 'status') {
       const writable = list.some(e => !e.readOnly);

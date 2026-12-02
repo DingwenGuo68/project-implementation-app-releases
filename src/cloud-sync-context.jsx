@@ -6,9 +6,9 @@ import { buildCloudWorkbookXlsx } from './cloud-xlsx.mjs';
 import { applyImportedProject } from './cloud-sync.mjs';
 import { CLOUD_KEY, firstConnection, markEmptyCloud, markSynced, pendingChanges, removeCloudLink, saveCloudLink } from './cloud-connection.mjs';
 import { bridgeConnector, desktopApp, detectBridge, onBridgeAnnounce } from './cloud-bridge.mjs';
-import { journalUser } from './current-member.mjs';
+import { accountCandidate, accountMember, journalUser, setSignedInAccount } from './current-member.mjs';
 import { brokenReferences, referenceText, repairDerived, repairText } from './derived-repair.mjs';
-import { mergePulled, pullPreview, submitChanges, STRUCTURAL } from './cloud-live-sync.mjs';
+import { applyStamps, mergePulled, pullPreview, submitChanges, STRUCTURAL } from './cloud-live-sync.mjs';
 import { migrateProject } from './project-config.mjs';
 import { validateTree, validateExecutions } from '../data-model/engineering/rules.mjs';
 
@@ -108,7 +108,7 @@ function ConflictModal({ conflicts, onApply, onClose }) {
       <p className="muted">其他修改已自动合并：别人改的带入，你改的保留；同一条记录里改的是不同字段也会自动合并。这里只列出改了同一个字段的记录。</p>
       <div className="actions"><Btn small onClick={() => all('local')}>全部用我的</Btn><Btn small onClick={() => all('cloud')}>全部用云文档的</Btn></div>
       <ul className="merge-conflicts">{conflicts.map(c => <li key={c.key}>
-        <div><b>{c.label}</b><small>{c.sheet}{conflictNote(c) ? ` · ${conflictNote(c)}` : c.fields.length ? ` · ${c.fields.slice(0, 4).join('、')}` : ''}</small>
+        <div><b>{c.label}</b><small>{c.sheet}{conflictNote(c) ? ` · ${conflictNote(c)}` : c.fields.length ? ` · ${c.fields.slice(0, 4).join('、')}` : ''}{c.cloudBy ? ` · ${`云文档版本：${c.cloudBy}${c.cloudAt ? ` ${c.cloudAt}` : ''} 提交`}` : ''}</small>
           {c.values?.map(v => <small key={v.field} className="merge-values">{`${v.field}：我的「${v.local}」，云文档「${v.cloud}」`}</small>)}</div>
         <label><input type="radio" name={c.key} checked={choice[c.key] === 'local'} onChange={() => setChoice({ ...choice, [c.key]: 'local' })} />用我的</label>
         <label><input type="radio" name={c.key} checked={choice[c.key] === 'cloud'} onChange={() => setChoice({ ...choice, [c.key]: 'cloud' })} />用云文档的</label>
@@ -145,7 +145,11 @@ export function CloudSyncProvider({ children }) {
   const [conflicts, setConflicts] = useState(null); // { list, resolve(choices) }
   const [waiting, setWaiting] = useState(null); // conflicts found by an automatic read, until the operator decides
   const [dataProblem, setDataProblem] = useState(''); // a plan check the synced data does not pass
-  const who = journalUser(data, role) || role || '';
+  // The account signed in to the cloud docs (read from the docs page), and the member bound to it.
+  const [account, setAccount] = useState('');
+  const accountOwner = account ? accountMember(data, account) : null;
+  const who = accountOwner?.name || account || journalUser(data, role) || role || '';
+  const by = accountOwner?.member_id || account || '';
   const pending = useMemo(() => pendingChanges(data), [data]);
   // Records whose IDs point at nothing (typed into the cloud Excel), shown until corrected.
   const references = useMemo(() => (cloud?.base ? referenceText(brokenReferences(data, workbookTables())) : ''), [data, !!cloud?.base]);
@@ -223,12 +227,13 @@ export function CloudSyncProvider({ children }) {
   };
   const submit = (full, choices = {}) => run(full ? '写入云文档' : '提交到云文档', async () => {
     let out;
-    try { out = await submitChanges(structuredClone(data), connector, { full, choices, who }); }
+    try { out = await submitChanges(structuredClone(data), connector, { full, choices, who, by }); }
     catch (e) {
       if (e.conflicts) setConflicts({ list: e.conflicts, resolve: picked => submit(full, { ...choices, ...picked }) });
       throw e;
     }
     if (out.merged) commit(d => { applyMerged(d, out.merged); }, '合并云文档中别人的修改');
+    else if (out.stamps?.length) commit(d => { applyStamps(d, out.stamps); }, '记录提交人');
     if (out.mismatch) { setResult({ mismatch: out.mismatch }); return; }
     commit(d => { d[CLOUD_KEY] = { ...(d[CLOUD_KEY] || {}), base: out.base }; }, full ? '把当前项目写入云文档' : '提交到云文档');
     setWaiting(null);
@@ -264,6 +269,33 @@ export function CloudSyncProvider({ children }) {
       setReview(null);
     } catch (e) { setError(e.message); }
   };
+
+  // ---------- who is working ----------
+  // Asked right away, then every 20 seconds until known (the docs page may still be opening or
+  // waiting for the sign-in).
+  useEffect(() => {
+    if (!connector?.whoami || account) return undefined;
+    let live = true;
+    const ask = () => connector.whoami().then(r => { if (live && r?.uid) { setSignedInAccount(r.uid); setAccount(r.uid); } }, () => {});
+    ask();
+    const timer = setInterval(ask, 20000);
+    return () => { live = false; clearInterval(timer); };
+  }, [connector, account]);
+  // A member whose e-mail name is the account is bound to it once (platform_uid), so the App knows
+  // who is working without anyone choosing it.
+  const boundFor = useRef('');
+  useEffect(() => {
+    if (!account || boundFor.current === `${projectKey}:${account}`) return;
+    boundFor.current = `${projectKey}:${account}`;
+    const candidate = accountCandidate(data, account);
+    if (!candidate) return;
+    try {
+      commit(d => {
+        const m = d.members.find(x => x.member_id === candidate.member_id);
+        if (m && !m.platform_uid) Object.assign(m, { platform_uid: account, identity_provider: '云文档', identity_bound_at: new Date().toISOString() });
+      }, `绑定云文档账号：${candidate.name}`);
+    } catch { /* read-only role or demo mode: try again next time */ boundFor.current = ''; }
+  }, [account, projectKey, data]);
 
   // ---------- automatic reads ----------
   // Merges other people's changes into the open project without asking, as long as nothing clashes;
@@ -366,6 +398,7 @@ export function CloudSyncProvider({ children }) {
 
   const value = {
     cloud, pm, bridge, status, connector, pending, busy, error, result, waiting, resolveWaiting,
+    account, accountName: accountOwner?.name || '',
     dataProblem: [problemText(dataProblem), references && `表格中有引用对不上：${references}。这些记录已保留（显示在「全部」或「待归类」），请改正 ID 或先在对应表中添加该记录`].filter(Boolean).join('\n'),
     linked: !!cloud?.fileToken, synced: !!cloud?.base,
     editorReady: !!status?.editorOpen && status.readOnly === false,

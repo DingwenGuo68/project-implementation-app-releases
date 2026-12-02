@@ -37,6 +37,10 @@ if (isAppPage) {
     if (!msg || msg.source !== 'pi-app' || (event.source && event.source !== pageWindow && event.source !== window)) return;
     const { id, op, fileToken, payload } = msg;
     if (op === 'hello') return reply(id, { ok: true, result: { version: VERSION } });
+    if (op === 'whoami') {
+      const seen = GM_getValue('pi:account', null);
+      return reply(id, { ok: true, result: seen && now() - seen.at < 7 * 86400000 ? { uid: seen.uid } : null });
+    }
     if (op === 'status') {
       const editors = editorsOf(fileToken).map(([, v]) => v);
       const writable = editors.some(e => !e.readOnly);
@@ -76,6 +80,9 @@ if (isAppPage) {
 
 // ---------- docs.hikvision.com: open the requested file in edit mode ----------
 if (isDocsPage) {
+  // The signed-in account, from the docs page's own state (no request is made).
+  const remember = () => { try { const s = (typeof unsafeWindow !== 'undefined' ? unsafeWindow : window).document.querySelector('#app')?.__vue_app__?.config?.globalProperties?.$store?.state; if (s?.userUid) GM_setValue('pi:account', { uid: String(s.userUid), at: now() }); } catch { /* not ready */ } };
+  setTimeout(remember, 4000); setInterval(remember, 60000);
   const m = location.hash.match(/#\/file\/([A-Za-z0-9_-]+)/);
   const wanted = m && GM_getValue(WANT_EDIT + m[1], 0);
   if (wanted && now() - wanted < 60000) {

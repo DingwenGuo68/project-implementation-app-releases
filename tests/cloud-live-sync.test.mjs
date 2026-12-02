@@ -472,3 +472,38 @@ test('references typed in the cloud Excel that point at nothing are listed, the 
   assert.match(text, /CTU-100.*SCTU1.*不存在/);
   assert.match(text, /DEL-CTU-2/);
 });
+
+// ---------- who is working (the account signed in to the cloud docs) ----------
+test('the signed-in account is matched to a member by e-mail name, and that member is the one working', async () => {
+  const cm = await import('../src/current-member.mjs');
+  const data = demo();
+  const member = data.members[1];
+  member.email = 'li.gong@example.com';
+  assert.equal(cm.accountCandidate(data, 'Li.Gong').member_id, member.member_id);
+  member.platform_uid = 'li.gong';
+  assert.equal(cm.accountCandidate(data, 'li.gong'), null, 'already bound');
+  cm.setSignedInAccount('li.gong');
+  try {
+    assert.equal(cm.currentMember(data, '项目经理').member_id, member.member_id);
+    assert.equal(cm.journalUser(data, '项目经理'), member.name);
+    cm.setSignedInAccount('someone.else');
+    assert.equal(cm.journalUser(structuredClone({ members: [] }), '技术实施'), 'someone.else');
+  } finally { cm.setSignedInAccount(''); }
+});
+
+test('submitted records carry who submitted them, and a conflict names the cloud side\'s submitter', async () => {
+  const start = demo();
+  const app = mockApplication(projectToWorkbook({ project: {} }));
+  syncFrom(start, (await submitChanges(structuredClone(start), connectorFor(app), { full: true })).base);
+  const a = structuredClone(start), b = structuredClone(start);
+  const li = start.members[1];
+  a.risks[0].response = 'A 的应对';
+  const outA = await submitChanges(structuredClone(a), connectorFor(app), { by: li.member_id });
+  assert.deepEqual(outA.stamps.map(s => [s.table, s.updated_by]), [['risks', li.member_id]]);
+  const { workbookToProject } = await import('../src/cloud-workbook.mjs');
+  assert.equal(workbookToProject(await readWorkbook(app)).risks[0].updated_by, li.member_id);
+  b.risks[0].response = 'B 的应对';
+  const error = await submitChanges(structuredClone(b), connectorFor(app), { by: 'b.user' }).catch(e => e);
+  assert.equal(error.conflicts?.[0].cloudBy, li.name);
+  assert.ok(error.conflicts[0].cloudAt);
+});

@@ -65,3 +65,9 @@
 {0}「{1}」的{2}「{3}」不存在	{0} "{1}": {2} "{3}" does not exist
 表格中有引用对不上：{0}。这些记录已保留（显示在「全部」或「待归类」），请改正 ID 或先在对应表中添加该记录	Some references in the sheet point at nothing: {0}. These records are kept (shown under "All" or "Unassigned"); correct the ID or first add that record to its sheet
 用浏览器下载	Download in browser
+当前账号：{0}（{1}）	Signed in as {0} ({1})
+当前账号：{0}（未对应到项目成员）	Signed in as {0} (not matched to a project member)
+云文档版本：{0} {1} 提交	cloud version: submitted by {0} {1}
+云文档版本：{0} 提交	cloud version: submitted by {0}
+绑定云文档账号：{0}	Linked cloud-doc account: {0}
+记录提交人	Record submitter

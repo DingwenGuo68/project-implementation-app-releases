@@ -34,6 +34,7 @@ export function CloudBadge() {
       <p className="cloud-panel-title">云文档 · {c.synced ? `上次同步 ${new Date(c.cloud.base.at).toLocaleString('zh-CN', { hour12: false })}` : '尚未同步'}</p>
       <ul className="cloud-panel-facts">
         <li>待提交：<b>{pendingCount}</b> 处{c.pending.logCount ? `（另有操作动态 ${c.pending.logCount} 条）` : ''}</li>
+        {c.account && <li>{`当前账号：${c.account}${c.accountName ? `（${c.accountName}）` : '（未对应到项目成员）'}`}</li>}
         <li>编辑页：{!c.bridge ? (desktopApp ? '检测中' : '桥接脚本未安装') : c.editorReady ? '已打开，可写入' : c.status?.editorOpen ? '已打开，只读' : '未打开'}</li>
       </ul>
       {c.waiting && <p className="cloud-panel-error">{`你和别人改了同一处（${c.waiting.count} 条记录），请选择保留哪一版，其他修改会一起合并。`}

@@ -2,6 +2,36 @@
 // read()  → { sheets, hash }                       whole workbook as cloud-workbook.mjs reads it
 // write(changes, baseHash) → { report, sheets, hash } refuses (error.conflict) when the cloud hash ≠ baseHash
 import { workbookToProject, workbookTables } from './cloud-workbook.mjs';
+
+// Who last changed a record: every record this App writes is stamped with the submitter
+// (updated_by = member ID, or the cloud-doc account when no member is bound) and the time.
+// Returns [{ table, id, updated_by, updated_at }] so the caller can put the same stamps on the open project.
+export function stampPending(data, by, at = new Date().toISOString()) {
+  if (!by) return [];
+  const stamps = [];
+  const pending = pendingChanges(data);
+  for (const row of pending.rows) {
+    if (row.log || row.settings || row.key === 'project') continue;
+    const t = workbookTables().find(x => x.key === row.key);
+    if (!t?.fields.some(f => f.key === 'updated_by')) continue;
+    const ids = new Set([...row.added, ...row.changed].map(String));
+    (data[t.key] || []).forEach((r, i) => {
+      const id = String(r?.[t.id_key] ?? `#${i}`);
+      if (!ids.has(id)) return;
+      r.updated_by = by; r.updated_at = at;
+      stamps.push({ table: t.key, id, updated_by: by, updated_at: at });
+    });
+  }
+  return stamps;
+}
+export function applyStamps(data, stamps = []) {
+  for (const s of stamps) {
+    const t = workbookTables().find(x => x.key === s.table);
+    const r = (data[s.table] || []).find((x, i) => String(x?.[t.id_key] ?? `#${i}`) === s.id);
+    if (r) { r.updated_by = s.updated_by; r.updated_at = s.updated_at; }
+  }
+  return data;
+}
 import { compareProjects } from './cloud-sync.mjs';
 import { changeSet, markSynced, pendingChanges, CLOUD_KEY } from './cloud-connection.mjs';
 import { mergeWithCloud } from './cloud-merge.mjs';
@@ -78,9 +108,10 @@ export class MergeConflictError extends Error {
 // changes are written; records changed on both sides need `choices` (MergeConflictError lists them).
 // Returns { report, hash, mismatch, base, merged } — `merged` (when set) is the project including
 // the other people's changes, to be stored together with the new `base`.
-export async function submitChanges(data, connector, { full = false, choices = {}, who = '' } = {}) {
+export async function submitChanges(data, connector, { full = false, choices = {}, who = '', by = '' } = {}) {
   const base = data[CLOUD_KEY]?.base;
   if (!full && !base) throw Error('还没有和这个云文档同步过：请先「以云文档为准」读取，或「用当前项目写入云文档」');
+  const stamps = full ? [] : stampPending(data, by);
   let pending = pendingChanges(data);
   if (!full && !pending.rows.length) return { report: [], hash: base.version, mismatch: null, base };
   let current = data, merged = null, fromCloud = 0, restored = [], repaired = [], problem = '';
@@ -97,7 +128,7 @@ export async function submitChanges(data, connector, { full = false, choices = {
     fromCloud = result.fromCloud;
     pending = pendingChanges(current);
     problem = result.problem || '';
-    if (!pending.rows.length) return { report: [], hash: cloud.hash, mismatch: null, base: current[CLOUD_KEY].base, merged, fromCloud, restored: result.restored, repaired: result.repaired, problem };
+    if (!pending.rows.length) return { report: [], hash: cloud.hash, mismatch: null, base: current[CLOUD_KEY].base, merged, fromCloud, restored: result.restored, repaired: result.repaired, problem, stamps };
     written = await connector.write(changeSet(current, pending), cloud.hash, who);
     restored = result.restored;
     repaired = result.repaired;
@@ -106,7 +137,7 @@ export async function submitChanges(data, connector, { full = false, choices = {
   const check = compareProjects(current, workbookToProject(sheets));
   const mismatch = check.total ? check.rows : null;
   const synced = mismatch ? null : markSynced(structuredClone(current), { version: hash, source: 'bridge', cloudProject: workbookToProject(sheets), revision })[CLOUD_KEY].base;
-  return { report, hash, mismatch, base: synced, merged, fromCloud, restored, repaired, problem };
+  return { report, hash, mismatch, base: synced, merged, fromCloud, restored, repaired, problem, stamps };
 }
 
 // "Update from cloud document" for a project already synced: merge instead of replacing, so

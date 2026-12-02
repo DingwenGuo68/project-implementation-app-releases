@@ -108,9 +108,13 @@ export function mergeWithCloud(data, cloudProject, { cloudVersion = '', choices 
     const remote = new Map(recordsOf(cloud, t).map((r, i) => [idOf(t, r, i), r]));
     const ids = new Set([...Object.keys(base[t.key] || {}), ...local.keys(), ...remote.keys()]);
     const take = new Map(), drop = new Set();
+    // The cloud side's last App submitter (updated_by: member ID or account) and time, when stamped.
+    const byName = by => (data.members || []).find(m => m.member_id === by || (m.platform_uid && m.platform_uid === by))?.name || by || '';
     const conflict = (id, extra) => conflicts.push({
       key: `${t.key}:${id}`, table: t.key, sheet: t.sheet, id,
-      label: labelOf(local.get(id)) || labelOf(remote.get(id)) || id, fields: [], values: [], ...extra,
+      label: labelOf(local.get(id)) || labelOf(remote.get(id)) || id, fields: [], values: [],
+      cloudBy: byName(remote.get(id)?.updated_by), cloudAt: String(remote.get(id)?.updated_at || '').slice(0, 16).replace('T', ' '),
+      ...extra,
     });
     const label = key => (key === '*' ? '其他字段' : t.fields.find(f => f.key === key)?.label || key);
     for (const id of ids) {

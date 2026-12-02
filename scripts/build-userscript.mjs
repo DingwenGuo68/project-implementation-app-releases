@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
-const BRIDGE_BUILD = 13; // bump when the bridge changes so Tampermonkey offers the update
+const BRIDGE_BUILD = 14; // bump when the bridge changes so Tampermonkey offers the update
 const version = `${pkg.version}.${BRIDGE_BUILD}`;
 const header = `// ==UserScript==
 // @name         项目实施云文档桥接
